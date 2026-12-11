@@ -1,0 +1,132 @@
+"""Train and score on Modal, inside the public Halo images (run from the repository root).
+
+    modal run competition/aac_abbrev/modal_app.py::train --run smoke --extra "--max_steps=30"
+    modal run competition/aac_abbrev/modal_app.py::train --run v1
+    modal run competition/aac_abbrev/modal_app.py::score                                  # the base model
+    modal run competition/aac_abbrev/modal_app.py::score --adapter /ckpt/v1               # base and adapter
+    modal run competition/aac_abbrev/modal_app.py::score --reasoning --n 150 --samples 5  # base, reasoning on
+
+Training uses halo:hopper-1.3.1 and Halo's own scripts/training/sft.py. Scoring starts `vllm serve` from
+halo:vllm-0.32.0-1.3.1 with the training chat template and runs eval.py against it. Checkpoints, logs and
+per-item results go to the `aac-ckpt` volume. No token leaves the host: the model and the data are public.
+"""
+from __future__ import annotations
+
+import pathlib
+
+import modal
+
+HERE = pathlib.Path(__file__).parent
+ROOT = HERE.parent.parent
+BASE = "openai/gpt-oss-20b"
+CONFIG = "competition/aac_abbrev/configs/gpt-oss-20b-aac-lora.yaml"
+SKIP = ["__pycache__", ".cache", "*.log", "runs"]
+
+train_image = (
+    modal.Image.from_registry("public.ecr.aws/whitecircle/halo:hopper-1.3.1")
+    .env({"HF_HOME": "/hf", "HALO_DATA_ROOT": "/ckpt/scratch", "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"})
+    .add_local_dir(HERE, "/workspace/competition/aac_abbrev", ignore=SKIP)
+)
+serve_image = (
+    modal.Image.from_registry("public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1")
+    .entrypoint([])
+    .env({"VLLM_SERVER_DEV_MODE": "0", "HF_HOME": "/hf"})
+    .add_local_dir(HERE, "/task/aac_abbrev", ignore=[*SKIP, "data/train.jsonl"])
+    .add_local_dir(ROOT / "jinja-templates" / "gpt-oss", "/task/templates")
+)
+hf_vol = modal.Volume.from_name("aac-hf", create_if_missing=True, version=2)
+ckpt_vol = modal.Volume.from_name("aac-ckpt", create_if_missing=True, version=2)
+app = modal.App("aac-abbrev")
+VOLUMES = {"/hf": hf_vol, "/ckpt": ckpt_vol}
+
+
+def _stream(cmd: list[str], cwd: str, log_path: str) -> tuple[int, str]:
+    import subprocess  # noqa: PLC0415
+
+    tail: list[str] = []
+    with open(log_path, "w") as log:
+        proc = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        for line in proc.stdout:
+            log.write(line)
+            print(line, end="", flush=True)
+            tail = (tail + [line])[-80:]
+        return proc.wait(), "".join(tail)
+
+
+@app.function(image=train_image, gpu="H100", timeout=6 * 3600, volumes=VOLUMES)
+def train_remote(run: str, config: str, extra: str) -> str:
+    import os  # noqa: PLC0415
+    import shlex  # noqa: PLC0415
+
+    os.makedirs("/ckpt/logs", exist_ok=True)
+    os.makedirs("/ckpt/scratch", exist_ok=True)
+    cmd = ["python", "scripts/training/sft.py", config, f"--output_dir=/ckpt/{run}", *shlex.split(extra)]
+    print("+", " ".join(cmd), flush=True)
+    code, tail = _stream(cmd, "/workspace", f"/ckpt/logs/{run}.log")
+    ckpt_vol.commit()
+    hf_vol.commit()
+    if code != 0:
+        raise RuntimeError(f"sft.py exited {code}:\n{tail}")
+    return tail
+
+
+@app.function(image=serve_image, gpu="H100", timeout=3 * 3600, volumes=VOLUMES)
+def score_remote(adapter: str, seeds: str, n: int, samples: int, tag: str, reasoning: bool) -> str:
+    import os  # noqa: PLC0415
+    import subprocess  # noqa: PLC0415
+    import time  # noqa: PLC0415
+    import urllib.request  # noqa: PLC0415
+
+    os.makedirs("/ckpt/logs", exist_ok=True)
+    serve = ["vllm", "serve", BASE, "--served-model-name", "base", "--max-model-len", "2048", "--port", "8000",
+             "--gpu-memory-utilization", "0.9"]
+    if reasoning:  # the base as shipped: harmony prompt, analysis channel split off by Halo's parser plugin
+        serve += ["--chat-template", "/task/templates/gpt-oss-harmony.jinja", "--reasoning-parser-plugin",
+                  "/opt/gpt_oss_reasoning_parser.py", "--reasoning-parser", "openai_gptoss"]
+    else:
+        serve += ["--chat-template", "/task/templates/gpt-oss-multiturn.jinja"]
+    if adapter:
+        serve += ["--enable-lora", "--max-lora-rank", "32", "--lora-modules", f"tuned={adapter}"]
+    print("+", " ".join(serve), flush=True)
+    server_log = open(f"/ckpt/logs/serve_{tag}.log", "w")
+    server = subprocess.Popen(serve, stdout=server_log, stderr=subprocess.STDOUT)
+    try:
+        for _ in range(240):
+            if server.poll() is not None:
+                break
+            try:
+                if urllib.request.urlopen("http://localhost:8000/health", timeout=5).status == 200:  # noqa: S310
+                    break
+            except OSError:
+                time.sleep(5)
+        else:
+            raise RuntimeError("vllm did not come up in 20 minutes")
+        if server.poll() is not None:
+            server_log.flush()
+            raise RuntimeError("vllm exited:\n" + open(server_log.name).read()[-6000:])
+        hf_vol.commit()
+        out = []
+        for model in ["base", "tuned"] if adapter else ["base"]:
+            for seed in seeds.split(","):
+                cmd = ["python3", "eval.py", "--model", model, "--seed", seed, "--n", str(n), "--samples", str(samples),
+                       "--out", f"/ckpt/evals/{tag}", *(["--max-tokens", "2048"] if reasoning else [])]
+                code, tail = _stream(cmd, "/task/aac_abbrev", f"/ckpt/logs/eval_{tag}_{model}_s{seed}.log")
+                if code != 0:
+                    raise RuntimeError(f"eval.py exited {code}:\n{tail}\n--- server ---\n"
+                                       + open(server_log.name).read()[-3000:])
+                out.append(tail)
+        return "\n".join(out)
+    finally:
+        server.terminate()
+        ckpt_vol.commit()
+
+
+@app.local_entrypoint()
+def train(run: str = "smoke", config: str = CONFIG, extra: str = ""):
+    print(train_remote.remote(run, config, extra)[-4000:])
+
+
+@app.local_entrypoint()
+def score(adapter: str = "", seeds: str = "1", n: int = 500, samples: int = 24, tag: str = "", reasoning: bool = False):
+    tag = tag or (adapter.strip("/").replace("/", "_") if adapter else "base") + ("_reasoning" if reasoning else "")
+    print(score_remote.remote(adapter, seeds, n, samples, tag, reasoning)[-6000:])
