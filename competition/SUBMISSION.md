@@ -1,45 +1,66 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
-
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: ft-gpt-oss
+- Model: openai/gpt-oss-20b
+- Category (optimization tracks): not an optimization track
+- Reference row (optimization tracks): none
+- Best-use tracks: modal
+- Team lead: @naazimsnh02
+- Branch of the public fork that holds the final code: ft-gpt-oss
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+People who type with an eye-gaze keyboard select one key at a time. Here the user types only the first letter of
+each word, and a LoRA adapter on gpt-oss-20b returns the sentence they meant from the conversation so far. When
+the sentence is not among the five shown, the user spells out one word and the model tries again. Everything is
+in `competition/aac_abbrev`: the data builder, the Halo SFT config, the eval and its scorer. No file of Halo is
+changed. Task rows use the stock harmony template and answer at once, and 2,144 replay rows of the base model's
+own reasoned answers keep its reasoning on other prompts.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+The intended sentence is among the five shown for 15.7% of items with the untuned model and 46.9% with the
+adapter. That is an exact match, pooled over SODA and Taskmaster-2 items, as the mean of eval seeds 1, 2 and 3
+with 500 items per set and seed. Both models are served by vLLM on one H100 with the stock harmony template at
+reasoning effort low, 24 samples per request. The training seed is 42.
+
+- SODA, sentence in top 5: 21.3% to 67.1%
+- SODA, sentence ranked first: 12.6% to 56.8%
+- SODA, keystrokes saved in a simulated session: 26.0% to 63.8%
+- Taskmaster-2 (human-written), sentence in top 5: 10.2% to 26.7%
+- Taskmaster-2, sentence ranked first: 6.2% to 17.1%
+- Taskmaster-2, keystrokes saved: -1.8% to 27.7%
+- Both sets, sentence found within two spelled-out words: 56.6% to 81.8%
+- Output tokens per request: 8655 to 446. Seconds per request: 15.3 to 1.4.
+- General check, GSM8K test, 200 problems, one run: 96.0% for both.
+- Ablations on the adapter, seed 1, both sets. Top 5 falls from 46.4% to 17.5% without the conversation
+  context and to 45.1% without the key filter. Keystrokes saved fall from 46.2% to 23.6% without hints.
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+python competition/aac_abbrev/run_eval.py --seed 1 --adapter naazimsnh02/gpt-oss-20b-aac-abbrev-lora
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+One H100. The command needs `vllm`, so it runs in Halo's serving image of the same release,
+`public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1`, and starts and stops its own server. Without `--adapter`
+it scores the base model. Training is `finetune.command` in the manifest, in `halo:hopper-1.3.1`.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+The task follows Google's abbreviation-expansion work for eye-gaze typing (SpeakFaster, arXiv 2312.01532 and
+2205.03767), whose models and data are not released. The data comes from SODA, MultiWOZ 2.2, Taskmaster-2,
+UltraChat 200k and GSM8K. `builds_on` is empty until the participant confirms the list.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+English only. Exact match is strict, so some misses are sentences that fit the keys and the context. Scores on
+human-written turns are much lower than on machine-written dialogue. It has not been tested with people who
+use AAC devices. The ablations and the GSM8K check ran once. Only the 24-sample decoder was scored. Measured on
+H100 only.
 
 ## Acknowledgment
-
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
 - Rules read and accepted by: @naazimsnh02, 2026-12-11
