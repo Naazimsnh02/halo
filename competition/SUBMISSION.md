@@ -52,7 +52,7 @@ it scores the base model. Training is `finetune.command` in the manifest, in `ha
 
 The task follows Google's abbreviation-expansion work for eye-gaze typing (SpeakFaster, arXiv 2312.01532 and
 2205.03767), whose models and data are not released. The data comes from SODA, MultiWOZ 2.2, Taskmaster-2,
-UltraChat 200k and GSM8K. `builds_on` is empty until the participant confirms the list.
+UltraChat 200k and GSM8K. The training config starts from Halo's gpt-oss recipes.
 
 ## Limits
 
