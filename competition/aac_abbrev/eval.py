@@ -9,6 +9,9 @@ are ranked by how often they were drawn. See scoring.py for the metrics. The mod
 harmony template at reasoning effort `low`, so an untuned model may reason before it answers.
 
     --system ngram     scores the bigram baseline instead of a served model (no server needed)
+    --ablate X         removes one part of the system: no_context (the partner's turn and the words already
+                       said are blanked), no_filter (samples that do not fit the keys are kept), no_hints (a
+                       miss goes straight to typing the sentence in full)
 """
 from __future__ import annotations
 
@@ -23,7 +26,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from abbrev import messages
-from scoring import rank, run, table
+from scoring import HINT_ROUNDS, rank, run, table
 
 HERE = Path(__file__).parent
 SETS = ["soda", "taskmaster"]
@@ -38,13 +41,15 @@ def load(seed: int, n: int) -> dict[str, list[dict]]:
 
 
 def served(base_url: str, api_key: str | None, model: str, samples: int, seed: int, max_tokens: int, workers: int,
-           effort: str):
+           effort: str, ablate: str):
     url = base_url.rstrip("/") + "/chat/completions"
     headers = {"Content-Type": "application/json", **({"Authorization": f"Bearer {api_key}"} if api_key else {})}
     usage: list[tuple[int, float]] = []  # (completion tokens, seconds) per request
 
     def one(unit: tuple[str, str, str]) -> list[str]:
         partner, said, keys = unit
+        if ablate == "no_context":
+            partner, said = "", ""
         body = {"model": model, "messages": messages(partner, said, keys), "n": samples, "temperature": 1.0,
                 "seed": seed, "max_tokens": max_tokens, "chat_template_kwargs": {"reasoning_effort": effort}}
         req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
@@ -55,7 +60,8 @@ def served(base_url: str, api_key: str | None, model: str, samples: int, seed: i
                 with urllib.request.urlopen(req, timeout=600) as r:  # noqa: S310 - the caller's own server
                     out = json.load(r)
                 usage.append(((out.get("usage") or {}).get("completion_tokens", 0), time.monotonic() - start))
-                return rank([(c["message"].get("content") or "").strip().split("\n")[0] for c in out["choices"]], keys)
+                return rank([(c["message"].get("content") or "").strip().split("\n")[0] for c in out["choices"]], keys,
+                            key_filter=ablate != "no_filter")
             except Exception as e:  # noqa: BLE001 - retried, then raised
                 last = e
         raise RuntimeError(f"request failed three times: {last}")
@@ -77,6 +83,7 @@ def main() -> None:
     ap.add_argument("--samples", type=int, default=24)
     ap.add_argument("--max-tokens", type=int, default=1024, help="room for an untuned model's reasoning")
     ap.add_argument("--reasoning-effort", default="low", help="the harmony template's effort level, same for every model")
+    ap.add_argument("--ablate", choices=["none", "no_context", "no_filter", "no_hints"], default="none")
     ap.add_argument("--n", type=int, default=500, help="items per set")
     ap.add_argument("--workers", type=int, default=32)
     ap.add_argument("--out", default=None, help="directory for per-item results (outside the repository)")
@@ -90,18 +97,18 @@ def main() -> None:
         if not a.model:
             sys.exit("--model is required")
         key = os.environ[a.api_key_env] if a.api_key_env else None
-        propose, usage = served(a.base_url, key, a.model, a.samples, a.seed, a.max_tokens, a.workers, a.reasoning_effort)
+        propose, usage = served(a.base_url, key, a.model, a.samples, a.seed, a.max_tokens, a.workers, a.reasoning_effort, a.ablate)
         name = a.model
     results = {}
     for set_name, items in load(a.seed, a.n).items():
-        summary, rows = run(items, propose)
+        summary, rows = run(items, propose, 0 if a.ablate == "no_hints" else HINT_ROUNDS)
         results[f"{set_name} (seed {a.seed})"] = summary
         if a.out:
             out = Path(a.out)
             out.mkdir(parents=True, exist_ok=True)
             with (out / f"{name.replace('/', '_')}_s{a.seed}_{set_name}.jsonl").open("w", encoding="utf-8") as f:
                 f.writelines(json.dumps(r) + "\n" for r in rows)
-    print(f"model: {name}")
+    print(f"model: {name}" + (f"  ablation: {a.ablate}" if a.ablate != "none" else ""))
     print(table(results))
     cost = {}
     if usage:
@@ -109,7 +116,7 @@ def main() -> None:
                 "seconds_per_request": sum(u[1] for u in usage) / len(usage), "samples_per_request": a.samples}
         print(f"per request ({a.samples} samples, {a.workers} in parallel): "
               f"{cost['completion_tokens_per_request']:.0f} output tokens, {cost['seconds_per_request']:.2f} s")
-    print("RESULT " + json.dumps({"model": name, "seed": a.seed, "sets": results, "cost": cost}))
+    print("RESULT " + json.dumps({"model": name, "seed": a.seed, "ablate": a.ablate, "sets": results, "cost": cost}))
 
 
 if __name__ == "__main__":

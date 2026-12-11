@@ -25,11 +25,11 @@ SHOWN = 5
 HINT_ROUNDS = 2
 
 
-def rank(samples: list[str], keys: str) -> list[str]:
+def rank(samples: list[str], keys: str, key_filter: bool = True) -> list[str]:
     """Distinct samples that fit the keys, most frequent first (ties keep the order they were drawn in)."""
     counts: Counter[str] = Counter()
     for s in samples:
-        if s and fits(s, keys):
+        if s and (fits(s, keys) or not key_filter):
             counts[norm(s)] += 1
     return [s for s, _ in counts.most_common()]
 
@@ -39,9 +39,10 @@ def _presses(keys: str) -> int:
     return sum(len(g) for g in groups) + sum(len(g) > 1 for g in groups)
 
 
-def run(items: list[dict], propose: Callable[[Batch], list[list[str]]]) -> tuple[dict, list[dict]]:
+def run(items: list[dict], propose: Callable[[Batch], list[list[str]]],
+        hint_rounds: int = HINT_ROUNDS) -> tuple[dict, list[dict]]:
     state = [{"spelled": set(), "done": None, "rounds": []} for _ in items]
-    for rnd in range(HINT_ROUNDS + 1):
+    for rnd in range(hint_rounds + 1):
         todo = [i for i, s in enumerate(state) if s["done"] is None]
         if not todo:
             break
@@ -53,7 +54,7 @@ def run(items: list[dict], propose: Callable[[Batch], list[list[str]]]) -> tuple
             st["rounds"].append({"keys": keys[i], "shown": shown})
             if target in shown:
                 st["done"] = _presses(keys[i]) + 1
-            elif rnd == HINT_ROUNDS:
+            elif rnd == hint_rounds:
                 st["done"] = _presses(keys[i]) + typing_cost(target)
             else:
                 tw, top = words(target), (shown[0].split() if shown else [])

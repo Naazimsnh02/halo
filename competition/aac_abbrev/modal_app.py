@@ -72,7 +72,7 @@ def train_remote(run: str, config: str, extra: str) -> str:
 
 @app.function(image=serve_image, gpu="H100", timeout=3 * 3600, volumes=VOLUMES)
 def score_remote(adapter: str, seeds: str, n: int, samples: int, tag: str, reasoning: bool, general: bool = False,
-                 replay: bool = False) -> str:
+                 replay: bool = False, ablate: str = "") -> str:
     import os  # noqa: PLC0415
     import subprocess  # noqa: PLC0415
     import time  # noqa: PLC0415
@@ -113,6 +113,16 @@ def score_remote(adapter: str, seeds: str, n: int, samples: int, tag: str, reaso
             if code != 0:
                 raise RuntimeError(f"make_replay.py exited {code}:\n{tail}")
             return tail
+        for ab in ablate.split(",") if ablate else []:  # the tuned model only, one part removed at a time
+            for seed in seeds.split(","):
+                cmd = ["python3", "eval.py", "--model", "tuned", "--seed", seed, "--n", str(n), "--samples",
+                       str(samples), "--ablate", ab, "--out", f"/ckpt/evals/{tag}_{ab}"]
+                code, tail = _stream(cmd, "/task/aac_abbrev", f"/ckpt/logs/eval_{tag}_{ab}_s{seed}.log")
+                if code != 0:
+                    raise RuntimeError(f"eval.py exited {code}:\n{tail}")
+                out.append(tail)
+        if ablate:
+            return "\n".join(out)
         for model in ["base", "tuned"] if adapter else ["base"]:
             if general:
                 code, tail = _stream(["python3", "general_check.py", "--model", model, "--n", str(n)],
@@ -157,3 +167,10 @@ def general(adapter: str = "", n: int = 200, tag: str = ""):
 def replay():
     """The base model's reasoned answers to data/replay_prompts.jsonl, written to /ckpt/replay/replay.jsonl."""
     print(score_remote.remote("", "", 0, 1, "replay", True, False, True)[-2000:])
+
+
+@app.local_entrypoint()
+def ablate(adapter: str, parts: str = "no_context,no_filter,no_hints", seeds: str = "1", n: int = 500,
+           samples: int = 24, tag: str = "ablate"):
+    """The tuned model with one part of the system removed at a time (eval.py --ablate)."""
+    print(score_remote.remote(adapter, seeds, n, samples, tag, True, False, False, parts)[-6000:])
