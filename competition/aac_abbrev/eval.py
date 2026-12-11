@@ -5,7 +5,8 @@
 `--seed` picks the eval items (seeds 1 to 3 are committed under data/; any other seed is built on the spot
 from the public sources, which gives fresh items) and seeds the sampler. For every item the model is asked for
 `--samples` completions at temperature 1; completions that do not fit the typed keys are dropped and the rest
-are ranked by how often they were drawn. See scoring.py for the metrics.
+are ranked by how often they were drawn. See scoring.py for the metrics. The model is served with its stock
+harmony template at reasoning effort `low`, so an untuned model may reason before it answers.
 
     --system ngram     scores the bigram baseline instead of a served model (no server needed)
 """
@@ -36,7 +37,8 @@ def load(seed: int, n: int) -> dict[str, list[dict]]:
     return {s: [json.loads(x) for x in p.open(encoding="utf-8")][:n] for s, p in paths.items()}
 
 
-def served(base_url: str, api_key: str | None, model: str, samples: int, seed: int, max_tokens: int, workers: int):
+def served(base_url: str, api_key: str | None, model: str, samples: int, seed: int, max_tokens: int, workers: int,
+           effort: str):
     url = base_url.rstrip("/") + "/chat/completions"
     headers = {"Content-Type": "application/json", **({"Authorization": f"Bearer {api_key}"} if api_key else {})}
     usage: list[tuple[int, float]] = []  # (completion tokens, seconds) per request
@@ -44,7 +46,7 @@ def served(base_url: str, api_key: str | None, model: str, samples: int, seed: i
     def one(unit: tuple[str, str, str]) -> list[str]:
         partner, said, keys = unit
         body = {"model": model, "messages": messages(partner, said, keys), "n": samples, "temperature": 1.0,
-                "seed": seed, "max_tokens": max_tokens}
+                "seed": seed, "max_tokens": max_tokens, "chat_template_kwargs": {"reasoning_effort": effort}}
         req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
         last = None
         for _ in range(3):
@@ -73,7 +75,8 @@ def main() -> None:
     ap.add_argument("--api-key-env", default=None)
     ap.add_argument("--system", choices=["served", "ngram"], default="served")
     ap.add_argument("--samples", type=int, default=24)
-    ap.add_argument("--max-tokens", type=int, default=48)
+    ap.add_argument("--max-tokens", type=int, default=1024, help="room for an untuned model's reasoning")
+    ap.add_argument("--reasoning-effort", default="low", help="the harmony template's effort level, same for every model")
     ap.add_argument("--n", type=int, default=500, help="items per set")
     ap.add_argument("--workers", type=int, default=32)
     ap.add_argument("--out", default=None, help="directory for per-item results (outside the repository)")
@@ -87,7 +90,7 @@ def main() -> None:
         if not a.model:
             sys.exit("--model is required")
         key = os.environ[a.api_key_env] if a.api_key_env else None
-        propose, usage = served(a.base_url, key, a.model, a.samples, a.seed, a.max_tokens, a.workers)
+        propose, usage = served(a.base_url, key, a.model, a.samples, a.seed, a.max_tokens, a.workers, a.reasoning_effort)
         name = a.model
     results = {}
     for set_name, items in load(a.seed, a.n).items():

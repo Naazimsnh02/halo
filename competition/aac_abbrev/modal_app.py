@@ -71,7 +71,8 @@ def train_remote(run: str, config: str, extra: str) -> str:
 
 
 @app.function(image=serve_image, gpu="H100", timeout=3 * 3600, volumes=VOLUMES)
-def score_remote(adapter: str, seeds: str, n: int, samples: int, tag: str, reasoning: bool) -> str:
+def score_remote(adapter: str, seeds: str, n: int, samples: int, tag: str, reasoning: bool, general: bool = False,
+                 replay: bool = False) -> str:
     import os  # noqa: PLC0415
     import subprocess  # noqa: PLC0415
     import time  # noqa: PLC0415
@@ -106,10 +107,23 @@ def score_remote(adapter: str, seeds: str, n: int, samples: int, tag: str, reaso
             raise RuntimeError("vllm exited:\n" + open(server_log.name).read()[-6000:])
         hf_vol.commit()
         out = []
+        if replay:
+            code, tail = _stream(["python3", "make_replay.py", "answers", "--out", "/ckpt/replay/replay.jsonl"],
+                                 "/task/aac_abbrev", "/ckpt/logs/replay.log")
+            if code != 0:
+                raise RuntimeError(f"make_replay.py exited {code}:\n{tail}")
+            return tail
         for model in ["base", "tuned"] if adapter else ["base"]:
+            if general:
+                code, tail = _stream(["python3", "general_check.py", "--model", model, "--n", str(n)],
+                                     "/task/aac_abbrev", f"/ckpt/logs/general_{tag}_{model}.log")
+                if code != 0:
+                    raise RuntimeError(f"general_check.py exited {code}:\n{tail}")
+                out.append(tail)
+                continue
             for seed in seeds.split(","):
                 cmd = ["python3", "eval.py", "--model", model, "--seed", seed, "--n", str(n), "--samples", str(samples),
-                       "--out", f"/ckpt/evals/{tag}", *(["--max-tokens", "2048"] if reasoning else [])]
+                       "--out", f"/ckpt/evals/{tag}"]
                 code, tail = _stream(cmd, "/task/aac_abbrev", f"/ckpt/logs/eval_{tag}_{model}_s{seed}.log")
                 if code != 0:
                     raise RuntimeError(f"eval.py exited {code}:\n{tail}\n--- server ---\n"
@@ -130,3 +144,16 @@ def train(run: str = "smoke", config: str = CONFIG, extra: str = ""):
 def score(adapter: str = "", seeds: str = "1", n: int = 500, samples: int = 24, tag: str = "", reasoning: bool = False):
     tag = tag or (adapter.strip("/").replace("/", "_") if adapter else "base") + ("_reasoning" if reasoning else "")
     print(score_remote.remote(adapter, seeds, n, samples, tag, reasoning)[-6000:])
+
+
+@app.local_entrypoint()
+def general(adapter: str = "", n: int = 200, tag: str = ""):
+    """GSM8K under the stock harmony template with reasoning on, base and (with --adapter) tuned."""
+    tag = tag or (adapter.strip("/").replace("/", "_") if adapter else "base")
+    print(score_remote.remote(adapter, "", n, 1, tag, True, True)[-3000:])
+
+
+@app.local_entrypoint()
+def replay():
+    """The base model's reasoned answers to data/replay_prompts.jsonl, written to /ckpt/replay/replay.jsonl."""
+    print(score_remote.remote("", "", 0, 1, "replay", True, False, True)[-2000:])

@@ -1,0 +1,68 @@
+# SFT: gpt-oss-20b LoRA on abbreviated typing (first letters of each word -> the sentence), one H100.
+# v3, the stock-template recipe: task rows answer at once, replay rows keep the base model's own reasoning.
+# Launch from the repo root:
+#   python scripts/training/sft.py competition/aac_abbrev/configs/gpt-oss-20b-aac-lora-v3.yaml
+# The rows: competition/aac_abbrev/build_sets.py train --rows 120000 --multiwoz --replay data/replay.jsonl
+#           --out train_v3.jsonl   (replay.jsonl comes from make_replay.py)
+
+# --- Model ---
+model_name_or_path: openai/gpt-oss-20b
+model_init_kwargs:
+  router_aux_loss_coef: 0.001         # the hub config ships 0.9, which would dominate the loss
+expert_parallel_size: 1
+# The adapter is served by vLLM over the base's live attention sinks, so training keeps them live (and frozen).
+# The Hopper image's FA3 takes no sink argument; flex_attention does.
+reset_sinks: false
+attn_implementation: flex_attention
+
+# --- Dataset ---
+dataset:
+- competition/aac_abbrev/data/train_v3.jsonl
+conversation_field: messages
+reasoning_effort_field: effort        # task rows: low; replay rows: the level they were generated at
+# The file is laid out in blocks of 16 rows of similar length (build_sets.py); reading it in order keeps a
+# batch of short task rows from being padded to a long replay row.
+train_sampling_strategy: sequential
+# gpt-oss's own harmony template, the one vLLM serves. The marker opens the analysis channel, so a replay row
+# trains its reasoning and its answer, and a task row trains an empty analysis followed by the sentence.
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
+force_chat_template: true
+assistant_message_template: <|start|>assistant
+
+# --- LoRA: attention projections only, the form vLLM loads beside the base ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+
+# --- Training ---
+per_device_train_batch_size: 16
+gradient_accumulation_steps: 4        # 64 rows per update
+num_train_epochs: 1.0
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 50
+max_grad_norm: 1.0
+seed: 42
+data_seed: 42
+
+# --- Sequence length ---
+max_length: 1536
+packing: false                        # refused on flex_attention for this family
+
+# --- Output ---
+output_dir: checkpoints/gpt-oss-20b-aac-lora-v3
+eval_strategy: "no"
+save_strategy: steps
+save_steps: 1000
+save_total_limit: 4
+save_only_model: true
+logging_steps: 20
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 2
