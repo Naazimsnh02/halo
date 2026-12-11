@@ -34,6 +34,13 @@ serve_image = (
     .add_local_dir(HERE, "/task/aac_abbrev", ignore=[*SKIP, "data/train.jsonl"])
     .add_local_dir(ROOT / "jinja-templates" / "gpt-oss", "/task/templates")
 )
+repro_image = (  # the repository layout run_eval.py expects, for the one-command check
+    modal.Image.from_registry("public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1")
+    .entrypoint([])
+    .env({"VLLM_SERVER_DEV_MODE": "0", "HF_HOME": "/hf"})
+    .add_local_dir(HERE, "/repo/competition/aac_abbrev", ignore=[*SKIP, "data/train*.jsonl"])
+    .add_local_dir(ROOT / "jinja-templates" / "gpt-oss", "/repo/jinja-templates/gpt-oss")
+)
 hf_vol = modal.Volume.from_name("aac-hf", create_if_missing=True, version=2)
 ckpt_vol = modal.Volume.from_name("aac-ckpt", create_if_missing=True, version=2)
 app = modal.App("aac-abbrev")
@@ -174,3 +181,25 @@ def ablate(adapter: str, parts: str = "no_context,no_filter,no_hints", seeds: st
            samples: int = 24, tag: str = "ablate"):
     """The tuned model with one part of the system removed at a time (eval.py --ablate)."""
     print(score_remote.remote(adapter, seeds, n, samples, tag, True, False, False, parts)[-6000:])
+
+
+@app.function(image=repro_image, gpu="H100", timeout=3 * 3600, volumes=VOLUMES)
+def reproduce_remote(adapter: str, seed: int, tag: str) -> str:
+    import os  # noqa: PLC0415
+    import time  # noqa: PLC0415
+
+    os.makedirs("/ckpt/logs", exist_ok=True)
+    cmd = ["python", "competition/aac_abbrev/run_eval.py", "--seed", str(seed), "--out", f"/tmp/eval_{tag}"]
+    start = time.monotonic()
+    code, tail = _stream(cmd + (["--adapter", adapter] if adapter else []), "/repo", f"/ckpt/logs/reproduce_{tag}.log")
+    hf_vol.commit()
+    ckpt_vol.commit()
+    if code != 0:
+        raise RuntimeError(f"run_eval.py exited {code}:\n{tail}")
+    return tail + f"\nwall clock: {(time.monotonic() - start) / 60:.1f} minutes"
+
+
+@app.local_entrypoint()
+def reproduce(adapter: str = "", seed: int = 1, tag: str = "repro"):
+    """run_eval.py as the manifest gives it, in the serving image, from the repository root."""
+    print(reproduce_remote.remote(adapter, seed, tag)[-5000:])

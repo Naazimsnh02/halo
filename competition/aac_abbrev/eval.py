@@ -108,6 +108,10 @@ def main() -> None:
             out.mkdir(parents=True, exist_ok=True)
             with (out / f"{name.replace('/', '_')}_s{a.seed}_{set_name}.jsonl").open("w", encoding="utf-8") as f:
                 f.writelines(json.dumps(r) + "\n" for r in rows)
+    total = sum(s["n"] for s in results.values())
+    results[f"both sets (seed {a.seed})"] = {
+        "n": total, **{k: sum(s[k] * s["n"] for s in results.values()) / total
+                       for k in ("top1", "top5", "solved_within_hints", "keystroke_saving")}}
     print(f"model: {name}" + (f"  ablation: {a.ablate}" if a.ablate != "none" else ""))
     print(table(results))
     cost = {}
