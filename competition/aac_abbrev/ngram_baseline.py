@@ -7,16 +7,15 @@ from __future__ import annotations
 
 import math
 from collections import Counter, defaultdict
-from pathlib import Path
 
 BEAM = 100
 PER_KEY = 40  # the most frequent words tried for one letter, besides the previous word's known successors
 
 
-def build(targets: Path):
+def build(targets: list[str]):
     uni: Counter[str] = Counter()
     bi: dict[str, Counter[str]] = defaultdict(Counter)
-    for line in targets.read_text(encoding="utf-8").split("\n"):
+    for line in targets:
         w = line.split()
         prev = "<s>"
         for x in w:
@@ -55,4 +54,4 @@ def build(targets: Path):
             beams = sorted(nxt, key=lambda b: -b[0])[:BEAM]
         return [" ".join(s) for _, s in beams[:5]]
 
-    return lambda batch: [one(keys) for _, _, keys in batch]
+    return lambda batch: [one(keys) for _, _, keys, _ in batch]

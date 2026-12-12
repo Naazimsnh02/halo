@@ -1,0 +1,12 @@
+model: tuned  gsm8k     95.0% on 200 items, 341 output tokens each
+model: tuned  knowledge 80.8% on 1000 items, 333 output tokens each
+model: tuned  format    95.0% on 100 items, 245 output tokens each
+model: tuned  tools     100.0% on 60 items, 47 output tokens each
+model: tuned  gsm8k     95.0% on 200 items, 340 output tokens each
+model: tuned  knowledge 82.0% on 1000 items, 329 output tokens each
+model: tuned  format    95.0% on 100 items, 257 output tokens each
+model: tuned  tools     100.0% on 60 items, 47 output tokens each
+model: tuned  gsm8k     95.5% on 200 items, 337 output tokens each
+model: tuned  knowledge 81.8% on 1000 items, 340 output tokens each
+model: tuned  format    95.0% on 100 items, 242 output tokens each
+model: tuned  tools     100.0% on 60 items, 47 output tokens each

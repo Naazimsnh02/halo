@@ -1,9 +1,10 @@
 """How close is each eval sentence to its nearest training sentence, and does the gain depend on it?
 
-    python competition/aac_abbrev/overlap_check.py --seeds 1 2 3 [--results DIR ...]
+    python competition/aac_abbrev/overlap_check.py --seeds 1 2 3 [--train-file train_v5.jsonl] [--results DIR ...]
 
 Sentences are lower-cased with punctuation removed, then compared with every training sentence
-(data/train_targets.txt) by rapidfuzz's ratio, 100 for identical strings. With --results, the folders of
+by rapidfuzz's ratio, 100 for identical strings. The training sentences are the task rows of --train-file, or
+without it data/train_targets.txt.gz, which also lists the sentences of earlier training files. With --results, the folders of
 per-item files that eval.py --out wrote, it also prints top-5 by similarity band for each model.
 Needs rapidfuzz and numpy.
 """
@@ -17,6 +18,8 @@ from pathlib import Path
 
 import numpy as np
 from rapidfuzz import fuzz, process
+
+from abbrev import SYSTEM, read_targets
 
 HERE = Path(__file__).parent
 BANDS = [(0, 80, "below 80"), (80, 90, "80 to 89"), (90, 100, "90 to 99"), (100, 101, "identical")]
@@ -34,8 +37,14 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3])
     ap.add_argument("--results", nargs="*", default=[])
+    ap.add_argument("--train-file", default="", help="a training file of build_sets.py train, under data/")
     a = ap.parse_args()
-    train = sorted({plain(t) for t in (HERE / "data" / "train_targets.txt").read_text(encoding="utf-8").split("\n") if t})
+    if a.train_file:
+        rows = (json.loads(x)["messages"] for x in (HERE / "data" / a.train_file).open(encoding="utf-8"))
+        train = sorted({plain(m[-1]["content"]) for m in rows if m[0]["content"] == SYSTEM})
+    else:
+        train = sorted({plain(t) for t in read_targets()})
+    print(f"{len(train)} training sentences")
     nearest: dict[str, float] = {}
     for set_name in ("soda", "taskmaster"):
         items = [json.loads(x) for s in a.seeds

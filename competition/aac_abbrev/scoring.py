@@ -1,7 +1,7 @@
 """Score a system on abbreviated-typing items, including the simulated typing session.
 
 A system is a function `propose(batch) -> list of candidate lists`, where a batch is a list of
-(partner, said, keys) and every candidate list is ranked best first. The session each item goes through:
+(partner, said, keys, vocabulary) and every candidate list is ranked best first. The session each item goes through:
 
     round 0   the user types one letter per word; the system shows five sentences
     hit       the user picks the sentence: one more key press
@@ -20,7 +20,7 @@ from typing import Callable
 
 from abbrev import fits, keys_for, norm, typing_cost, words
 
-Batch = list[tuple[str, str, str]]
+Batch = list[tuple[str, str, str, str]]
 SHOWN = 5
 HINT_ROUNDS = 2
 
@@ -47,7 +47,7 @@ def run(items: list[dict], propose: Callable[[Batch], list[list[str]]],
         if not todo:
             break
         keys = {i: keys_for(items[i]["target"], state[i]["spelled"]) for i in todo}
-        cands = propose([(items[i]["partner"], items[i]["said"], keys[i]) for i in todo])
+        cands = propose([(items[i]["partner"], items[i]["said"], keys[i], items[i].get("vocab", "")) for i in todo])
         for i, cand in zip(todo, cands):
             target, st = norm(items[i]["target"]), state[i]
             shown = cand[:SHOWN]

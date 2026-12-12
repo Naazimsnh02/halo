@@ -54,6 +54,8 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--n", type=int, default=500, help="items per set")
     ap.add_argument("--samples", type=int, default=24)
+    ap.add_argument("--temperature", type=float, default=1.0, help="with --samples 1, 0 gives one greedy reply")
+    ap.add_argument("--vocab", type=int, default=None, help="add a vocabulary line (see eval.py)")
     ap.add_argument("--ablate", default="none")
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--out", default="/tmp/aac_abbrev_eval")
@@ -71,6 +73,7 @@ def main() -> None:
         code = subprocess.run(
             [sys.executable, str(HERE / "eval.py"), "--model", "tuned" if a.adapter else "base", "--seed", str(a.seed),
              "--n", str(a.n), "--samples", str(a.samples), "--ablate", a.ablate, "--out", str(out),
+             "--temperature", str(a.temperature), *(["--vocab", str(a.vocab)] if a.vocab is not None else []),
              "--base-url", f"http://localhost:{a.port}/v1"], check=False).returncode
     finally:
         server.terminate()

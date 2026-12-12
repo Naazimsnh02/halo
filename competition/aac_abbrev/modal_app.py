@@ -186,13 +186,12 @@ def ablate(adapter: str, parts: str = "no_context,no_filter,no_hints", seeds: st
     print(score_remote.remote(adapter, seeds, n, samples, tag, True, False, False, parts)[-6000:])
 
 
-@app.function(image=repro_image, gpu="H100", timeout=3 * 3600, volumes=VOLUMES)
-def reproduce_remote(adapter: str, seed: int, tag: str) -> str:
+def _reproduce(adapter: str, seed: int, tag: str, extra: str) -> str:
     import os  # noqa: PLC0415
     import time  # noqa: PLC0415
 
     os.makedirs("/ckpt/logs", exist_ok=True)
-    cmd = ["python", "competition/aac_abbrev/run_eval.py", "--seed", str(seed), "--out", f"/ckpt/evals/{tag}"]
+    cmd = ["python", "competition/aac_abbrev/run_eval.py", "--seed", str(seed), "--out", f"/ckpt/evals/{tag}", *extra.split()]
     start = time.monotonic()
     code, tail = _stream(cmd + (["--adapter", adapter] if adapter else []), "/repo", f"/ckpt/logs/reproduce_{tag}.log")
     hf_vol.commit()
@@ -202,7 +201,17 @@ def reproduce_remote(adapter: str, seed: int, tag: str) -> str:
     return tail + f"\nwall clock: {(time.monotonic() - start) / 60:.1f} minutes"
 
 
+@app.function(image=repro_image, gpu="H100", timeout=3 * 3600, volumes=VOLUMES)
+def reproduce_remote(adapter: str, seed: int, tag: str, extra: str = "") -> str:
+    return _reproduce(adapter, seed, tag, extra)
+
+
+@app.function(image=repro_image, gpu="L40S", timeout=3 * 3600, volumes=VOLUMES)
+def reproduce_l40s(adapter: str, seed: int, tag: str, extra: str = "") -> str:
+    return _reproduce(adapter, seed, tag, extra)
+
+
 @app.local_entrypoint()
-def reproduce(adapter: str = "", seed: int = 1, tag: str = "repro"):
-    """run_eval.py as the manifest gives it, in the serving image, from the repository root."""
-    print(reproduce_remote.remote(adapter, seed, tag)[-5000:])
+def reproduce(adapter: str = "", seed: int = 1, tag: str = "repro", gpu: str = "H100", extra: str = ""):
+    """run_eval.py as the manifest gives it, in the serving image, from the repository root (--gpu L40S: a smaller card)."""
+    print((reproduce_l40s if gpu == "L40S" else reproduce_remote).remote(adapter, seed, tag, extra)[-5000:])

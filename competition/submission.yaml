@@ -34,7 +34,7 @@ partner_tracks: ["modal"]
 title: "Abbreviated typing for eye-gaze keyboards: gpt-oss-20b turns the first letter of each word into the sentence"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "A LoRA adapter on openai/gpt-oss-20b, trained with Halo SFT. The user types the first letter of each word and the adapter returns the intended sentence from the conversation so far; after a miss the user spells out one word. All of the work is in competition/aac_abbrev: the data builder, the training config, the eval and its scorer. Task rows are rendered with the stock harmony template and answer at once. 3,616 replay rows of the base model's own reasoned answers and tool calls keep its reasoning and its tool calling on other prompts. No file of Halo is changed."
+description: "A LoRA adapter on openai/gpt-oss-20b, trained with Halo SFT. The user types the first letter of each word and the adapter returns the intended sentence from the conversation so far; after a miss the user spells out one word. An optional Vocabulary line in the prompt carries the user's own words, such as names. All of the work is in competition/aac_abbrev: the data builder, the training config, the eval and its scorer. Task rows are rendered with the stock harmony template and answer at once. 3,616 replay rows of the base model's own reasoned answers and tool calls keep its reasoning and its tool calling on other prompts. Training sentences that score 80 or more against an eval sentence are removed. No file of Halo is changed."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -55,8 +55,8 @@ base_commit: "f46dfdbb0bd1217101ed308fd449485d0602d01e"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python competition/aac_abbrev/run_eval.py --seed 1 --adapter naazimsnh02/gpt-oss-20b-aac-abbrev-lora"       # ONE command that reproduces your result
-  config: "competition/aac_abbrev/configs/gpt-oss-20b-aac-lora-v4.yaml"        # path of the configuration it uses, if any
+  command: "python competition/aac_abbrev/build_sets.py train --rows 200000 --multiwoz --abcd --drop-near 80 --vocab-share 0.5 --replay competition/aac_abbrev/data/replay.jsonl competition/aac_abbrev/data/replay_tools.jsonl --out train_v5.jsonl && python scripts/training/sft.py competition/aac_abbrev/configs/gpt-oss-20b-aac-lora-v5.yaml --report_to=none"       # ONE command that reproduces your result
+  config: "competition/aac_abbrev/configs/gpt-oss-20b-aac-lora-v5.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H100"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: 5     # how long the command takes on that hardware
@@ -72,32 +72,42 @@ result:
   metric: "intended sentence among the five shown, exact match, SODA and Taskmaster-2 items pooled"        # what you measured, for example "tokens per second per GPU" or "task success"
   unit: "percent of items"
   baseline: 15.7    # headline number WITHOUT your change (base commit, or the base model)
-  value: 46.4       # the same WITH it
+  value: 47.2       # the same WITH it
   repeats: 3     # how many times you measured each side. At least 3.
   seed: 42
-  conditions: "Eval seeds 1, 2 and 3, each scored on both sides; 500 SODA test items and 500 Taskmaster-2 items per seed. Both models served by vLLM in halo:vllm-0.32.0-1.3.1 on one H100 with the stock harmony template at reasoning effort low, 24 samples per request at temperature 1, max 1024 new tokens, samples that do not fit the typed keys dropped, the rest ranked by frequency. Seed 42 is the training seed. Per-run records are in competition/aac_abbrev/results."    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "Eval seeds 1, 2 and 3, each scored on both sides; 500 SODA test items and 500 Taskmaster-2 items per seed. Both models served by vLLM in halo:vllm-0.32.0-1.3.1 on one H100 with the stock harmony template at reasoning effort low, 24 samples per request at temperature 1, max 1024 new tokens, samples that do not fit the typed keys dropped, the rest ranked by frequency. The untuned side of seeds 1 to 3 ran on a Modal H100 and the adapter side on a Daytona H100. Seed 42 is the training seed. Per-run records are in competition/aac_abbrev/results."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
   points:
-    - {label: "SODA, sentence in top 5 (%)", baseline: 21.3, value: 66.7}
-    - {label: "SODA, sentence ranked first (%)", baseline: 12.6, value: 56.3}
-    - {label: "SODA, keystrokes saved in a simulated session (%)", baseline: 26.0, value: 63.8}
+    - {label: "SODA, sentence in top 5 (%)", baseline: 21.3, value: 68.3}
+    - {label: "SODA, sentence ranked first (%)", baseline: 12.6, value: 57.4}
+    - {label: "SODA, keystrokes saved in a simulated session (%)", baseline: 26.0, value: 64.5}
     - {label: "Taskmaster-2 (human-written), sentence in top 5 (%)", baseline: 10.2, value: 26.0}
-    - {label: "Taskmaster-2, sentence ranked first (%)", baseline: 6.2, value: 18.0}
-    - {label: "Taskmaster-2, keystrokes saved in a simulated session (%)", baseline: -1.8, value: 28.6}
-    - {label: "both sets, sentence found within two spelled-out words (%)", baseline: 56.6, value: 82.4}
-    - {label: "output tokens per request of 24 samples", baseline: 8655, value: 445}
-    - {label: "seconds per request, 32 requests in parallel", baseline: 15.3, value: 1.3}
-    - {label: "fresh items, eval seed 4 built after training, both sets top 5 (%), one run", baseline: 14.9, value: 45.7}
-    - {label: "general check: GSM8K test, 200 problems, stock template (%), one run", baseline: 96.0, value: 95.5}
-    - {label: "general check: MMLU test, 200 questions (%), one run", baseline: 81.5, value: 79.5}
-    - {label: "general check: format following, 100 prompts (%), one run", baseline: 99.0, value: 97.0}
-    - {label: "general check: tool calls with two tools held out of training, 60 requests (%), one run", baseline: 100.0, value: 100.0}
-    - {label: "ablation, seed 1, adapter only: no conversation context, both sets top 5 (%); baseline here is the full system", baseline: 45.8, value: 18.0}
-    - {label: "ablation, seed 1, adapter only: no key filter, both sets top 5 (%); baseline here is the full system", baseline: 45.8, value: 44.7}
-    - {label: "ablation, seed 1, adapter only: no hints, both sets keystrokes saved (%); baseline here is the full system", baseline: 46.2, value: 23.2}
+    - {label: "Taskmaster-2, sentence ranked first (%)", baseline: 6.2, value: 17.9}
+    - {label: "Taskmaster-2, keystrokes saved in a simulated session (%)", baseline: -1.8, value: 30.4}
+    - {label: "both sets, sentence found within two spelled-out words (%)", baseline: 56.6, value: 83.5}
+    - {label: "output tokens per request of 24 samples", baseline: 8655, value: 443}
+    - {label: "seconds per request, 32 requests in parallel, same H100 host; the untuned side is one run on seed 4", baseline: 12.2, value: 1.1}
+    - {label: "fresh items, eval seed 4 built after training, both sets top 5 (%), one run", baseline: 14.5, value: 45.6}
+    - {label: "with a Vocabulary line of the sentence's names and 8 others, both sets top 5 (%)", baseline: 7.6, value: 52.5}
+    - {label: "adapter only, SODA items with a name, top 5 (%): no Vocabulary line as baseline, with the line as value", baseline: 7.7, value: 78.3}
+    - {label: "adapter only, Taskmaster-2 items with a name, top 5 (%): no Vocabulary line as baseline, with the line as value", baseline: 12.8, value: 29.9}
+    - {label: "decoder of one greedy reply, both sets top 5 (%)", baseline: 4.2, value: 33.1}
+    - {label: "decoder of 5 samples, both sets top 5 (%)", baseline: 10.7, value: 39.6}
+    - {label: "one L40S, adapter only, seed 1, one run, seconds per request: one greedy reply as baseline, 24 samples as value", baseline: 0.43, value: 1.71}
+    - {label: "looser match, a shown sentence at least 90 similar to the intended one, SODA top 5 (%)", baseline: 31.8, value: 78.1}
+    - {label: "looser match, Taskmaster-2 top 5 (%)", baseline: 16.3, value: 37.9}
+    - {label: "items with no training sentence at similarity 80 or more, SODA top 5 (%), 1,455 of 1,500 items", baseline: 21.7, value: 67.9}
+    - {label: "items with no training sentence at similarity 80 or more, Taskmaster-2 top 5 (%), 1,492 of 1,500 items", baseline: 10.1, value: 26.0}
+    - {label: "general check: GSM8K test, 200 problems, stock template (%), mean of 3 runs", baseline: 95.4, value: 95.1}
+    - {label: "general check: MMLU test, 1,000 questions (%), mean of 3 runs", baseline: 83.3, value: 81.5}
+    - {label: "general check: format following, 100 prompts (%), mean of 3 runs", baseline: 98.7, value: 95.0}
+    - {label: "general check: tool calls with two tools held out of training, 60 requests (%), 3 runs", baseline: 100.0, value: 100.0}
+    - {label: "ablation, adapter only, seeds 1 to 3: no conversation context, both sets top 5 (%); baseline here is the full system", baseline: 47.2, value: 19.1}
+    - {label: "ablation, adapter only, seeds 1 to 3: no key filter, both sets top 5 (%); baseline here is the full system", baseline: 47.2, value: 46.2}
+    - {label: "ablation, adapter only, seeds 1 to 3: no hints, both sets keystrokes saved (%); baseline here is the full system", baseline: 47.5, value: 24.2}
                     # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
@@ -123,7 +133,7 @@ optimization:
 finetune:
   checkpoint: "https://huggingface.co/naazimsnh02/gpt-oss-20b-aac-abbrev-lora"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: "competition/aac_abbrev/configs/gpt-oss-20b-aac-lora-v4.yaml"            # path of the Halo config you trained with
+  recipe: "competition/aac_abbrev/configs/gpt-oss-20b-aac-lora-v5.yaml"            # path of the Halo config you trained with
   command: "python competition/aac_abbrev/build_sets.py train --rows 120000 --multiwoz --replay competition/aac_abbrev/data/replay.jsonl competition/aac_abbrev/data/replay_tools.jsonl --out train_v4.jsonl && python scripts/training/sft.py competition/aac_abbrev/configs/gpt-oss-20b-aac-lora-v4.yaml --report_to=none"           # the training command you ran. Its seed goes in result.seed.
   dataset: "https://huggingface.co/datasets/naazimsnh02/aac-abbrev-typing"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "competition/aac_abbrev/build_sets.py"      # path of the code that generated it
@@ -139,7 +149,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "Modal: every GPU job ran there on one H100 in the public Halo images: the training runs, vLLM serving for all scoring, the replay-row generation and the general checks."          # which partner platforms you used, and for what
+  used: "Modal: the earlier training runs on one H100, vLLM serving for their scoring and for the untuned model on seeds 1 to 3, the replay-row generation, and the L40S measurements, all in the public Halo images. The submitted adapter was trained and scored on a Daytona H100, which is not a partner track."          # which partner platforms you used, and for what
   url: ""           # where to look at what you built, for example a demo
   video: ""
 
@@ -168,7 +178,7 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: ["SpeakFaster abbreviation expansion for eye-gaze typing, arXiv 2312.01532 and arXiv 2205.03767 (the task idea; no code, model or data of theirs is used)", "allenai/soda (training rows from the train split, eval items from the test split, CC BY 4.0)", "MultiWOZ 2.2, github.com/budzianowski/multiwoz (training rows, MIT)", "Taskmaster-2, github.com/google-research-datasets/Taskmaster (eval items only, CC BY 4.0)", "HuggingFaceH4/ultrachat_200k (replay prompts, MIT)", "openai/grade-school-math GSM8K (replay prompts from the train split; test split for the general check, MIT)", "cais/mmlu (200 test questions for the general check only, MIT)", "Halo recipes examples/sft/gptoss and the gpt-oss-20b LoRA reference config (starting point of the training config)"]       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on: ["SpeakFaster abbreviation expansion for eye-gaze typing, arXiv 2312.01532 and arXiv 2205.03767 (the task idea; no code, model or data of theirs is used)", "allenai/soda (training rows from the train split, eval items from the test split, CC BY 4.0)", "MultiWOZ 2.2, github.com/budzianowski/multiwoz (training rows, MIT)", "ABCD, github.com/asappresearch/abcd (training rows, MIT)", "Taskmaster-2, github.com/google-research-datasets/Taskmaster (eval items only, CC BY 4.0)", "HuggingFaceH4/ultrachat_200k (replay prompts, MIT)", "openai/grade-school-math GSM8K (replay prompts from the train split; test split for the general check, MIT)", "cais/mmlu (1,000 test questions for the general check only, MIT)", "Halo recipes examples/sft/gptoss and the gpt-oss-20b LoRA reference config (starting point of the training config)"]       # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
@@ -176,8 +186,8 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: ["competition/aac_abbrev/results"]       # paths with logs, traces or profiles
 agents: [{name: "Claude Code", model: "claude-fable-5-2"}]          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "run.command needs vllm, so it runs in Halo's serving image of the same release, public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1; it starts and stops its own server. run.minutes is from 4.7 minutes measured from a fresh clone on the earlier adapter and 3.8 to 5.6 minutes on the submitted one, with the base model already in the HuggingFace cache; a cold cache adds the download, which was not timed. Leave --adapter out to score the base model. Training ran in halo:hopper-1.3.1 with scripts/training/sft.py. Two earlier adapters were dropped. The first, trained without replay rows, scored 3.0% on GSM8K against 95.5% for the base. The second added reasoning replay rows and kept GSM8K, but called a tool on 13.3% of 60 requests against 100% for the base, because every training row ended in a final answer; its records are in results/v3_adapter_checkpoint-2819.jsonl and results/general_four_suites.jsonl. The submitted adapter adds tool-call replay rows. The replay rows are the only model-generated data: the untuned gpt-oss-20b answering UltraChat and GSM8K-train prompts and requests built from 22 tool definitions in tool_catalogue.py; the two tools of the general check are not among them. Fresh eval seeds download a copy of SODA's test dialogues from the dataset repository."           # free form: anything else the judges should know
-limitations: "English only. Exact match is strict, so some misses are sentences that fit the keys and the context. Scores on human-written Taskmaster-2 turns are much lower than on machine-written SODA dialogue. Eval sentences are short and many resemble a training sentence: 31.6% of SODA items and 11.7% of Taskmaster-2 items score 90 to 99 by rapidfuzz ratio against their nearest training sentence, and 8 of 1,500 Taskmaster-2 items are identical to one once punctuation is removed. The gain is smallest where no training sentence is close: for items below 80, top 5 goes from 7.5% to 48.1% on SODA and from 4.6% to 12.6% on Taskmaster-2 (results/overlap_by_similarity.jsonl, competition/aac_abbrev/overlap_check.py). Not tested with people who use AAC devices. The ablations and the general checks ran once, on one seed; the adapter is 2 to 3 points under the base on MMLU and format following. Sampling is not bit-exact between runs. Only the 24-sample decoder was scored, not a single greedy reply. Measured on H100 only."     # free form: where it does not help, what it costs, what you did not test
+notes: "run.command needs vllm, so it runs in Halo's serving image of the same release, public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1; it starts and stops its own server. run.minutes is from 4.5 minutes measured on an L40S and about 1 minute of scoring per seed on an H100 after the server is up, with the base model already in the HuggingFace cache; a cold cache adds the download, which was not timed. The fresh-clone run of the command was done on an earlier adapter and not repeated on the submitted one, and loading the adapter by its Hub name is untested until the repository is public. Leave --adapter out to score the base model. Training ran in halo:hopper-1.3.1 with scripts/training/sft.py, 107 minutes on one H100; rebuilding the training file gives a byte-identical file. Three earlier adapters were dropped. The first, trained without replay rows, scored 3.0% on GSM8K against 95.5% for the base. The second added reasoning replay rows and kept GSM8K, but called a tool on 13.3% of 60 requests against 100% for the base, because every training row ended in a final answer (results/v3_adapter_checkpoint-2819.jsonl, results/general_four_suites.jsonl). The third added tool-call replay rows and scored 46.4% on both sets (results/v4_adapter_checkpoint-2842.jsonl, results/phase_a_v4.jsonl); its training file kept near-duplicates of eval sentences. The submitted adapter removes them, adds human-written ABCD sentences and the Vocabulary line, and scores the same on the items that had near-duplicates (67.2% to 68.3% on SODA, 25.8% to 26.0% on Taskmaster-2). The replay rows are the only model-generated data: the untuned gpt-oss-20b answering UltraChat and GSM8K-train prompts and requests built from 22 tool definitions in tool_catalogue.py; the two tools of the general check are not among them. Fresh eval seeds download a copy of SODA's test dialogues from the dataset repository. data/train_targets.txt.gz lists every sentence any of the training files held, so a fresh seed avoids all of them."           # free form: anything else the judges should know
+limitations: "English only. Scores on human-written Taskmaster-2 turns are much lower than on machine-written SODA dialogue, and adding 40,118 human-written ABCD sentences to training did not change that (25.8% to 26.0%). Exact match is strict, so some misses are sentences that fit the keys and the context. The Vocabulary test gives the model a list that always holds the right names among 8 others; a real list would be longer and would sometimes miss a name. The adapter is about 2 points under the base on MMLU and about 4 on format following. 45 of 1,500 SODA items and 8 of 1,500 Taskmaster-2 items still have a training sentence at similarity 80 to 89 once punctuation is removed; none has one at 90 or more (results/overlap_by_similarity_v5.jsonl, competition/aac_abbrev/overlap_check.py --train-file train_v5.jsonl). Not tested with people who use AAC devices. The fresh-seed and L40S figures are one run each. Sampling is not bit-exact between runs. The untuned and adapter sides of seeds 1 to 3 ran on different H100 hosts, so the seconds point uses the one untuned run made on the adapter's host."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

@@ -3,7 +3,9 @@
     python competition/aac_abbrev/build_sets.py train --rows 120000          # data/train.jsonl (v1: SODA only)
     python competition/aac_abbrev/build_sets.py train --rows 150000 --multiwoz --out train_v2.jsonl
     python competition/aac_abbrev/build_sets.py train --rows 120000 --multiwoz --replay data/replay.jsonl \
-        data/replay_tools.jsonl --out train_v4.jsonl                         # the submitted recipe
+        data/replay_tools.jsonl --out train_v4.jsonl                         # the v4 recipe
+    python competition/aac_abbrev/build_sets.py train --rows 200000 --multiwoz --abcd --drop-near 80 \
+        --vocab-share 0.5 --replay data/replay.jsonl data/replay_tools.jsonl --out train_v5.jsonl   # the v5 recipe
     python competition/aac_abbrev/build_sets.py train --rows 120000 --multiwoz --replay data/replay.jsonl \
         --out train_v3.jsonl                                                 # the stock-template recipe
     python competition/aac_abbrev/build_sets.py eval --seed 1                # data/eval_s1_{soda,taskmaster}.jsonl
@@ -14,6 +16,12 @@ Sources
     Taskmaster-2 (google-research-datasets/Taskmaster, CC BY 4.0): human-written user turns, eval only.
         Nothing from it is trained on, so it measures transfer to another source and to human wording.
     MultiWOZ 2.2 (budzianowski/multiwoz, MIT): human-written dialogues, train split, training only (--multiwoz).
+    ABCD (asappresearch/abcd, MIT): human-written customer-service chats, train split, training only (--abcd).
+
+--drop-near S removes every training sentence whose rapidfuzz ratio to a committed eval sentence is S or more
+(the measure of overlap_check.py), so the committed eval seeds have no close neighbour in training.
+--vocab-share P gives that share of the rows whose sentence holds a name a `Vocabulary:` line with those names
+among 2 to 10 others, and the same line with other names only to a twentieth of the remaining rows.
 
 With --replay the rows are written for gpt-oss's stock harmony template: every task row carries an empty
 `thinking` and `effort: low` (answer at once), and the replay rows (make_replay.py) keep the base model's own
@@ -33,10 +41,11 @@ import hashlib
 import json
 import os
 import random
+import re
 import urllib.request
 from pathlib import Path
 
-from abbrev import keys_for, messages, norm, plain, sentences, typing_cost, words
+from abbrev import keys_for, messages, names_in, norm, plain, read_targets, sentences, typing_cost, words, write_targets
 
 HERE = Path(__file__).parent
 DATA = HERE / "data"
@@ -45,6 +54,7 @@ SODA_TEST = "https://huggingface.co/datasets/naazimsnh02/aac-abbrev-typing/resol
 TASKMASTER = "https://raw.githubusercontent.com/google-research-datasets/Taskmaster/master/TM-2-2020/data/{d}.json"
 TASKMASTER_DOMAINS = ["restaurant-search", "movies", "food-ordering", "hotels", "music", "sports", "flights"]
 MULTIWOZ = "https://raw.githubusercontent.com/budzianowski/multiwoz/master/data/MultiWOZ_2.2/train/dialogues_{i:03d}.json"
+ABCD = "https://raw.githubusercontent.com/asappresearch/abcd/master/data/abcd_v1.1.json.gz"
 MAX_PARTNER_WORDS = 60
 
 
@@ -106,6 +116,32 @@ def multiwoz():
             yield [t["utterance"] for t in conv["turns"]], [t["speaker"] for t in conv["turns"]]
 
 
+def abcd():
+    CACHE.mkdir(parents=True, exist_ok=True)
+    path = CACHE / "abcd_v1.1.json.gz"
+    if not path.exists():
+        urllib.request.urlretrieve(ABCD, path)  # noqa: S310 - fixed https address
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        for conv in json.load(f)["train"]:
+            said = [(speaker, text) for speaker, text in conv["original"] if speaker in ("agent", "customer")]
+            yield [text for _, text in said], [speaker for speaker, _ in said]
+
+
+def _far_from_eval(pool: list[tuple[str, str, str]], cutoff: int) -> list[tuple[str, str, str]]:
+    """The units whose sentence is less than `cutoff` similar to every committed eval sentence."""
+    import numpy as np  # noqa: PLC0415 - only this option needs them
+    from rapidfuzz import fuzz, process  # noqa: PLC0415
+
+    flat = lambda s: " ".join(re.sub(r"[^a-z0-9 ]", "", s.lower()).split())  # noqa: E731 - overlap_check.plain
+    held = sorted({flat(json.loads(line)["target"]) for p in DATA.glob("eval_s*.jsonl") for line in p.open(encoding="utf-8")})
+    mine = [flat(t) for _, _, t in pool]
+    nearest = np.zeros(len(mine), dtype=np.uint8)
+    for i in range(0, len(held), 200):
+        nearest = np.maximum(nearest, process.cdist(held[i:i + 200], mine, scorer=fuzz.ratio, workers=-1,
+                                                    score_cutoff=cutoff, dtype=np.uint8).max(axis=0))
+    return [u for u, s in zip(pool, nearest) if s < cutoff]
+
+
 def _eval_sentences() -> set[str]:
     return {norm(json.loads(line)["target"]) for p in DATA.glob("eval_s*.jsonl") for line in p.open(encoding="utf-8")}
 
@@ -119,7 +155,8 @@ def _blocks(task: list[dict], replay: list[dict], block: int, rng: random.Random
 
 
 def build_train(rows: int, seed: int, hint_share: float, with_multiwoz: bool, out: str,
-                replay: list[str] | None = None, block: int = 16) -> None:
+                replay: list[str] | None = None, block: int = 16, with_abcd: bool = False, drop_near: int = 0,
+                vocab_share: float = 0.0) -> None:
     rng = random.Random(seed)
     held_out = _eval_sentences()
     pool, seen = [], set()
@@ -144,14 +181,37 @@ def build_train(rows: int, seed: int, hint_share: float, with_multiwoz: bool, ou
         print(f"multiwoz: {len(extra)} sentences")
         pool += extra
         rng.shuffle(pool)
+    if with_abcd:
+        extra = []
+        for turns, speakers in abcd():
+            for partner, said, target in units(turns, 2, 12, speakers):
+                key = norm(target)
+                if key not in seen and key not in held_out:
+                    seen.add(key)
+                    extra.append((partner, said, target))
+        print(f"abcd: {len(extra)} sentences")
+        pool += extra
+        rng.shuffle(pool)
+    if drop_near:
+        before = len(pool)
+        pool = _far_from_eval(pool, drop_near)
+        print(f"dropped {before - len(pool)} sentences at similarity {drop_near} or more to an eval sentence")
     DATA.mkdir(exist_ok=True)
+    known_names = sorted({w for _, _, t in pool for w in names_in(t)}) if vocab_share else []
     task = []
     for partner, said, target in pool:
         n = len(words(target))
         spelled: set[int] = set()
         if rng.random() < hint_share:  # the user spelled one or two words out
             spelled = set(rng.sample(range(n), k=min(n - 1, rng.choice([1, 1, 2]))))
-        task.append({"messages": messages(partner, said, keys_for(target, spelled), target)})
+        vocab = ""
+        if vocab_share:
+            own = names_in(target)
+            if rng.random() < (vocab_share if own else 0.05):
+                listed = own + [w for w in rng.sample(known_names, k=rng.randint(2, 10)) if w not in own]
+                rng.shuffle(listed)
+                vocab = ", ".join(listed)
+        task.append({"messages": messages(partner, said, keys_for(target, spelled), target, vocab)})
     if replay:
         for row in task:
             row["messages"][-1]["thinking"] = ""
@@ -162,10 +222,8 @@ def build_train(rows: int, seed: int, hint_share: float, with_multiwoz: bool, ou
         task = _blocks(task, kept, block, rng)
     with (DATA / out).open("w", encoding="utf-8", newline="\n") as f:
         f.writelines(json.dumps(row) + "\n" for row in task)
-    targets = DATA / "train_targets.txt"  # the union over every build, so later eval seeds avoid all of them
-    known = set(targets.read_text(encoding="utf-8").split("\n")) if targets.exists() else set()
-    with targets.open("w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(sorted((known | {norm(t) for _, _, t in pool}) - {""})) + "\n")
+    # the union over every build, so later eval seeds avoid all of them
+    write_targets(set(read_targets()) | {norm(t) for _, _, t in pool})
     print(f"{out}: {len(task)} rows")
 
 
@@ -191,10 +249,9 @@ def _pick(source, n: int, seed: int, tag: str, banned: set[str], only: str | Non
 
 
 def build_eval(seed: int, n: int, dest: Path = DATA) -> None:
-    targets = DATA / "train_targets.txt"
-    banned = set(targets.read_text(encoding="utf-8").split("\n")) if targets.exists() else set()
+    banned = set(read_targets())
     if not banned:
-        print("warning: data/train_targets.txt is missing, so eval sentences are not checked against training")
+        print("warning: data/train_targets.txt.gz is missing, so eval sentences are not checked against training")
     for tag, source, only in [("soda", soda("test"), None), ("taskmaster", taskmaster(), "USER")]:
         items = _pick(source, n, seed, tag, banned, only)
         dest.mkdir(parents=True, exist_ok=True)
@@ -212,6 +269,9 @@ if __name__ == "__main__":
     ap.add_argument("--n", type=int, default=500)
     ap.add_argument("--hint-share", type=float, default=0.3)
     ap.add_argument("--multiwoz", action="store_true", help="add MultiWOZ 2.2 human-written sentences to training")
+    ap.add_argument("--abcd", action="store_true", help="add ABCD human-written sentences to training")
+    ap.add_argument("--drop-near", type=int, default=0, help="drop training sentences this similar to an eval sentence")
+    ap.add_argument("--vocab-share", type=float, default=0.0, help="share of name-bearing rows given a vocabulary line")
     ap.add_argument("--out", default="train.jsonl")
     ap.add_argument("--replay", nargs="+", default=None,
                     help="files of replay rows from make_replay.py; switches to the harmony format")
@@ -219,6 +279,7 @@ if __name__ == "__main__":
     ap.add_argument("--block", type=int, default=16, help="rows per block with --replay; use the training batch size")
     a = ap.parse_args()
     if a.what == "train":
-        build_train(a.rows, 42 if a.seed is None else a.seed, a.hint_share, a.multiwoz, a.out, a.replay, a.block)
+        build_train(a.rows, 42 if a.seed is None else a.seed, a.hint_share, a.multiwoz, a.out, a.replay, a.block, a.abcd,
+                    a.drop_near, a.vocab_share)
     else:
         build_eval(1 if a.seed is None else a.seed, a.n, Path(a.dest) if a.dest else DATA)

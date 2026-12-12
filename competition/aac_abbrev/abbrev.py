@@ -11,7 +11,9 @@ sentences with `keys_for` and score with `same_sentence`.
 """
 from __future__ import annotations
 
+import gzip
 import re
+from pathlib import Path
 
 SYSTEM = (
     "You expand abbreviated typing for a person who types with an eye-gaze keyboard. Each key group stands for "
@@ -21,6 +23,9 @@ SYSTEM = (
 
 _SPLIT = re.compile(r"(?<=[.!?])\s+")
 _ALLOWED = re.compile(r"[A-Za-z' ,.!?-]+")
+
+TARGETS = Path(__file__).parent / "data" / "train_targets.txt.gz"
+
 
 
 def words(sentence: str) -> list[str]:
@@ -58,16 +63,28 @@ def plain(sentence: str) -> bool:
     return bool(_ALLOWED.fullmatch(sentence))
 
 
-def user_prompt(partner: str, said: str, keys: str) -> str:
+def names_in(sentence: str) -> list[str]:
+    """Words a keyboard could hold as personal vocabulary: capitalised inside the sentence, or all capitals."""
+    out: list[str] = []
+    for i, token in enumerate(sentence.replace("’", "'").split()):
+        w = token.strip(",.!?-'").removesuffix("'s")
+        if len(w) > 1 and w[0].isupper() and not w.startswith("I'") and (i > 0 or w.isupper()) and w not in out:
+            out.append(w)
+    return out
+
+
+def user_prompt(partner: str, said: str, keys: str, vocab: str = "") -> str:
     lines = [f"Partner: {partner}"]
     if said:
         lines.append(f"Already said: {said}")
+    if vocab:
+        lines.append(f"Vocabulary: {vocab}")
     lines.append(f"Keys: {keys}")
     return "\n".join(lines)
 
 
-def messages(partner: str, said: str, keys: str, target: str | None = None) -> list[dict]:
-    out = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user_prompt(partner, said, keys)}]
+def messages(partner: str, said: str, keys: str, target: str | None = None, vocab: str = "") -> list[dict]:
+    out = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user_prompt(partner, said, keys, vocab)}]
     if target is not None:
         out.append({"role": "assistant", "content": target})
     return out
@@ -77,3 +94,16 @@ def typing_cost(target: str) -> int:
     """Key presses to type the sentence in full: every letter and apostrophe plus the spaces between words."""
     w = words(target)
     return sum(len(x) for x in w) + len(w) - 1
+
+
+def read_targets() -> list[str]:
+    """Every normalised sentence a training file has held, or an empty list when the file is missing."""
+    if not TARGETS.exists():
+        return []
+    with gzip.open(TARGETS, "rt", encoding="utf-8") as f:
+        return [line for line in f.read().split("\n") if line]
+
+
+def write_targets(sentences: set[str]) -> None:
+    with TARGETS.open("wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as f:
+        f.write(("\n".join(sorted(sentences - {""})) + "\n").encode("utf-8"))

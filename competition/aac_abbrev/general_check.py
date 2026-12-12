@@ -73,14 +73,15 @@ def gsm8k(n: int) -> list[Case]:
     return [case(json.loads(x)) for x in fetch(GSM8K).decode().splitlines()[:n]]
 
 
-def knowledge() -> list[Case]:
+def knowledge(n: int = 200) -> list[Case]:
     def case(row: dict) -> Case:
         options = "\n".join(f"{letter}. {choice}" for letter, choice in zip("ABCD", row["choices"]))
         gold = "ABCD"[row["answer"]]
         return (f"{row['question']}\n{options}\n\nGive the letter of the correct option on the last line as: Answer: <letter>",
                 lambda msg: text_of(msg).split("Answer:")[-1].strip().strip("*.() ")[:1].upper() == gold, False)
 
-    return [case(r["row"]) for offset in (0, 3500, 7000, 10500) for r in json.loads(fetch(MMLU.format(offset)))["rows"]]
+    offsets = (0, 3500, 7000, 10500) if n <= 200 else range(0, 14000, 14000 // (n // 50))
+    return [case(r["row"]) for offset in offsets for r in json.loads(fetch(MMLU.format(offset)))["rows"]]
 
 
 def is_json_with(msg: dict, keys: set[str]) -> bool:
@@ -131,10 +132,11 @@ def main() -> None:
     ap.add_argument("--base-url", default=os.environ.get("VLLM_SERVER_URL", "http://localhost:8000/v1"))
     ap.add_argument("--suites", default="gsm8k,knowledge,format,tools")
     ap.add_argument("--n", type=int, default=200, help="GSM8K problems")
+    ap.add_argument("--knowledge-n", type=int, default=200, help="MMLU questions, in blocks of 50 spread over the test split")
     ap.add_argument("--max-tokens", type=int, default=2048)
     ap.add_argument("--show-failures", type=int, default=0, help="print this many failed replies")
     a = ap.parse_args()
-    build = {"gsm8k": lambda: gsm8k(a.n), "knowledge": knowledge, "format": form, "tools": tools}
+    build = {"gsm8k": lambda: gsm8k(a.n), "knowledge": lambda: knowledge(a.knowledge_n), "format": form, "tools": tools}
 
     def ask(case: Case) -> tuple[bool, int]:
         prompt, check, with_tools = case
