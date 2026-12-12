@@ -20,6 +20,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -32,11 +33,13 @@ HERE = Path(__file__).parent
 SETS = ["soda", "taskmaster"]
 
 
-def load(seed: int, n: int) -> dict[str, list[dict]]:
+def load(seed: int, n: int, fresh: Path) -> dict[str, list[dict]]:
     paths = {s: HERE / "data" / f"eval_s{seed}_{s}.jsonl" for s in SETS}
-    if not all(p.exists() for p in paths.values()):
-        subprocess.run([sys.executable, str(HERE / "build_sets.py"), "eval", "--seed", str(seed), "--n", str(n)],
-                       check=True, cwd=HERE)
+    if not all(p.exists() for p in paths.values()):  # a seed that is not committed: build it outside the repository
+        paths = {s: fresh / f"eval_s{seed}_{s}.jsonl" for s in SETS}
+        if not all(p.exists() for p in paths.values()):
+            subprocess.run([sys.executable, str(HERE / "build_sets.py"), "eval", "--seed", str(seed), "--n", str(n),
+                            "--dest", str(fresh)], check=True, cwd=HERE)
     return {s: [json.loads(x) for x in p.open(encoding="utf-8")][:n] for s, p in paths.items()}
 
 
@@ -100,7 +103,7 @@ def main() -> None:
         propose, usage = served(a.base_url, key, a.model, a.samples, a.seed, a.max_tokens, a.workers, a.reasoning_effort, a.ablate)
         name = a.model
     results = {}
-    for set_name, items in load(a.seed, a.n).items():
+    for set_name, items in load(a.seed, a.n, Path(a.out or tempfile.gettempdir()) / "eval_sets").items():
         summary, rows = run(items, propose, 0 if a.ablate == "no_hints" else HINT_ROUNDS)
         results[f"{set_name} (seed {a.seed})"] = summary
         if a.out:

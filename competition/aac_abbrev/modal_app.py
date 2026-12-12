@@ -37,7 +37,7 @@ serve_image = (
 repro_image = (  # the repository layout run_eval.py expects, for the one-command check
     modal.Image.from_registry("public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1")
     .entrypoint([])
-    .env({"VLLM_SERVER_DEV_MODE": "0", "HF_HOME": "/hf"})
+    .env({"VLLM_SERVER_DEV_MODE": "0", "HF_HOME": "/hf", "AAC_ABBREV_CACHE": "/ckpt/cache"})
     .add_local_dir(HERE, "/repo/competition/aac_abbrev", ignore=[*SKIP, "data/train*.jsonl"])
     .add_local_dir(ROOT / "jinja-templates" / "gpt-oss", "/repo/jinja-templates/gpt-oss")
 )
@@ -79,7 +79,7 @@ def train_remote(run: str, config: str, extra: str) -> str:
 
 @app.function(image=serve_image, gpu="H100", timeout=3 * 3600, volumes=VOLUMES)
 def score_remote(adapter: str, seeds: str, n: int, samples: int, tag: str, reasoning: bool, general: bool = False,
-                 replay: bool = False, ablate: str = "") -> str:
+                 replay: bool = False, ablate: str = "", extra: str = "") -> str:
     import os  # noqa: PLC0415
     import subprocess  # noqa: PLC0415
     import time  # noqa: PLC0415
@@ -93,6 +93,9 @@ def score_remote(adapter: str, seeds: str, n: int, samples: int, tag: str, reaso
                   "/opt/gpt_oss_reasoning_parser.py", "--reasoning-parser", "openai_gptoss"]
     else:
         serve += ["--chat-template", "/task/templates/gpt-oss-multiturn.jinja"]
+    if general or replay:  # tool calls need Halo's text tool parser
+        serve += ["--enable-auto-tool-choice", "--tool-parser-plugin", "/opt/gpt_oss_text_tool_parser.py",
+                  "--tool-call-parser", "gpt_oss_text"]
     if adapter:
         serve += ["--enable-lora", "--max-lora-rank", "32", "--lora-modules", f"tuned={adapter}"]
     print("+", " ".join(serve), flush=True)
@@ -115,7 +118,7 @@ def score_remote(adapter: str, seeds: str, n: int, samples: int, tag: str, reaso
         hf_vol.commit()
         out = []
         if replay:
-            code, tail = _stream(["python3", "make_replay.py", "answers", "--out", "/ckpt/replay/replay.jsonl"],
+            code, tail = _stream(["python3", "make_replay.py", "answers", *extra.split()],
                                  "/task/aac_abbrev", "/ckpt/logs/replay.log")
             if code != 0:
                 raise RuntimeError(f"make_replay.py exited {code}:\n{tail}")
@@ -132,7 +135,7 @@ def score_remote(adapter: str, seeds: str, n: int, samples: int, tag: str, reaso
             return "\n".join(out)
         for model in ["base", "tuned"] if adapter else ["base"]:
             if general:
-                code, tail = _stream(["python3", "general_check.py", "--model", model, "--n", str(n)],
+                code, tail = _stream(["python3", "general_check.py", "--model", model, "--n", str(n), *extra.split()],
                                      "/task/aac_abbrev", f"/ckpt/logs/general_{tag}_{model}.log")
                 if code != 0:
                     raise RuntimeError(f"general_check.py exited {code}:\n{tail}")
@@ -164,16 +167,16 @@ def score(adapter: str = "", seeds: str = "1", n: int = 500, samples: int = 24, 
 
 
 @app.local_entrypoint()
-def general(adapter: str = "", n: int = 200, tag: str = ""):
+def general(adapter: str = "", n: int = 200, tag: str = "", extra: str = ""):
     """GSM8K under the stock harmony template with reasoning on, base and (with --adapter) tuned."""
     tag = tag or (adapter.strip("/").replace("/", "_") if adapter else "base")
-    print(score_remote.remote(adapter, "", n, 1, tag, True, True)[-3000:])
+    print(score_remote.remote(adapter, "", n, 1, tag, True, True, False, "", extra)[-9000:])
 
 
 @app.local_entrypoint()
-def replay():
-    """The base model's reasoned answers to data/replay_prompts.jsonl, written to /ckpt/replay/replay.jsonl."""
-    print(score_remote.remote("", "", 0, 1, "replay", True, False, True)[-2000:])
+def replay(extra: str = "--out /ckpt/replay/replay.jsonl"):
+    """The base model's reasoned answers to a prompt file (make_replay.py answers), written to the volume."""
+    print(score_remote.remote("", "", 0, 1, "replay", True, False, True, "", extra)[-2000:])
 
 
 @app.local_entrypoint()
@@ -189,7 +192,7 @@ def reproduce_remote(adapter: str, seed: int, tag: str) -> str:
     import time  # noqa: PLC0415
 
     os.makedirs("/ckpt/logs", exist_ok=True)
-    cmd = ["python", "competition/aac_abbrev/run_eval.py", "--seed", str(seed), "--out", f"/tmp/eval_{tag}"]
+    cmd = ["python", "competition/aac_abbrev/run_eval.py", "--seed", str(seed), "--out", f"/ckpt/evals/{tag}"]
     start = time.monotonic()
     code, tail = _stream(cmd + (["--adapter", adapter] if adapter else []), "/repo", f"/ckpt/logs/reproduce_{tag}.log")
     hf_vol.commit()

@@ -3,6 +3,8 @@
     python competition/aac_abbrev/build_sets.py train --rows 120000          # data/train.jsonl (v1: SODA only)
     python competition/aac_abbrev/build_sets.py train --rows 150000 --multiwoz --out train_v2.jsonl
     python competition/aac_abbrev/build_sets.py train --rows 120000 --multiwoz --replay data/replay.jsonl \
+        data/replay_tools.jsonl --out train_v4.jsonl                         # the submitted recipe
+    python competition/aac_abbrev/build_sets.py train --rows 120000 --multiwoz --replay data/replay.jsonl \
         --out train_v3.jsonl                                                 # the stock-template recipe
     python competition/aac_abbrev/build_sets.py eval --seed 1                # data/eval_s1_{soda,taskmaster}.jsonl
     python competition/aac_abbrev/build_sets.py eval --seed 4 --n 500        # fresh items: any unused seed
@@ -26,8 +28,10 @@ eval sentence is seen in training whichever was built first.
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
+import os
 import random
 import urllib.request
 from pathlib import Path
@@ -36,7 +40,8 @@ from abbrev import keys_for, messages, norm, plain, sentences, typing_cost, word
 
 HERE = Path(__file__).parent
 DATA = HERE / "data"
-CACHE = HERE / ".cache"
+CACHE = Path(os.environ.get("AAC_ABBREV_CACHE", HERE / ".cache"))  # downloads; point it outside the repository
+SODA_TEST = "https://huggingface.co/datasets/naazimsnh02/aac-abbrev-typing/resolve/main/sources/soda_test_dialogues.jsonl.gz"
 TASKMASTER = "https://raw.githubusercontent.com/google-research-datasets/Taskmaster/master/TM-2-2020/data/{d}.json"
 TASKMASTER_DOMAINS = ["restaurant-search", "movies", "food-ordering", "hotels", "music", "sports", "flights"]
 MULTIWOZ = "https://raw.githubusercontent.com/budzianowski/multiwoz/master/data/MultiWOZ_2.2/train/dialogues_{i:03d}.json"
@@ -62,6 +67,15 @@ def units(turns: list[str], lo: int, hi: int, speakers: list[str] | None = None,
 
 
 def soda(split: str):
+    if split == "test":  # a plain copy of the test split's dialogues, so an eval build needs no parquet reader
+        CACHE.mkdir(parents=True, exist_ok=True)
+        path = CACHE / "soda_test_dialogues.jsonl.gz"
+        if not path.exists():
+            urllib.request.urlretrieve(SODA_TEST, path)  # noqa: S310 - fixed https address
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            for line in f:
+                yield tuple(json.loads(line))
+        return
     import pyarrow.parquet as pq  # noqa: PLC0415
     from huggingface_hub import hf_hub_download  # noqa: PLC0415
 
@@ -72,7 +86,7 @@ def soda(split: str):
 
 
 def taskmaster():
-    CACHE.mkdir(exist_ok=True)
+    CACHE.mkdir(parents=True, exist_ok=True)
     for d in TASKMASTER_DOMAINS:
         path = CACHE / f"tm2_{d}.json"
         if not path.exists():
@@ -83,7 +97,7 @@ def taskmaster():
 
 
 def multiwoz():
-    CACHE.mkdir(exist_ok=True)
+    CACHE.mkdir(parents=True, exist_ok=True)
     for i in range(1, 18):
         path = CACHE / f"multiwoz22_train_{i:03d}.json"
         if not path.exists():
@@ -97,7 +111,7 @@ def _eval_sentences() -> set[str]:
 
 
 def _blocks(task: list[dict], replay: list[dict], block: int, rng: random.Random) -> list[dict]:
-    replay = sorted(replay, key=lambda r: sum(len(m["content"]) + len(m.get("thinking", "")) for m in r["messages"]))
+    replay = sorted(replay, key=lambda r: len(json.dumps(r)))
     groups = [task[i:i + block] for i in range(0, len(task) - block + 1, block)]
     groups += [replay[i:i + block] for i in range(0, len(replay) - block + 1, block)]
     rng.shuffle(groups)
@@ -105,7 +119,7 @@ def _blocks(task: list[dict], replay: list[dict], block: int, rng: random.Random
 
 
 def build_train(rows: int, seed: int, hint_share: float, with_multiwoz: bool, out: str,
-                replay: str | None = None, block: int = 16) -> None:
+                replay: list[str] | None = None, block: int = 16) -> None:
     rng = random.Random(seed)
     held_out = _eval_sentences()
     pool, seen = [], set()
@@ -142,8 +156,8 @@ def build_train(rows: int, seed: int, hint_share: float, with_multiwoz: bool, ou
         for row in task:
             row["messages"][-1]["thinking"] = ""
             row["effort"] = "low"
-        kept = [{"messages": r["messages"], "effort": r["effort"]}
-                for r in map(json.loads, open(replay, encoding="utf-8"))]
+        kept = [{k: r[k] for k in ("messages", "tools", "effort") if k in r}
+                for path in replay for r in map(json.loads, open(path, encoding="utf-8"))]
         print(f"replay: {len(kept)} rows")
         task = _blocks(task, kept, block, rng)
     with (DATA / out).open("w", encoding="utf-8", newline="\n") as f:
@@ -176,14 +190,15 @@ def _pick(source, n: int, seed: int, tag: str, banned: set[str], only: str | Non
     return out
 
 
-def build_eval(seed: int, n: int) -> None:
+def build_eval(seed: int, n: int, dest: Path = DATA) -> None:
     targets = DATA / "train_targets.txt"
     banned = set(targets.read_text(encoding="utf-8").split("\n")) if targets.exists() else set()
     if not banned:
         print("warning: data/train_targets.txt is missing, so eval sentences are not checked against training")
     for tag, source, only in [("soda", soda("test"), None), ("taskmaster", taskmaster(), "USER")]:
         items = _pick(source, n, seed, tag, banned, only)
-        path = DATA / f"eval_s{seed}_{tag}.jsonl"
+        dest.mkdir(parents=True, exist_ok=True)
+        path = dest / f"eval_s{seed}_{tag}.jsonl"
         with path.open("w", encoding="utf-8", newline="\n") as f:
             f.writelines(json.dumps(it) + "\n" for it in items)
         print(f"{path.name}: {len(items)} items")
@@ -198,10 +213,12 @@ if __name__ == "__main__":
     ap.add_argument("--hint-share", type=float, default=0.3)
     ap.add_argument("--multiwoz", action="store_true", help="add MultiWOZ 2.2 human-written sentences to training")
     ap.add_argument("--out", default="train.jsonl")
-    ap.add_argument("--replay", default=None, help="replay rows from make_replay.py; switches to the harmony format")
+    ap.add_argument("--replay", nargs="+", default=None,
+                    help="files of replay rows from make_replay.py; switches to the harmony format")
+    ap.add_argument("--dest", default=None, help="folder for an eval build; data/ when left out")
     ap.add_argument("--block", type=int, default=16, help="rows per block with --replay; use the training batch size")
     a = ap.parse_args()
     if a.what == "train":
         build_train(a.rows, 42 if a.seed is None else a.seed, a.hint_share, a.multiwoz, a.out, a.replay, a.block)
     else:
-        build_eval(1 if a.seed is None else a.seed, a.n)
+        build_eval(1 if a.seed is None else a.seed, a.n, Path(a.dest) if a.dest else DATA)
