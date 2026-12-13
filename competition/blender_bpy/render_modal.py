@@ -26,9 +26,9 @@ def render(row: dict) -> dict:
         script, out = pathlib.Path(d, "gen.py"), pathlib.Path(d, "out.png")
         script.write_text(row["code"], encoding="utf-8")
         cmd = ["/opt/blender/blender", "-b", "--factory-startup", "-noaudio", "--python", "/opt/render_scene.py",
-               "--", str(script), str(out), str(row.get("frame") or "")]
+               "--", str(script), str(out), str(row.get("frame") or ""), row.get("quality", "")]
         try:
-            p = subprocess.run(cmd, capture_output=True, text=True, timeout=600, cwd=d)
+            p = subprocess.run(cmd, capture_output=True, text=True, timeout=840, cwd=d)
         except subprocess.TimeoutExpired:
             return {"id": row["id"], "png": None, "error": "render timed out"}
         meta = pathlib.Path(str(out) + ".json")
@@ -37,10 +37,10 @@ def render(row: dict) -> dict:
 
 
 @app.local_entrypoint()
-def main(gen: str, outdir: str, ids: str = "", frame: str = ""):
+def main(gen: str, outdir: str, ids: str = "", frame: str = "", quality: str = ""):
     rows = [json.loads(line) for line in open(gen, encoding="utf-8") if line.strip()]
     wanted = set(filter(None, ids.split(",")))
-    rows = [{"id": r["id"], "code": r.get("code", ""), "frame": frame} for r in rows if not wanted or r["id"] in wanted]
+    rows = [{"id": r["id"], "code": r.get("code", ""), "frame": frame, "quality": quality} for r in rows if not wanted or r["id"] in wanted]
     out = pathlib.Path(outdir)
     out.mkdir(parents=True, exist_ok=True)
     for res in render.map(rows):

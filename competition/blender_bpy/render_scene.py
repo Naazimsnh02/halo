@@ -1,10 +1,10 @@
 """Run a generated script in an empty Blender scene and render a preview of what it built.
 
 Runs inside Blender:
-    blender -b --factory-startup --python render_scene.py -- SCRIPT.py OUT.png [FRAME]
+    blender -b --factory-startup --python render_scene.py -- SCRIPT.py OUT.png [FRAME] [hq]
 
-The script runs unchanged. Then a preview camera is added that frames every visible mesh from a three-quarter
-view, a sun and a soft world are added only if the script made no light, and Cycles renders on the CPU at a low
+The script runs unchanged. Then a preview camera is added that frames the visible meshes, leaving flat ground
+planes out of the framing, from a three-quarter view, a sun and a soft world are added only if the script made no light, and Cycles renders on the CPU at a low
 sample count with denoising. A script that raises still renders whatever it built before the error. Writes
 OUT.png and OUT.png.json with the error (or null).
 """
@@ -20,6 +20,7 @@ from mathutils import Vector
 argv = sys.argv[sys.argv.index("--") + 1 :]
 script_path, out_path = argv[0], argv[1]
 frame = int(argv[2]) if len(argv) > 2 and argv[2] else None
+high_quality = len(argv) > 3 and argv[3] == "hq"
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 error = None
@@ -32,11 +33,21 @@ scene = bpy.context.scene
 if frame is not None:
     scene.frame_set(frame)
 dg = bpy.context.evaluated_depsgraph_get()
-points = []
+boxes = []
 for o in scene.objects:
     if o.type in ("MESH", "CURVE", "FONT") and not o.hide_render:
         e = o.evaluated_get(dg)
-        points += [e.matrix_world @ Vector(c) for c in e.bound_box]
+        boxes.append([e.matrix_world @ Vector(c) for c in e.bound_box])
+
+
+def is_ground(box):
+    size = [max(p[i] for p in box) - min(p[i] for p in box) for i in range(3)]
+    return size[2] < 0.02 * max(size[0], size[1], 1e-6)
+
+
+# Frame what stands on a ground plane, not the plane itself, so a small build on a wide lawn fills the image.
+framed = [b for b in boxes if not is_ground(b)] or boxes
+points = [p for b in framed for p in b]
 if points:
     lo = Vector([min(p[i] for p in points) for i in range(3)])
     hi = Vector([max(p[i] for p in points) for i in range(3)])
@@ -79,13 +90,17 @@ if scene.world is None:
     scene.world.use_nodes = True
     scene.world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.12, 0.13, 0.16, 1)
     scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.6
+if high_quality:
+    scene.view_settings.view_transform = "AgX"
+    scene.view_settings.look = "AgX - Medium High Contrast"
 
 r = scene.render
 r.engine = "CYCLES"
 scene.cycles.device = "CPU"
-scene.cycles.samples = 48
+scene.cycles.samples = 160 if high_quality else 48
 scene.cycles.use_denoising = True
-r.resolution_x, r.resolution_y, r.resolution_percentage = 640, 480, 100
+r.resolution_x, r.resolution_y = (1280, 960) if high_quality else (640, 480)
+r.resolution_percentage = 100
 r.film_transparent = False
 r.image_settings.file_format = "PNG"
 r.filepath = out_path
