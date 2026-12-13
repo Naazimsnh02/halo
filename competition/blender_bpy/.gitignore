@@ -1,0 +1,6 @@
+# Run outputs and the large training files stay out of git; the training data is published on the Hub.
+runs/
+data/train.jsonl
+data/train_free.jsonl
+data/replay.jsonl
+__pycache__/

@@ -1,0 +1,68 @@
+# SFT: Qwen3-4B-Instruct-2507 LoRA that writes Blender 5.3 Python scripts from plain-English scene requests.
+# Adapted from examples/sft/qwen3/qwen3-4b-ultrachat-lora.yaml; one H100.
+# Launch from the repo root: python scripts/training/sft.py competition/blender_bpy/configs/qwen3-4b-blender-lora.yaml
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+
+# --- Dataset ---
+# train.jsonl: generator requests (tasks.py, reworded by paraphrase.py) whose script, written by Qwen4-35B-A3B, ran
+# in Blender 5.3.1 and built the requested scene (build_sft.py). train_free.jsonl: free-form requests and checks
+# written by Qwen4-35B-A3B (author.py), kept only where an independently written script passed them in Blender.
+# replay.jsonl: general chat and GSM8K prompts answered by the base model itself, to keep its other skills.
+dataset:
+- competition/blender_bpy/data/train.jsonl
+- competition/blender_bpy/data/train_free.jsonl
+- competition/blender_bpy/data/replay.jsonl
+dataset_ratio:
+- 0.6
+- 1.0
+- 1.0
+conversation_field: messages
+assistant_message_template: "<|im_start|>assistant\n"
+test_size: 0.02
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+
+# --- Training ---
+per_device_train_batch_size: 8
+per_device_eval_batch_size: 8
+gradient_accumulation_steps: 4        # 32 conversations per step
+num_train_epochs: 2.0
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 20
+seed: 42
+
+# --- Sequence Length & Packing ---
+max_length: 4096
+packing: false
+
+# --- Output ---
+output_dir: checkpoints/sft-qwen3-4b-blender-lora
+eval_strategy: steps
+eval_steps: 100
+save_strategy: epoch
+save_total_limit: 2
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 5
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 2

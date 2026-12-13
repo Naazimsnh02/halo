@@ -1,0 +1,21 @@
+{
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "adapter": "vol:r1",
+ "sets": {
+  "handwritten2": {
+   "n": 16,
+   "runs": [
+    0.9375,
+    0.9375,
+    1.0
+   ],
+   "passes": [
+    0.5,
+    0.5,
+    0.5625
+   ],
+   "pass_mean": 0.5208333333333334,
+   "pass_sd": 0.03608439182435161
+  }
+ }
+}

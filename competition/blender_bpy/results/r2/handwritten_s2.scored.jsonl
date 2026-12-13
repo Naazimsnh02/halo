@@ -1,0 +1,16 @@
+{"id": "hw-01", "family": "handwritten", "ran": true, "passed": false, "frac": 0.0, "failed": ["object", "object", "object"], "error": null}
+{"id": "hw-02", "family": "handwritten", "ran": true, "passed": true, "frac": 1.0, "failed": [], "error": null}
+{"id": "hw-03", "family": "handwritten", "ran": true, "passed": false, "frac": 0.6666666666666666, "failed": ["object"], "error": null}
+{"id": "hw-04", "family": "handwritten", "ran": true, "passed": true, "frac": 1.0, "failed": [], "error": null}
+{"id": "hw-05", "family": "handwritten", "ran": true, "passed": true, "frac": 1.0, "failed": [], "error": null}
+{"id": "hw-06", "family": "handwritten", "ran": true, "passed": true, "frac": 1.0, "failed": [], "error": null}
+{"id": "hw-07", "family": "handwritten", "ran": true, "passed": true, "frac": 1.0, "failed": [], "error": null}
+{"id": "hw-08", "family": "handwritten", "ran": true, "passed": true, "frac": 1.0, "failed": [], "error": null}
+{"id": "hw-09", "family": "handwritten", "ran": true, "passed": false, "frac": 0.5, "failed": ["object"], "error": null}
+{"id": "hw-10", "family": "handwritten", "ran": true, "passed": true, "frac": 1.0, "failed": [], "error": null}
+{"id": "hw-11", "family": "handwritten", "ran": true, "passed": true, "frac": 1.0, "failed": [], "error": null}
+{"id": "hw-12", "family": "handwritten", "ran": true, "passed": true, "frac": 1.0, "failed": [], "error": null}
+{"id": "hw-13", "family": "handwritten", "ran": true, "passed": true, "frac": 1.0, "failed": [], "error": null}
+{"id": "hw-14", "family": "handwritten", "ran": true, "passed": true, "frac": 1.0, "failed": [], "error": null}
+{"id": "hw-15", "family": "handwritten", "ran": true, "passed": true, "frac": 1.0, "failed": [], "error": null}
+{"id": "hw-16", "family": "handwritten", "ran": true, "passed": true, "frac": 1.0, "failed": [], "error": null}

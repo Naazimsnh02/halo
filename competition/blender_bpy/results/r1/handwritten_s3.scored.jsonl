@@ -1,0 +1,16 @@
+{"id": "hw-01", "family": "handwritten", "ran": true, "passed": false, "frac": 0.3333333333333333, "failed": ["object", "object"], "error": null}
+{"id": "hw-02", "family": "handwritten", "ran": true, "passed": false, "frac": 0.5, "failed": ["object"], "error": null}
+{"id": "hw-03", "family": "handwritten", "ran": true, "passed": false, "frac": 0.6666666666666666, "failed": ["box_set"], "error": null}
+{"id": "hw-04", "family": "handwritten", "ran": true, "passed": true, "frac": 1.0, "failed": [], "error": null}
+{"id": "hw-05", "family": "handwritten", "ran": true, "passed": false, "frac": 0.5, "failed": ["object"], "error": null}
+{"id": "hw-06", "family": "handwritten", "ran": false, "passed": false, "frac": 0.5, "failed": ["box_set"], "error": "  File \"/opt/scene_dump.py\", line 31, in <module>\n    exec(compile(code, \"generated.py\", \"exec\"), {\"__name__\": \"__main__\"})\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"generated.py\", line 62, in <module>\n  File \"generated.py\", line 29, in make_box\nValueError: not enough values to unpack (expected 3, got 2)"}
+{"id": "hw-07", "family": "handwritten", "ran": true, "passed": false, "frac": 0.75, "failed": ["looks_at"], "error": null}
+{"id": "hw-08", "family": "handwritten", "ran": true, "passed": true, "frac": 1.0, "failed": [], "error": null}
+{"id": "hw-09", "family": "handwritten", "ran": true, "passed": false, "frac": 0.5, "failed": ["object"], "error": null}
+{"id": "hw-10", "family": "handwritten", "ran": true, "passed": true, "frac": 1.0, "failed": [], "error": null}
+{"id": "hw-11", "family": "handwritten", "ran": true, "passed": true, "frac": 1.0, "failed": [], "error": null}
+{"id": "hw-12", "family": "handwritten", "ran": true, "passed": true, "frac": 1.0, "failed": [], "error": null}
+{"id": "hw-13", "family": "handwritten", "ran": true, "passed": false, "frac": 0.0, "failed": ["box_set"], "error": null}
+{"id": "hw-14", "family": "handwritten", "ran": true, "passed": true, "frac": 1.0, "failed": [], "error": null}
+{"id": "hw-15", "family": "handwritten", "ran": true, "passed": true, "frac": 1.0, "failed": [], "error": null}
+{"id": "hw-16", "family": "handwritten", "ran": true, "passed": true, "frac": 1.0, "failed": [], "error": null}

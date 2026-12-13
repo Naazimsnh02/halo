@@ -1,0 +1,17 @@
+{
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "adapter": "vol:r2",
+ "sets": {
+  "fresh4242": {
+   "n": 120,
+   "runs": [
+    0.9833333333333333
+   ],
+   "passes": [
+    0.9416666666666667
+   ],
+   "pass_mean": 0.9416666666666667,
+   "pass_sd": 0.0
+  }
+ }
+}
