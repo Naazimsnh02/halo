@@ -23,23 +23,23 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-mistral"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: [nebius, modal]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Ministral 3 8B reads Tamil figures aloud: text normalization for Tamil TTS"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "A Halo LoRA SFT recipe that teaches Ministral 3 8B to rewrite written Tamil for text-to-speech: every figure (money, percentages, dates, clock times, ordinals, years, units, ranges, fractions, scores, codes, Roman numerals, formulas, phone, PIN and train numbers) becomes spoken Tamil in one written house style, and every other word, Latin-script words and noise included, is copied unchanged. Training data is 16,000 rows built deterministically from 12,456 LLM-drafted Tamil carrier sentences and a rule-exact figure generator whose every reading is checked by a value verifier, plus 1,820 self-replay rows that keep GSM8K within 0.3 points of the base model. The model was chosen on development sets by a rule fixed before training and then scored once on a frozen test of 798 fresh real Tamil sentences (Sangraha web text and unseen Wikipedia articles, adjudicated gold): 11.9% to 93.2% exact house-style match, 29.9% to 97.9% of figures read with the right value. All code is in competition/tamil_tn/."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "f46dfdbb0bd1217101ed308fd449485d0602d01e"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
@@ -55,11 +55,11 @@ base_commit: ""
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "python competition/tamil_tn/eval_hf.py --seed 1 --adapter naazimsnh02/ministral3-8b-tamil-tn-lora"       # ONE command that reproduces your result
+  config: "competition/tamil_tn/configs/ministral3-8b-tamil-tn-lora.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H100"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 8     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -69,18 +69,30 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "house-style match (match_v6) on fresh_test: 798 fresh real Tamil sentences, frozen and scored once"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "% of items"
+  baseline: 11.9    # headline number WITHOUT your change (base commit, or the base model)
+  value: 93.2       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
+  seed: 42
+  conditions: "eval_hf.py on one H100 in halo:hopper-1.3.1, transformers + peft, bf16, greedy, batch 64; eval seeds 1, 2, 3 draw 1,400 fresh synthetic items each, the six real-text sets are fixed, so real-text numbers repeat across seeds; numbers are the mean of the 3 seeds (sd at most 0.2 on real text and 2.2 on synthetic splits); training seed 42. GSM8K is the full 1,319-problem test set, one greedy transformers run (hf_predict.py)."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:           # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+    - {label: "values right, fresh_test (798, frozen test)", baseline: 29.9, value: 97.9}
+    - {label: "match, wildtest (150, real Wikipedia test)", baseline: 8.2, value: 98.7}
+    - {label: "values right, wildtest (150)", baseline: 27.8, value: 99.3}
+    - {label: "match, fresh_dev (497, chose the model; its misses guided the last generator round)", baseline: 10.3, value: 95.6}
+    - {label: "match, real-text wild (255, development)", baseline: 9.4, value: 96.9}
+    - {label: "match, real-text wild3 (189, development)", baseline: 9.9, value: 97.9}
+    - {label: "match, real-text wild4 (189, development)", baseline: 9.9, value: 98.4}
+    - {label: "match, fresh synthetic from held-out templates and domains (1,400 per seed)", baseline: 5.7, value: 98.5}
+    - {label: "values right, fresh synthetic (1,400 per seed)", baseline: 21.4, value: 99.5}
+    - {label: "match, cricket scores (100; held out in earlier versions, trained in this one)", baseline: 0.0, value: 99.7}
+    - {label: "match, all 3,478 items", baseline: 8.6, value: 96.7}
+    - {label: "GSM8K full test (1,319), general-capability check", baseline: 92.0, value: 91.7}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -103,16 +115,16 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/naazimsnh02/ministral3-8b-tamil-tn-lora"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  recipe: "competition/tamil_tn/configs/ministral3-8b-tamil-tn-lora.yaml"            # path of the Halo config you trained with
+  command: "cd competition/tamil_tn && python build_sets.py && cd ../.. && python scripts/training/sft.py competition/tamil_tn/configs/ministral3-8b-tamil-tn-lora.yaml --report_to=none"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "https://huggingface.co/datasets/naazimsnh02/tamil-tn-data"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "competition/tamil_tn/build_sets.py"      # path of the code that generated it
+  generated_with: ["nebius: deepseek-ai/DeepSeek-V4.1-Flash-1017", "huggingface: deepseek-ai/DeepSeek-V4.1-Flash-1017", "modal: mistralai/Ministral-3-8B-Instruct-2512-BF16"]    # models that generated the data, each as "<service>: <model>"
+  eval_command: "python competition/tamil_tn/eval_hf.py --seed 1 --adapter naazimsnh02/ministral3-8b-tamil-tn-lora"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "https://huggingface.co/datasets/naazimsnh02/tamil-tn-data (wild.jsonl, wildtest.jsonl, wild3.jsonl, wild4.jsonl, fresh_dev.jsonl, fresh_test.jsonl; eval.jsonl is seed 1000 of the synthetic eval); fresh synthetic items come from competition/tamil_tn/build_sets.py --eval-only --eval-seed"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  post: "https://x.com/naazimhussain02/status/2131996519217930643"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -121,8 +133,8 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: "Nebius Token Factory: DeepSeek V4.1 Flash drafted the first 4,971 Tamil carrier sentences and the first-draft gold of the first two real-text sets, and served the early frontier baselines (about 8,400 requests). Modal: training runs v1 to v5 (Halo image, one H100 each), their three-seed eval_hf.py runs, and vLLM batch generation, including the base model's 1,820 self-replay answers. The v6 runs (training, evaluation, predictions) ran on Daytona H100 sandboxes, which are not a partner platform."          # which partner platforms you used, and for what
+  url: "https://huggingface.co/spaces/naazimsnh02/tamil-tn-halo"           # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -139,7 +151,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -149,18 +161,20 @@ final_review: false
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+trajectories: ["https://huggingface.co/datasets/naazimsnh02/tamil-tn-trajectories"]
+builds_on: ["Halo recipe examples/sft/ministral3/ministral3-14b-ultrachat-lora.yaml", "HuggingFaceH4/ultrachat_200k (self-replay prompts)", "openai/gsm8k (self-replay prompts from the train split; test split for the general check)", "wikimedia/wikipedia 20231101.ta (real-text eval sentences and copy-unchanged rows, CC BY-SA 4.0)", "ai4bharat/sangraha verified Tamil (fresh dev and test sentences, copy-unchanged rows, CC BY 4.0)"]       # anyone else's published work you reused. You only get credit for what you add on top.
+writeup: "https://huggingface.co/spaces/naazimsnh02/tamil-tn-halo"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: [competition/tamil_tn/runs/final_v6, competition/tamil_tn/runs/fresh_gold, competition/tamil_tn/runs/daytona, competition/tamil_tn/runs]       # paths with logs, traces or profiles
+agents:
+  - {name: "Claude Code", model: "claude-opus-5-5"}
+  - {name: "Claude Code (advisor subagent)", model: "claude-fable-5-2"}          # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "eval_command scores the base model when --adapter is left out; seeds 1, 2 and 3 were measured. Model choice: four v6 candidates were compared on development sets only (wild, wild3, wild4, fresh_dev) under a replacement rule written before training (runs/final_v6/DECISION.md); the chosen model beats v5 there on 131 items and loses 14 (McNemar p = 5.5e-25). A variant with 4,000 pseudo-labelled real rows was slightly better on dev but failed the rule's per-class check by one item in two small classes, so it was not chosen; on the frozen test it scores 94.0% against 93.2% (p = 0.39). The test set was then scored once (final_test.py; runs/final_v6/test_scores.json). Frontier reference on the same frozen test (not part of result; hosted models through Hugging Face Inference Providers, greedy, one run): with the same short task prompt our model gets, Kimi K3.1 Pro 78.4%, Qwen3.8-2.4T-A95B 70.6%, GLM-5.3 68.2%, gemma-4-31B-it 64.7%, gpt-oss-120b 45.4% on fresh_test; with the full style guide and five examples in the prompt, Kimi K3.1 Pro 96.1% (better than ours, p = 0.002), GLM-5.3 88.5%, Qwen3.8-2.4T-A95B 88.0%, gemma-4-31B-it 80.5%, gpt-oss-120b 64.2%. Median latency per sentence: 8.1 s for Kimi K3.1 Pro with the style guide; our model did all 948 test sentences in 56 s on one H100. The previous submission (v5) scores 82.5% on fresh_test. DeepSeek models drafted gold and are left out of the comparison."           # free form: anything else the judges should know
+limitations: "The frozen test is the honest number (93.2% match, 97.9% values); development numbers are higher partly because fresh_dev misses guided the last generator round. A frontier model given the full style guide (Kimi K3.1 Pro) is still more accurate on fresh text, at much higher latency and cost per sentence. Remaining errors: formats seen rarely in training (spaced decimals like 3. 4, mixed digit strings, formulas, Roman numerals in unusual places) and context-dependent hyphens and slashes. The real-text gold was drafted by DeepSeek models and adjudicated by AI reviewers with a value verifier and copy checks; the participant spot-checked items from the earlier real-text sets (wild), not the fresh sets, and no Tamil linguist wrote or reviewed the gold. Only one model size and one LoRA configuration were tested."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {model: "mistralai/Ministral-3-8B-Instruct-2512-BF16"}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}

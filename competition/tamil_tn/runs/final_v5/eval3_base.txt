@@ -1,0 +1,39 @@
+=== seed 1
+model mistralai/Ministral-3-8B-Instruct-2512-BF16 adapter - seed 1, 2083 items, 275 s
+ALL                    n= 2083  match   6.6%  faithful  18.0%  digits left 11.7%
+synthetic              n= 1300  match   5.5%  faithful  15.8%  digits left  7.5%
+split:infamily         n=  600  match   5.7%  faithful  16.5%  digits left  6.2%
+split:domain           n=  300  match   6.3%  faithful  18.0%  digits left  6.7%
+split:class            n=  100  match   0.0%  faithful   2.0%  digits left  7.0%
+split:hand             n=  200  match   8.0%  faithful  24.0%  digits left 10.5%
+split:paragraph        n=  100  match   2.0%  faithful   3.0%  digits left 13.0%
+split:real:wild        n=  255  match   9.0%  faithful  18.4%  digits left 22.0%
+split:real:wildtest    n=  150  match   7.3%  faithful  26.0%  digits left 10.7%
+split:real:wild3       n=  189  match   7.9%  faithful  20.6%  digits left 18.0%
+split:real:wild4       n=  189  match   9.0%  faithful  23.3%  digits left 21.2%
+=== seed 2
+model mistralai/Ministral-3-8B-Instruct-2512-BF16 adapter - seed 2, 2083 items, 301 s
+ALL                    n= 2083  match   7.6%  faithful  19.5%  digits left 12.9%
+synthetic              n= 1300  match   7.1%  faithful  18.3%  digits left  9.6%
+split:infamily         n=  600  match   7.2%  faithful  20.5%  digits left  8.8%
+split:domain           n=  300  match   8.7%  faithful  20.7%  digits left 10.0%
+split:class            n=  100  match   0.0%  faithful   2.0%  digits left  3.0%
+split:hand             n=  200  match  11.5%  faithful  25.5%  digits left  9.0%
+split:paragraph        n=  100  match   0.0%  faithful   0.0%  digits left 21.0%
+split:real:wild        n=  255  match   9.0%  faithful  18.4%  digits left 20.8%
+split:real:wildtest    n=  150  match   8.0%  faithful  26.0%  digits left 10.7%
+split:real:wild3       n=  189  match   7.4%  faithful  20.6%  digits left 18.0%
+split:real:wild4       n=  189  match   9.0%  faithful  23.3%  digits left 21.2%
+=== seed 3
+model mistralai/Ministral-3-8B-Instruct-2512-BF16 adapter - seed 3, 2083 items, 401 s
+ALL                    n= 2083  match   6.7%  faithful  19.2%  digits left 12.3%
+synthetic              n= 1300  match   5.6%  faithful  17.7%  digits left  8.5%
+split:infamily         n=  600  match   6.3%  faithful  19.3%  digits left  7.2%
+split:domain           n=  300  match   4.7%  faithful  16.7%  digits left 10.0%
+split:class            n=  100  match   0.0%  faithful   4.0%  digits left  4.0%
+split:hand             n=  200  match  10.0%  faithful  28.5%  digits left  8.0%
+split:paragraph        n=  100  match   1.0%  faithful   3.0%  digits left 18.0%
+split:real:wild        n=  255  match   9.4%  faithful  18.4%  digits left 21.6%
+split:real:wildtest    n=  150  match   8.0%  faithful  26.0%  digits left 10.7%
+split:real:wild3       n=  189  match   7.4%  faithful  20.6%  digits left 17.5%
+split:real:wild4       n=  189  match   9.0%  faithful  23.3%  digits left 21.7%

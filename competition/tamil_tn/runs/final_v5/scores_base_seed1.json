@@ -1,0 +1,233 @@
+{
+ "ALL": {
+  "n": 2083,
+  "match": 0.0658,
+  "strict": 0.0456,
+  "faithful": 0.18,
+  "digits_left": 0.1171
+ },
+ "split:infamily": {
+  "n": 600,
+  "match": 0.0567,
+  "strict": 0.0367,
+  "faithful": 0.165,
+  "digits_left": 0.0617
+ },
+ "split:domain": {
+  "n": 300,
+  "match": 0.0633,
+  "strict": 0.0533,
+  "faithful": 0.18,
+  "digits_left": 0.0667
+ },
+ "split:class": {
+  "n": 100,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.02,
+  "digits_left": 0.07
+ },
+ "split:hand": {
+  "n": 200,
+  "match": 0.08,
+  "strict": 0.055,
+  "faithful": 0.24,
+  "digits_left": 0.105
+ },
+ "split:paragraph": {
+  "n": 100,
+  "match": 0.02,
+  "strict": 0.0,
+  "faithful": 0.03,
+  "digits_left": 0.13
+ },
+ "split:real:wild": {
+  "n": 255,
+  "match": 0.0902,
+  "strict": 0.0588,
+  "faithful": 0.1843,
+  "digits_left": 0.2196
+ },
+ "split:real:wildtest": {
+  "n": 150,
+  "match": 0.0733,
+  "strict": 0.0467,
+  "faithful": 0.26,
+  "digits_left": 0.1067
+ },
+ "split:real:wild3": {
+  "n": 189,
+  "match": 0.0794,
+  "strict": 0.0476,
+  "faithful": 0.2063,
+  "digits_left": 0.1799
+ },
+ "split:real:wild4": {
+  "n": 189,
+  "match": 0.0899,
+  "strict": 0.0794,
+  "faithful": 0.2328,
+  "digits_left": 0.2116
+ },
+ "class:cardinal": {
+  "n": 143,
+  "match": 0.1259,
+  "strict": 0.1049,
+  "faithful": 0.2587,
+  "digits_left": 0.0979
+ },
+ "class:rupee": {
+  "n": 70,
+  "match": 0.0286,
+  "strict": 0.0286,
+  "faithful": 0.1429,
+  "digits_left": 0.0286
+ },
+ "class:dollar": {
+  "n": 70,
+  "match": 0.0714,
+  "strict": 0.0286,
+  "faithful": 0.2286,
+  "digits_left": 0.0714
+ },
+ "class:percent": {
+  "n": 140,
+  "match": 0.1786,
+  "strict": 0.1,
+  "faithful": 0.3214,
+  "digits_left": 0.1071
+ },
+ "class:date": {
+  "n": 161,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.0807,
+  "digits_left": 0.0745
+ },
+ "class:phone": {
+  "n": 70,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.0143,
+  "digits_left": 0.0286
+ },
+ "class:ordinal": {
+  "n": 122,
+  "match": 0.1721,
+  "strict": 0.1475,
+  "faithful": 0.3115,
+  "digits_left": 0.1475
+ },
+ "class:year": {
+  "n": 148,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.0676,
+  "digits_left": 0.3378
+ },
+ "class:unit": {
+  "n": 139,
+  "match": 0.1871,
+  "strict": 0.1295,
+  "faithful": 0.3957,
+  "digits_left": 0.0504
+ },
+ "class:time": {
+  "n": 133,
+  "match": 0.1504,
+  "strict": 0.1128,
+  "faithful": 0.3684,
+  "digits_left": 0.0451
+ },
+ "class:range": {
+  "n": 139,
+  "match": 0.0504,
+  "strict": 0.036,
+  "faithful": 0.1439,
+  "digits_left": 0.0576
+ },
+ "class:fraction": {
+  "n": 95,
+  "match": 0.0105,
+  "strict": 0.0105,
+  "faithful": 0.0421,
+  "digits_left": 0.0632
+ },
+ "class:score": {
+  "n": 75,
+  "match": 0.0267,
+  "strict": 0.0133,
+  "faithful": 0.0933,
+  "digits_left": 0.0267
+ },
+ "class:trainno": {
+  "n": 71,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.0,
+  "digits_left": 0.1831
+ },
+ "class:alnum": {
+  "n": 98,
+  "match": 0.0204,
+  "strict": 0.0102,
+  "faithful": 0.3061,
+  "digits_left": 0.3673
+ },
+ "class:nochange": {
+  "n": 68,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.1765,
+  "digits_left": 0.0441
+ },
+ "class:cricket": {
+  "n": 100,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.02,
+  "digits_left": 0.07
+ },
+ "class:multi": {
+  "n": 12,
+  "match": 0.0833,
+  "strict": 0.0,
+  "faithful": 0.1667,
+  "digits_left": 0.0833
+ },
+ "class:paragraph": {
+  "n": 100,
+  "match": 0.02,
+  "strict": 0.0,
+  "faithful": 0.03,
+  "digits_left": 0.13
+ },
+ "class:money": {
+  "n": 104,
+  "match": 0.0481,
+  "strict": 0.0288,
+  "faithful": 0.1538,
+  "digits_left": 0.1731
+ },
+ "class:time24": {
+  "n": 18,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.1667,
+  "digits_left": 0.2222
+ },
+ "class:negative": {
+  "n": 7,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.2857,
+  "digits_left": 0.2857
+ },
+ "synthetic": {
+  "n": 1300,
+  "match": 0.0546,
+  "strict": 0.0377,
+  "faithful": 0.1585,
+  "digits_left": 0.0754
+ }
+}

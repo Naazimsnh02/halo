@@ -1,0 +1,39 @@
+=== seed 1
+model mistralai/Ministral-3-8B-Instruct-2512-BF16 adapter /ckpt/v3/checkpoint-792 seed 1, 2083 items, 115 s
+ALL                    n= 2083  match  87.7%  faithful  93.5%  digits left  0.2%
+synthetic              n= 1300  match  87.2%  faithful  93.2%  digits left  0.0%
+split:infamily         n=  600  match  96.2%  faithful  97.5%  digits left  0.0%
+split:domain           n=  300  match  96.7%  faithful  98.3%  digits left  0.0%
+split:class            n=  100  match   0.0%  faithful  50.0%  digits left  0.0%
+split:hand             n=  200  match  92.0%  faithful  96.0%  digits left  0.0%
+split:paragraph        n=  100  match  83.0%  faithful  89.0%  digits left  0.0%
+split:real:wild        n=  255  match  94.1%  faithful  98.0%  digits left  0.0%
+split:real:wildtest    n=  150  match  94.7%  faithful  98.7%  digits left  0.7%
+split:real:wild3       n=  189  match  79.4%  faithful  85.2%  digits left  1.6%
+split:real:wild4       n=  189  match  85.2%  faithful  94.2%  digits left  0.0%
+=== seed 2
+model mistralai/Ministral-3-8B-Instruct-2512-BF16 adapter /ckpt/v3/checkpoint-792 seed 2, 2083 items, 109 s
+ALL                    n= 2083  match  88.0%  faithful  94.1%  digits left  0.2%
+synthetic              n= 1300  match  87.7%  faithful  94.2%  digits left  0.0%
+split:infamily         n=  600  match  94.8%  faithful  96.8%  digits left  0.0%
+split:domain           n=  300  match  98.0%  faithful  98.7%  digits left  0.0%
+split:class            n=  100  match   0.0%  faithful  64.0%  digits left  0.0%
+split:hand             n=  200  match  94.5%  faithful  96.0%  digits left  0.0%
+split:paragraph        n=  100  match  88.0%  faithful  91.0%  digits left  0.0%
+split:real:wild        n=  255  match  94.1%  faithful  98.0%  digits left  0.0%
+split:real:wildtest    n=  150  match  94.7%  faithful  98.7%  digits left  0.7%
+split:real:wild3       n=  189  match  79.4%  faithful  85.2%  digits left  1.6%
+split:real:wild4       n=  189  match  85.2%  faithful  94.2%  digits left  0.0%
+=== seed 3
+model mistralai/Ministral-3-8B-Instruct-2512-BF16 adapter /ckpt/v3/checkpoint-792 seed 3, 2083 items, 132 s
+ALL                    n= 2083  match  87.4%  faithful  94.3%  digits left  0.2%
+synthetic              n= 1300  match  86.9%  faithful  94.5%  digits left  0.0%
+split:infamily         n=  600  match  93.7%  faithful  97.0%  digits left  0.0%
+split:domain           n=  300  match  98.7%  faithful  99.0%  digits left  0.0%
+split:class            n=  100  match   0.0%  faithful  64.0%  digits left  0.0%
+split:hand             n=  200  match  93.0%  faithful  98.0%  digits left  0.0%
+split:paragraph        n=  100  match  85.0%  faithful  89.0%  digits left  0.0%
+split:real:wild        n=  255  match  93.7%  faithful  97.7%  digits left  0.0%
+split:real:wildtest    n=  150  match  94.7%  faithful  98.7%  digits left  0.7%
+split:real:wild3       n=  189  match  79.4%  faithful  85.2%  digits left  1.6%
+split:real:wild4       n=  189  match  85.2%  faithful  94.2%  digits left  0.0%

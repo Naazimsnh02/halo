@@ -1,0 +1,8 @@
+data/train.jsonl
+data/pool_real.jsonl
+runs/daytona/*/adapter/
+runs/daytona/*/eval/eval_seed*.jsonl
+runs/daytona/pool_v6a/pred/
+data/pseudo.jsonl
+data/eval_v5.jsonl
+data/eval_s1000_all.jsonl

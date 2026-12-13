@@ -1,0 +1,12 @@
+Gate: 150 items (seed 101), greedy. match = canonical match with gold or an accepted reading;
+valErr = the spoken figures (with case suffixes) match no accepted reading. Prompt: instruction in the user turn.
+
+model                                     match valErr | cardina   rupee  dollar percent    date   phone
+deepseek-ai_DeepSeek-V4.1-Flash-1017      94.0%   4.7% |    100%     84%    100%    100%     80%    100%
+moonshotai_Kimi-K3.1-Pro                  89.3%   6.7% |    100%     96%     96%    100%     64%     80%
+deepseek-ai_DeepSeek-V4-Pro-0813          81.3%   9.3% |     92%     80%     96%     88%     64%     68%
+zai-org_GLM-5.4                           61.3%  33.3% |     68%     76%     76%     96%     24%     28%
+openai_gpt-oss-120b                       41.3%  48.0% |     36%     40%     48%     88%     20%     16%
+Qwen_Qwen3.8-27B                          40.7%  58.7% |     28%     56%     52%     60%     12%     36%
+google_gemma-3-27b-it                     40.0%  44.0% |     40%     68%     76%     40%     12%      4%
+mistral_Ministral-8B-base                 14.0%  82.0% |     16%     20%      8%     32%      4%      4%

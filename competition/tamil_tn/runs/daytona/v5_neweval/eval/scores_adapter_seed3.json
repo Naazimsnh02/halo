@@ -1,0 +1,745 @@
+{
+ "ALL": {
+  "n": 2183,
+  "match": 0.7613,
+  "strict": 0.7132,
+  "faithful": 0.8699,
+  "digits_left": 0.005
+ },
+ "split:infamily": {
+  "n": 600,
+  "match": 0.7533,
+  "strict": 0.725,
+  "faithful": 0.87,
+  "digits_left": 0.0083
+ },
+ "split:domain": {
+  "n": 300,
+  "match": 0.7667,
+  "strict": 0.7267,
+  "faithful": 0.8933,
+  "digits_left": 0.0
+ },
+ "split:class": {
+  "n": 100,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.23,
+  "digits_left": 0.0
+ },
+ "split:hand": {
+  "n": 200,
+  "match": 0.74,
+  "strict": 0.72,
+  "faithful": 0.895,
+  "digits_left": 0.0
+ },
+ "split:contrast": {
+  "n": 100,
+  "match": 0.68,
+  "strict": 0.67,
+  "faithful": 0.77,
+  "digits_left": 0.0
+ },
+ "split:paragraph": {
+  "n": 100,
+  "match": 0.5,
+  "strict": 0.41,
+  "faithful": 0.75,
+  "digits_left": 0.03
+ },
+ "split:real:wild": {
+  "n": 255,
+  "match": 0.9451,
+  "strict": 0.8706,
+  "faithful": 0.9765,
+  "digits_left": 0.0
+ },
+ "split:real:wildtest": {
+  "n": 150,
+  "match": 0.96,
+  "strict": 0.8533,
+  "faithful": 0.9867,
+  "digits_left": 0.0067
+ },
+ "split:real:wild3": {
+  "n": 189,
+  "match": 0.8995,
+  "strict": 0.8254,
+  "faithful": 0.9471,
+  "digits_left": 0.0053
+ },
+ "split:real:wild4": {
+  "n": 189,
+  "match": 0.8413,
+  "strict": 0.7725,
+  "faithful": 0.9471,
+  "digits_left": 0.0053
+ },
+ "class:cardinal": {
+  "n": 126,
+  "match": 0.8492,
+  "strict": 0.8333,
+  "faithful": 0.8889,
+  "digits_left": 0.0079
+ },
+ "class:rupee": {
+  "n": 53,
+  "match": 0.717,
+  "strict": 0.717,
+  "faithful": 0.8491,
+  "digits_left": 0.0
+ },
+ "class:dollar": {
+  "n": 52,
+  "match": 0.7692,
+  "strict": 0.7692,
+  "faithful": 1.0,
+  "digits_left": 0.0
+ },
+ "class:currency": {
+  "n": 52,
+  "match": 0.6346,
+  "strict": 0.6346,
+  "faithful": 1.0,
+  "digits_left": 0.0
+ },
+ "class:percent": {
+  "n": 122,
+  "match": 0.9754,
+  "strict": 0.7951,
+  "faithful": 0.9918,
+  "digits_left": 0.0
+ },
+ "class:date": {
+  "n": 143,
+  "match": 0.9441,
+  "strict": 0.9371,
+  "faithful": 0.951,
+  "digits_left": 0.0
+ },
+ "class:phone": {
+  "n": 51,
+  "match": 0.8824,
+  "strict": 0.5294,
+  "faithful": 0.8824,
+  "digits_left": 0.0
+ },
+ "class:ordinal": {
+  "n": 103,
+  "match": 1.0,
+  "strict": 0.9903,
+  "faithful": 1.0,
+  "digits_left": 0.0
+ },
+ "class:year": {
+  "n": 129,
+  "match": 0.9147,
+  "strict": 0.8992,
+  "faithful": 0.9225,
+  "digits_left": 0.0
+ },
+ "class:unit": {
+  "n": 139,
+  "match": 0.8777,
+  "strict": 0.8129,
+  "faithful": 0.9928,
+  "digits_left": 0.0
+ },
+ "class:time": {
+  "n": 124,
+  "match": 0.8952,
+  "strict": 0.8548,
+  "faithful": 0.9355,
+  "digits_left": 0.0
+ },
+ "class:range": {
+  "n": 139,
+  "match": 0.9568,
+  "strict": 0.8705,
+  "faithful": 0.9712,
+  "digits_left": 0.0
+ },
+ "class:fraction": {
+  "n": 83,
+  "match": 0.8795,
+  "strict": 0.8795,
+  "faithful": 0.9036,
+  "digits_left": 0.0
+ },
+ "class:score": {
+  "n": 75,
+  "match": 0.8533,
+  "strict": 0.8533,
+  "faithful": 0.9067,
+  "digits_left": 0.0
+ },
+ "class:cricket": {
+  "n": 133,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.1805,
+  "digits_left": 0.0
+ },
+ "class:slash": {
+  "n": 67,
+  "match": 0.3881,
+  "strict": 0.3284,
+  "faithful": 0.5075,
+  "digits_left": 0.0
+ },
+ "class:hyphen": {
+  "n": 66,
+  "match": 0.1212,
+  "strict": 0.1061,
+  "faithful": 0.8485,
+  "digits_left": 0.0
+ },
+ "class:trainno": {
+  "n": 54,
+  "match": 0.9815,
+  "strict": 0.9815,
+  "faithful": 1.0,
+  "digits_left": 0.0
+ },
+ "class:alnum": {
+  "n": 81,
+  "match": 0.8765,
+  "strict": 0.8395,
+  "faithful": 0.9383,
+  "digits_left": 0.0123
+ },
+ "class:latin": {
+  "n": 51,
+  "match": 0.7059,
+  "strict": 0.6863,
+  "faithful": 0.9412,
+  "digits_left": 0.0
+ },
+ "class:latincode": {
+  "n": 51,
+  "match": 0.1569,
+  "strict": 0.1569,
+  "faithful": 0.6078,
+  "digits_left": 0.098
+ },
+ "class:nochange": {
+  "n": 51,
+  "match": 1.0,
+  "strict": 1.0,
+  "faithful": 1.0,
+  "digits_left": 0.0
+ },
+ "class:multi": {
+  "n": 9,
+  "match": 1.0,
+  "strict": 1.0,
+  "faithful": 1.0,
+  "digits_left": 0.0
+ },
+ "class:paragraph": {
+  "n": 100,
+  "match": 0.5,
+  "strict": 0.41,
+  "faithful": 0.75,
+  "digits_left": 0.03
+ },
+ "class:money": {
+  "n": 104,
+  "match": 0.8654,
+  "strict": 0.7404,
+  "faithful": 0.9808,
+  "digits_left": 0.0096
+ },
+ "class:time24": {
+  "n": 18,
+  "match": 0.7222,
+  "strict": 0.6111,
+  "faithful": 0.8333,
+  "digits_left": 0.0
+ },
+ "class:negative": {
+  "n": 7,
+  "match": 0.8571,
+  "strict": 0.8571,
+  "faithful": 1.0,
+  "digits_left": 0.0
+ },
+ "synthetic": {
+  "n": 1400,
+  "match": 0.6771,
+  "strict": 0.6464,
+  "faithful": 0.8171,
+  "digits_left": 0.0057
+ },
+ "v6": {
+  "ALL": {
+   "n": 2183,
+   "match": 0.7613,
+   "strict": 0.7132,
+   "faithful": 0.8699,
+   "digits_left": 0.005,
+   "match_v6": 0.7618,
+   "values": 0.9473,
+   "unconverted": 0.0055,
+   "copy": 0.9721,
+   "value_correct": 0.9469
+  },
+  "split:infamily": {
+   "n": 600,
+   "match": 0.7533,
+   "strict": 0.725,
+   "faithful": 0.87,
+   "digits_left": 0.0083,
+   "match_v6": 0.7533,
+   "values": 0.9517,
+   "unconverted": 0.0083,
+   "copy": 0.9783,
+   "value_correct": 0.9517
+  },
+  "class:cardinal": {
+   "n": 126,
+   "match": 0.8492,
+   "strict": 0.8333,
+   "faithful": 0.8889,
+   "digits_left": 0.0079,
+   "match_v6": 0.8492,
+   "values": 0.9127,
+   "unconverted": 0.0079,
+   "copy": 0.9841,
+   "value_correct": 0.9127
+  },
+  "class:rupee": {
+   "n": 53,
+   "match": 0.717,
+   "strict": 0.717,
+   "faithful": 0.8491,
+   "digits_left": 0.0,
+   "match_v6": 0.717,
+   "values": 0.9811,
+   "unconverted": 0.0,
+   "copy": 0.8302,
+   "value_correct": 0.9811
+  },
+  "class:dollar": {
+   "n": 52,
+   "match": 0.7692,
+   "strict": 0.7692,
+   "faithful": 1.0,
+   "digits_left": 0.0,
+   "match_v6": 0.7692,
+   "values": 1.0,
+   "unconverted": 0.0,
+   "copy": 1.0,
+   "value_correct": 1.0
+  },
+  "class:currency": {
+   "n": 52,
+   "match": 0.6346,
+   "strict": 0.6346,
+   "faithful": 1.0,
+   "digits_left": 0.0,
+   "match_v6": 0.6346,
+   "values": 1.0,
+   "unconverted": 0.0,
+   "copy": 0.9808,
+   "value_correct": 1.0
+  },
+  "class:percent": {
+   "n": 122,
+   "match": 0.9754,
+   "strict": 0.7951,
+   "faithful": 0.9918,
+   "digits_left": 0.0,
+   "match_v6": 0.9754,
+   "values": 0.9918,
+   "unconverted": 0.0,
+   "copy": 0.9836,
+   "value_correct": 0.9918
+  },
+  "class:date": {
+   "n": 143,
+   "match": 0.9441,
+   "strict": 0.9371,
+   "faithful": 0.951,
+   "digits_left": 0.0,
+   "match_v6": 0.9441,
+   "values": 0.986,
+   "unconverted": 0.0,
+   "copy": 0.986,
+   "value_correct": 0.986
+  },
+  "class:phone": {
+   "n": 51,
+   "match": 0.8824,
+   "strict": 0.5294,
+   "faithful": 0.8824,
+   "digits_left": 0.0,
+   "match_v6": 0.8824,
+   "values": 0.9412,
+   "unconverted": 0.0,
+   "copy": 0.9216,
+   "value_correct": 0.9412
+  },
+  "class:ordinal": {
+   "n": 103,
+   "match": 1.0,
+   "strict": 0.9903,
+   "faithful": 1.0,
+   "digits_left": 0.0,
+   "match_v6": 1.0,
+   "values": 1.0,
+   "unconverted": 0.0,
+   "copy": 1.0,
+   "value_correct": 1.0
+  },
+  "class:year": {
+   "n": 129,
+   "match": 0.9147,
+   "strict": 0.8992,
+   "faithful": 0.9225,
+   "digits_left": 0.0,
+   "match_v6": 0.9147,
+   "values": 0.9922,
+   "unconverted": 0.0,
+   "copy": 0.9922,
+   "value_correct": 0.9922
+  },
+  "class:unit": {
+   "n": 139,
+   "match": 0.8777,
+   "strict": 0.8129,
+   "faithful": 0.9928,
+   "digits_left": 0.0,
+   "match_v6": 0.8777,
+   "values": 0.9928,
+   "unconverted": 0.0,
+   "copy": 0.9424,
+   "value_correct": 0.9928
+  },
+  "class:time": {
+   "n": 124,
+   "match": 0.8952,
+   "strict": 0.8548,
+   "faithful": 0.9355,
+   "digits_left": 0.0,
+   "match_v6": 0.8952,
+   "values": 0.9435,
+   "unconverted": 0.0,
+   "copy": 0.9919,
+   "value_correct": 0.9435
+  },
+  "class:range": {
+   "n": 139,
+   "match": 0.9568,
+   "strict": 0.8705,
+   "faithful": 0.9712,
+   "digits_left": 0.0,
+   "match_v6": 0.9568,
+   "values": 0.9784,
+   "unconverted": 0.0,
+   "copy": 1.0,
+   "value_correct": 0.9784
+  },
+  "class:fraction": {
+   "n": 83,
+   "match": 0.8795,
+   "strict": 0.8795,
+   "faithful": 0.9036,
+   "digits_left": 0.0,
+   "match_v6": 0.8795,
+   "values": 0.9759,
+   "unconverted": 0.0,
+   "copy": 0.988,
+   "value_correct": 0.9759
+  },
+  "class:score": {
+   "n": 75,
+   "match": 0.8533,
+   "strict": 0.8533,
+   "faithful": 0.9067,
+   "digits_left": 0.0,
+   "match_v6": 0.8533,
+   "values": 0.9733,
+   "unconverted": 0.0,
+   "copy": 0.9867,
+   "value_correct": 0.9733
+  },
+  "class:cricket": {
+   "n": 133,
+   "match": 0.0,
+   "strict": 0.0,
+   "faithful": 0.1805,
+   "digits_left": 0.0,
+   "match_v6": 0.0,
+   "values": 0.812,
+   "unconverted": 0.0,
+   "copy": 1.0,
+   "value_correct": 0.812
+  },
+  "class:slash": {
+   "n": 67,
+   "match": 0.3881,
+   "strict": 0.3284,
+   "faithful": 0.5075,
+   "digits_left": 0.0,
+   "match_v6": 0.3881,
+   "values": 0.8358,
+   "unconverted": 0.0,
+   "copy": 1.0,
+   "value_correct": 0.8358
+  },
+  "class:hyphen": {
+   "n": 66,
+   "match": 0.1212,
+   "strict": 0.1061,
+   "faithful": 0.8485,
+   "digits_left": 0.0,
+   "match_v6": 0.1212,
+   "values": 0.9848,
+   "unconverted": 0.0,
+   "copy": 1.0,
+   "value_correct": 0.9848
+  },
+  "class:trainno": {
+   "n": 54,
+   "match": 0.9815,
+   "strict": 0.9815,
+   "faithful": 1.0,
+   "digits_left": 0.0,
+   "match_v6": 0.9815,
+   "values": 1.0,
+   "unconverted": 0.0,
+   "copy": 1.0,
+   "value_correct": 1.0
+  },
+  "class:alnum": {
+   "n": 81,
+   "match": 0.8765,
+   "strict": 0.8395,
+   "faithful": 0.9383,
+   "digits_left": 0.0123,
+   "match_v6": 0.8765,
+   "values": 0.963,
+   "unconverted": 0.0123,
+   "copy": 0.9877,
+   "value_correct": 0.963
+  },
+  "class:latin": {
+   "n": 51,
+   "match": 0.7059,
+   "strict": 0.6863,
+   "faithful": 0.9412,
+   "digits_left": 0.0,
+   "match_v6": 0.7059,
+   "values": 0.9412,
+   "unconverted": 0.0,
+   "copy": 0.7451,
+   "value_correct": 0.9412
+  },
+  "class:latincode": {
+   "n": 51,
+   "match": 0.1569,
+   "strict": 0.1569,
+   "faithful": 0.6078,
+   "digits_left": 0.098,
+   "match_v6": 0.1569,
+   "values": 0.6471,
+   "unconverted": 0.098,
+   "copy": 0.9804,
+   "value_correct": 0.6471
+  },
+  "class:nochange": {
+   "n": 51,
+   "match": 1.0,
+   "strict": 1.0,
+   "faithful": 1.0,
+   "digits_left": 0.0,
+   "match_v6": 1.0,
+   "values": 1.0,
+   "unconverted": 0.0,
+   "copy": 1.0,
+   "value_correct": 1.0
+  },
+  "split:domain": {
+   "n": 300,
+   "match": 0.7667,
+   "strict": 0.7267,
+   "faithful": 0.8933,
+   "digits_left": 0.0,
+   "match_v6": 0.7667,
+   "values": 0.94,
+   "unconverted": 0.0,
+   "copy": 0.97,
+   "value_correct": 0.94
+  },
+  "split:class": {
+   "n": 100,
+   "match": 0.0,
+   "strict": 0.0,
+   "faithful": 0.23,
+   "digits_left": 0.0,
+   "match_v6": 0.0,
+   "values": 0.81,
+   "unconverted": 0.0,
+   "copy": 1.0,
+   "value_correct": 0.81
+  },
+  "split:hand": {
+   "n": 200,
+   "match": 0.74,
+   "strict": 0.72,
+   "faithful": 0.895,
+   "digits_left": 0.0,
+   "match_v6": 0.74,
+   "values": 0.93,
+   "unconverted": 0.0,
+   "copy": 0.945,
+   "value_correct": 0.93
+  },
+  "class:multi": {
+   "n": 9,
+   "match": 1.0,
+   "strict": 1.0,
+   "faithful": 1.0,
+   "digits_left": 0.0,
+   "match_v6": 1.0,
+   "values": 1.0,
+   "unconverted": 0.0,
+   "copy": 1.0,
+   "value_correct": 1.0
+  },
+  "split:contrast": {
+   "n": 100,
+   "match": 0.68,
+   "strict": 0.67,
+   "faithful": 0.77,
+   "digits_left": 0.0,
+   "match_v6": 0.68,
+   "values": 0.98,
+   "unconverted": 0.0,
+   "copy": 1.0,
+   "value_correct": 0.98
+  },
+  "split:paragraph": {
+   "n": 100,
+   "match": 0.5,
+   "strict": 0.41,
+   "faithful": 0.75,
+   "digits_left": 0.03,
+   "match_v6": 0.51,
+   "values": 0.84,
+   "unconverted": 0.03,
+   "copy": 0.93,
+   "value_correct": 0.84
+  },
+  "class:paragraph": {
+   "n": 100,
+   "match": 0.5,
+   "strict": 0.41,
+   "faithful": 0.75,
+   "digits_left": 0.03,
+   "match_v6": 0.51,
+   "values": 0.84,
+   "unconverted": 0.03,
+   "copy": 0.93,
+   "value_correct": 0.84
+  },
+  "split:real:wild": {
+   "n": 255,
+   "match": 0.9451,
+   "strict": 0.8706,
+   "faithful": 0.9765,
+   "digits_left": 0.0,
+   "match_v6": 0.9451,
+   "values": 0.9843,
+   "unconverted": 0.0,
+   "copy": 0.9765,
+   "value_correct": 0.9843
+  },
+  "class:money": {
+   "n": 104,
+   "match": 0.8654,
+   "strict": 0.7404,
+   "faithful": 0.9808,
+   "digits_left": 0.0096,
+   "match_v6": 0.8654,
+   "values": 0.9904,
+   "unconverted": 0.0096,
+   "copy": 0.9423,
+   "value_correct": 0.9808
+  },
+  "split:real:wildtest": {
+   "n": 150,
+   "match": 0.96,
+   "strict": 0.8533,
+   "faithful": 0.9867,
+   "digits_left": 0.0067,
+   "match_v6": 0.96,
+   "values": 0.9933,
+   "unconverted": 0.0067,
+   "copy": 0.9933,
+   "value_correct": 0.9933
+  },
+  "split:real:wild3": {
+   "n": 189,
+   "match": 0.8995,
+   "strict": 0.8254,
+   "faithful": 0.9471,
+   "digits_left": 0.0053,
+   "match_v6": 0.8995,
+   "values": 0.963,
+   "unconverted": 0.0053,
+   "copy": 0.9735,
+   "value_correct": 0.963
+  },
+  "class:time24": {
+   "n": 18,
+   "match": 0.7222,
+   "strict": 0.6111,
+   "faithful": 0.8333,
+   "digits_left": 0.0,
+   "match_v6": 0.7222,
+   "values": 0.8333,
+   "unconverted": 0.0556,
+   "copy": 0.9444,
+   "value_correct": 0.8333
+  },
+  "split:real:wild4": {
+   "n": 189,
+   "match": 0.8413,
+   "strict": 0.7725,
+   "faithful": 0.9471,
+   "digits_left": 0.0053,
+   "match_v6": 0.8413,
+   "values": 0.9735,
+   "unconverted": 0.0106,
+   "copy": 0.9524,
+   "value_correct": 0.9683
+  },
+  "class:negative": {
+   "n": 7,
+   "match": 0.8571,
+   "strict": 0.8571,
+   "faithful": 1.0,
+   "digits_left": 0.0,
+   "match_v6": 0.8571,
+   "values": 1.0,
+   "unconverted": 0.0,
+   "copy": 1.0,
+   "value_correct": 1.0
+  },
+  "synthetic": {
+   "n": 1400,
+   "match": 0.6771,
+   "strict": 0.6464,
+   "faithful": 0.8171,
+   "digits_left": 0.0057,
+   "match_v6": 0.6779,
+   "values": 0.93,
+   "unconverted": 0.0057,
+   "copy": 0.9714,
+   "value_correct": 0.93
+  }
+ }
+}

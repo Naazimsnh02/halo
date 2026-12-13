@@ -1,0 +1,3110 @@
+{
+ "real": {
+  "base|wild|old": {
+   "n": 255,
+   "match": 23,
+   "match_v6": 23,
+   "faithful": 47,
+   "digits_left": 56,
+   "values": 49,
+   "unconverted": 56,
+   "copy": 131,
+   "verifier_flag": 202
+  },
+  "base|wildtest|old": {
+   "n": 150,
+   "match": 11,
+   "match_v6": 11,
+   "faithful": 39,
+   "digits_left": 16,
+   "values": 41,
+   "unconverted": 16,
+   "copy": 82,
+   "verifier_flag": 105
+  },
+  "base|wild3|old": {
+   "n": 189,
+   "match": 15,
+   "match_v6": 15,
+   "faithful": 39,
+   "digits_left": 34,
+   "values": 49,
+   "unconverted": 34,
+   "copy": 111,
+   "verifier_flag": 140
+  },
+  "base|wild4|old": {
+   "n": 189,
+   "match": 17,
+   "match_v6": 17,
+   "faithful": 44,
+   "digits_left": 40,
+   "values": 52,
+   "unconverted": 41,
+   "copy": 96,
+   "verifier_flag": 135
+  },
+  "base|wild|new": {
+   "n": 255,
+   "match": 23,
+   "match_v6": 23,
+   "faithful": 48,
+   "digits_left": 56,
+   "values": 49,
+   "unconverted": 56,
+   "copy": 131,
+   "verifier_flag": 202
+  },
+  "base|wildtest|new": {
+   "n": 150,
+   "match": 11,
+   "match_v6": 11,
+   "faithful": 39,
+   "digits_left": 16,
+   "values": 41,
+   "unconverted": 16,
+   "copy": 82,
+   "verifier_flag": 105
+  },
+  "base|wild3|new": {
+   "n": 189,
+   "match": 19,
+   "match_v6": 19,
+   "faithful": 50,
+   "digits_left": 34,
+   "values": 49,
+   "unconverted": 34,
+   "copy": 111,
+   "verifier_flag": 140
+  },
+  "base|wild4|new": {
+   "n": 189,
+   "match": 18,
+   "match_v6": 18,
+   "faithful": 51,
+   "digits_left": 40,
+   "values": 52,
+   "unconverted": 41,
+   "copy": 97,
+   "verifier_flag": 135
+  },
+  "v2|wild|old": {
+   "n": 255,
+   "match": 233,
+   "match_v6": 233,
+   "faithful": 245,
+   "digits_left": 0,
+   "values": 245,
+   "unconverted": 0,
+   "copy": 242,
+   "verifier_flag": 8
+  },
+  "v2|wildtest|old": {
+   "n": 150,
+   "match": 133,
+   "match_v6": 133,
+   "faithful": 142,
+   "digits_left": 1,
+   "values": 144,
+   "unconverted": 1,
+   "copy": 144,
+   "verifier_flag": 4
+  },
+  "v2|wild3|old": {
+   "n": 189,
+   "match": 144,
+   "match_v6": 144,
+   "faithful": 160,
+   "digits_left": 2,
+   "values": 170,
+   "unconverted": 2,
+   "copy": 181,
+   "verifier_flag": 12
+  },
+  "v2|wild|new": {
+   "n": 255,
+   "match": 233,
+   "match_v6": 233,
+   "faithful": 244,
+   "digits_left": 0,
+   "values": 245,
+   "unconverted": 0,
+   "copy": 243,
+   "verifier_flag": 8
+  },
+  "v2|wildtest|new": {
+   "n": 150,
+   "match": 136,
+   "match_v6": 136,
+   "faithful": 143,
+   "digits_left": 1,
+   "values": 143,
+   "unconverted": 1,
+   "copy": 145,
+   "verifier_flag": 4
+  },
+  "v2|wild3|new": {
+   "n": 189,
+   "match": 153,
+   "match_v6": 153,
+   "faithful": 168,
+   "digits_left": 2,
+   "values": 171,
+   "unconverted": 2,
+   "copy": 181,
+   "verifier_flag": 12
+  },
+  "v3|wild|old": {
+   "n": 255,
+   "match": 238,
+   "match_v6": 238,
+   "faithful": 248,
+   "digits_left": 1,
+   "values": 249,
+   "unconverted": 1,
+   "copy": 248,
+   "verifier_flag": 4
+  },
+  "v3|wildtest|old": {
+   "n": 150,
+   "match": 142,
+   "match_v6": 142,
+   "faithful": 148,
+   "digits_left": 1,
+   "values": 149,
+   "unconverted": 1,
+   "copy": 147,
+   "verifier_flag": 2
+  },
+  "v3|wild3|old": {
+   "n": 189,
+   "match": 150,
+   "match_v6": 150,
+   "faithful": 161,
+   "digits_left": 3,
+   "values": 170,
+   "unconverted": 3,
+   "copy": 184,
+   "verifier_flag": 17
+  },
+  "v3|wild|new": {
+   "n": 255,
+   "match": 240,
+   "match_v6": 240,
+   "faithful": 249,
+   "digits_left": 1,
+   "values": 249,
+   "unconverted": 1,
+   "copy": 250,
+   "verifier_flag": 4
+  },
+  "v3|wildtest|new": {
+   "n": 150,
+   "match": 145,
+   "match_v6": 145,
+   "faithful": 147,
+   "digits_left": 1,
+   "values": 148,
+   "unconverted": 1,
+   "copy": 149,
+   "verifier_flag": 2
+  },
+  "v3|wild3|new": {
+   "n": 189,
+   "match": 153,
+   "match_v6": 153,
+   "faithful": 163,
+   "digits_left": 3,
+   "values": 171,
+   "unconverted": 3,
+   "copy": 185,
+   "verifier_flag": 17
+  },
+  "v5|wild|old": {
+   "n": 255,
+   "match": 240,
+   "match_v6": 240,
+   "faithful": 248,
+   "digits_left": 0,
+   "values": 251,
+   "unconverted": 0,
+   "copy": 247,
+   "verifier_flag": 4
+  },
+  "v5|wildtest|old": {
+   "n": 150,
+   "match": 143,
+   "match_v6": 143,
+   "faithful": 149,
+   "digits_left": 1,
+   "values": 150,
+   "unconverted": 1,
+   "copy": 148,
+   "verifier_flag": 1
+  },
+  "v5|wild3|old": {
+   "n": 189,
+   "match": 169,
+   "match_v6": 169,
+   "faithful": 176,
+   "digits_left": 1,
+   "values": 181,
+   "unconverted": 1,
+   "copy": 183,
+   "verifier_flag": 7
+  },
+  "v5|wild4|old": {
+   "n": 189,
+   "match": 156,
+   "match_v6": 156,
+   "faithful": 176,
+   "digits_left": 1,
+   "values": 184,
+   "unconverted": 2,
+   "copy": 179,
+   "verifier_flag": 5
+  },
+  "v5|wild|new": {
+   "n": 255,
+   "match": 241,
+   "match_v6": 241,
+   "faithful": 249,
+   "digits_left": 0,
+   "values": 251,
+   "unconverted": 0,
+   "copy": 249,
+   "verifier_flag": 4
+  },
+  "v5|wildtest|new": {
+   "n": 150,
+   "match": 144,
+   "match_v6": 144,
+   "faithful": 148,
+   "digits_left": 1,
+   "values": 149,
+   "unconverted": 1,
+   "copy": 149,
+   "verifier_flag": 1
+  },
+  "v5|wild3|new": {
+   "n": 189,
+   "match": 171,
+   "match_v6": 171,
+   "faithful": 179,
+   "digits_left": 1,
+   "values": 182,
+   "unconverted": 1,
+   "copy": 184,
+   "verifier_flag": 7
+  },
+  "v5|wild4|new": {
+   "n": 189,
+   "match": 158,
+   "match_v6": 158,
+   "faithful": 179,
+   "digits_left": 1,
+   "values": 184,
+   "unconverted": 2,
+   "copy": 180,
+   "verifier_flag": 5
+  },
+  "kimi|wild|old": {
+   "n": 255,
+   "match": 230,
+   "match_v6": 231,
+   "faithful": 231,
+   "digits_left": 0,
+   "values": 249,
+   "unconverted": 0,
+   "copy": 254,
+   "verifier_flag": 6
+  },
+  "kimi|wildtest|old": {
+   "n": 150,
+   "match": 132,
+   "match_v6": 133,
+   "faithful": 138,
+   "digits_left": 0,
+   "values": 147,
+   "unconverted": 0,
+   "copy": 150,
+   "verifier_flag": 2
+  },
+  "kimi|wild4|old": {
+   "n": 189,
+   "match": 169,
+   "match_v6": 170,
+   "faithful": 171,
+   "digits_left": 0,
+   "values": 183,
+   "unconverted": 0,
+   "copy": 188,
+   "verifier_flag": 6
+  },
+  "kimi|wild|new": {
+   "n": 255,
+   "match": 244,
+   "match_v6": 245,
+   "faithful": 245,
+   "digits_left": 0,
+   "values": 249,
+   "unconverted": 0,
+   "copy": 254,
+   "verifier_flag": 6
+  },
+  "kimi|wildtest|new": {
+   "n": 150,
+   "match": 145,
+   "match_v6": 146,
+   "faithful": 147,
+   "digits_left": 0,
+   "values": 147,
+   "unconverted": 0,
+   "copy": 150,
+   "verifier_flag": 2
+  },
+  "kimi|wild4|new": {
+   "n": 189,
+   "match": 180,
+   "match_v6": 181,
+   "faithful": 182,
+   "digits_left": 0,
+   "values": 183,
+   "unconverted": 0,
+   "copy": 188,
+   "verifier_flag": 6
+  }
+ },
+ "real_by_seed": {
+  "base|wild|old|1": {
+   "n": 255,
+   "match": 23,
+   "match_v6": 23,
+   "faithful": 47,
+   "digits_left": 56,
+   "values": 49,
+   "unconverted": 56,
+   "copy": 131,
+   "verifier_flag": 202
+  },
+  "base|wildtest|old|1": {
+   "n": 150,
+   "match": 11,
+   "match_v6": 11,
+   "faithful": 39,
+   "digits_left": 16,
+   "values": 41,
+   "unconverted": 16,
+   "copy": 82,
+   "verifier_flag": 105
+  },
+  "base|wild3|old|1": {
+   "n": 189,
+   "match": 15,
+   "match_v6": 15,
+   "faithful": 39,
+   "digits_left": 34,
+   "values": 49,
+   "unconverted": 34,
+   "copy": 111,
+   "verifier_flag": 140
+  },
+  "base|wild4|old|1": {
+   "n": 189,
+   "match": 17,
+   "match_v6": 17,
+   "faithful": 44,
+   "digits_left": 40,
+   "values": 52,
+   "unconverted": 41,
+   "copy": 96,
+   "verifier_flag": 135
+  },
+  "base|wild|new|1": {
+   "n": 255,
+   "match": 23,
+   "match_v6": 23,
+   "faithful": 48,
+   "digits_left": 56,
+   "values": 49,
+   "unconverted": 56,
+   "copy": 131,
+   "verifier_flag": 202
+  },
+  "base|wildtest|new|1": {
+   "n": 150,
+   "match": 11,
+   "match_v6": 11,
+   "faithful": 39,
+   "digits_left": 16,
+   "values": 41,
+   "unconverted": 16,
+   "copy": 82,
+   "verifier_flag": 105
+  },
+  "base|wild3|new|1": {
+   "n": 189,
+   "match": 19,
+   "match_v6": 19,
+   "faithful": 50,
+   "digits_left": 34,
+   "values": 49,
+   "unconverted": 34,
+   "copy": 111,
+   "verifier_flag": 140
+  },
+  "base|wild4|new|1": {
+   "n": 189,
+   "match": 18,
+   "match_v6": 18,
+   "faithful": 51,
+   "digits_left": 40,
+   "values": 52,
+   "unconverted": 41,
+   "copy": 97,
+   "verifier_flag": 135
+  },
+  "base|wild|old|2": {
+   "n": 255,
+   "match": 23,
+   "match_v6": 23,
+   "faithful": 47,
+   "digits_left": 53,
+   "values": 50,
+   "unconverted": 53,
+   "copy": 136,
+   "verifier_flag": 201
+  },
+  "base|wildtest|old|2": {
+   "n": 150,
+   "match": 12,
+   "match_v6": 12,
+   "faithful": 39,
+   "digits_left": 16,
+   "values": 41,
+   "unconverted": 16,
+   "copy": 83,
+   "verifier_flag": 106
+  },
+  "base|wild3|old|2": {
+   "n": 189,
+   "match": 14,
+   "match_v6": 14,
+   "faithful": 39,
+   "digits_left": 34,
+   "values": 50,
+   "unconverted": 34,
+   "copy": 109,
+   "verifier_flag": 139
+  },
+  "base|wild4|old|2": {
+   "n": 189,
+   "match": 17,
+   "match_v6": 17,
+   "faithful": 44,
+   "digits_left": 40,
+   "values": 50,
+   "unconverted": 40,
+   "copy": 96,
+   "verifier_flag": 136
+  },
+  "base|wild|new|2": {
+   "n": 255,
+   "match": 23,
+   "match_v6": 23,
+   "faithful": 49,
+   "digits_left": 53,
+   "values": 50,
+   "unconverted": 53,
+   "copy": 136,
+   "verifier_flag": 201
+  },
+  "base|wildtest|new|2": {
+   "n": 150,
+   "match": 12,
+   "match_v6": 12,
+   "faithful": 39,
+   "digits_left": 16,
+   "values": 41,
+   "unconverted": 16,
+   "copy": 83,
+   "verifier_flag": 106
+  },
+  "base|wild3|new|2": {
+   "n": 189,
+   "match": 18,
+   "match_v6": 18,
+   "faithful": 50,
+   "digits_left": 34,
+   "values": 50,
+   "unconverted": 34,
+   "copy": 109,
+   "verifier_flag": 139
+  },
+  "base|wild4|new|2": {
+   "n": 189,
+   "match": 18,
+   "match_v6": 18,
+   "faithful": 50,
+   "digits_left": 40,
+   "values": 50,
+   "unconverted": 40,
+   "copy": 97,
+   "verifier_flag": 136
+  },
+  "base|wild|old|3": {
+   "n": 255,
+   "match": 24,
+   "match_v6": 24,
+   "faithful": 47,
+   "digits_left": 55,
+   "values": 50,
+   "unconverted": 55,
+   "copy": 135,
+   "verifier_flag": 201
+  },
+  "base|wildtest|old|3": {
+   "n": 150,
+   "match": 12,
+   "match_v6": 12,
+   "faithful": 39,
+   "digits_left": 16,
+   "values": 41,
+   "unconverted": 16,
+   "copy": 83,
+   "verifier_flag": 106
+  },
+  "base|wild3|old|3": {
+   "n": 189,
+   "match": 14,
+   "match_v6": 14,
+   "faithful": 39,
+   "digits_left": 33,
+   "values": 50,
+   "unconverted": 33,
+   "copy": 110,
+   "verifier_flag": 139
+  },
+  "base|wild4|old|3": {
+   "n": 189,
+   "match": 17,
+   "match_v6": 17,
+   "faithful": 44,
+   "digits_left": 41,
+   "values": 51,
+   "unconverted": 41,
+   "copy": 94,
+   "verifier_flag": 135
+  },
+  "base|wild|new|3": {
+   "n": 255,
+   "match": 24,
+   "match_v6": 24,
+   "faithful": 49,
+   "digits_left": 55,
+   "values": 50,
+   "unconverted": 55,
+   "copy": 135,
+   "verifier_flag": 201
+  },
+  "base|wildtest|new|3": {
+   "n": 150,
+   "match": 12,
+   "match_v6": 12,
+   "faithful": 39,
+   "digits_left": 16,
+   "values": 41,
+   "unconverted": 16,
+   "copy": 83,
+   "verifier_flag": 106
+  },
+  "base|wild3|new|3": {
+   "n": 189,
+   "match": 18,
+   "match_v6": 18,
+   "faithful": 50,
+   "digits_left": 33,
+   "values": 50,
+   "unconverted": 33,
+   "copy": 110,
+   "verifier_flag": 139
+  },
+  "base|wild4|new|3": {
+   "n": 189,
+   "match": 18,
+   "match_v6": 18,
+   "faithful": 51,
+   "digits_left": 41,
+   "values": 51,
+   "unconverted": 41,
+   "copy": 95,
+   "verifier_flag": 135
+  },
+  "v2|wild|old|1": {
+   "n": 255,
+   "match": 233,
+   "match_v6": 233,
+   "faithful": 245,
+   "digits_left": 0,
+   "values": 245,
+   "unconverted": 0,
+   "copy": 242,
+   "verifier_flag": 8
+  },
+  "v2|wildtest|old|1": {
+   "n": 150,
+   "match": 133,
+   "match_v6": 133,
+   "faithful": 142,
+   "digits_left": 1,
+   "values": 144,
+   "unconverted": 1,
+   "copy": 144,
+   "verifier_flag": 4
+  },
+  "v2|wild3|old|1": {
+   "n": 189,
+   "match": 144,
+   "match_v6": 144,
+   "faithful": 160,
+   "digits_left": 2,
+   "values": 170,
+   "unconverted": 2,
+   "copy": 181,
+   "verifier_flag": 12
+  },
+  "v2|wild|new|1": {
+   "n": 255,
+   "match": 233,
+   "match_v6": 233,
+   "faithful": 244,
+   "digits_left": 0,
+   "values": 245,
+   "unconverted": 0,
+   "copy": 243,
+   "verifier_flag": 8
+  },
+  "v2|wildtest|new|1": {
+   "n": 150,
+   "match": 136,
+   "match_v6": 136,
+   "faithful": 143,
+   "digits_left": 1,
+   "values": 143,
+   "unconverted": 1,
+   "copy": 145,
+   "verifier_flag": 4
+  },
+  "v2|wild3|new|1": {
+   "n": 189,
+   "match": 153,
+   "match_v6": 153,
+   "faithful": 168,
+   "digits_left": 2,
+   "values": 171,
+   "unconverted": 2,
+   "copy": 181,
+   "verifier_flag": 12
+  },
+  "v2|wild|old|2": {
+   "n": 255,
+   "match": 233,
+   "match_v6": 233,
+   "faithful": 245,
+   "digits_left": 0,
+   "values": 245,
+   "unconverted": 0,
+   "copy": 242,
+   "verifier_flag": 8
+  },
+  "v2|wildtest|old|2": {
+   "n": 150,
+   "match": 133,
+   "match_v6": 133,
+   "faithful": 142,
+   "digits_left": 1,
+   "values": 144,
+   "unconverted": 1,
+   "copy": 144,
+   "verifier_flag": 4
+  },
+  "v2|wild3|old|2": {
+   "n": 189,
+   "match": 144,
+   "match_v6": 144,
+   "faithful": 160,
+   "digits_left": 2,
+   "values": 170,
+   "unconverted": 2,
+   "copy": 181,
+   "verifier_flag": 12
+  },
+  "v2|wild|new|2": {
+   "n": 255,
+   "match": 233,
+   "match_v6": 233,
+   "faithful": 244,
+   "digits_left": 0,
+   "values": 245,
+   "unconverted": 0,
+   "copy": 243,
+   "verifier_flag": 8
+  },
+  "v2|wildtest|new|2": {
+   "n": 150,
+   "match": 136,
+   "match_v6": 136,
+   "faithful": 143,
+   "digits_left": 1,
+   "values": 143,
+   "unconverted": 1,
+   "copy": 145,
+   "verifier_flag": 4
+  },
+  "v2|wild3|new|2": {
+   "n": 189,
+   "match": 153,
+   "match_v6": 153,
+   "faithful": 168,
+   "digits_left": 2,
+   "values": 171,
+   "unconverted": 2,
+   "copy": 181,
+   "verifier_flag": 12
+  },
+  "v2|wild|old|3": {
+   "n": 255,
+   "match": 233,
+   "match_v6": 233,
+   "faithful": 245,
+   "digits_left": 0,
+   "values": 245,
+   "unconverted": 0,
+   "copy": 242,
+   "verifier_flag": 8
+  },
+  "v2|wildtest|old|3": {
+   "n": 150,
+   "match": 133,
+   "match_v6": 133,
+   "faithful": 142,
+   "digits_left": 1,
+   "values": 144,
+   "unconverted": 1,
+   "copy": 144,
+   "verifier_flag": 4
+  },
+  "v2|wild3|old|3": {
+   "n": 189,
+   "match": 144,
+   "match_v6": 144,
+   "faithful": 160,
+   "digits_left": 2,
+   "values": 170,
+   "unconverted": 2,
+   "copy": 181,
+   "verifier_flag": 12
+  },
+  "v2|wild|new|3": {
+   "n": 255,
+   "match": 233,
+   "match_v6": 233,
+   "faithful": 244,
+   "digits_left": 0,
+   "values": 245,
+   "unconverted": 0,
+   "copy": 243,
+   "verifier_flag": 8
+  },
+  "v2|wildtest|new|3": {
+   "n": 150,
+   "match": 136,
+   "match_v6": 136,
+   "faithful": 143,
+   "digits_left": 1,
+   "values": 143,
+   "unconverted": 1,
+   "copy": 145,
+   "verifier_flag": 4
+  },
+  "v2|wild3|new|3": {
+   "n": 189,
+   "match": 153,
+   "match_v6": 153,
+   "faithful": 168,
+   "digits_left": 2,
+   "values": 171,
+   "unconverted": 2,
+   "copy": 181,
+   "verifier_flag": 12
+  },
+  "v3|wild|old|1": {
+   "n": 255,
+   "match": 238,
+   "match_v6": 238,
+   "faithful": 248,
+   "digits_left": 1,
+   "values": 249,
+   "unconverted": 1,
+   "copy": 248,
+   "verifier_flag": 4
+  },
+  "v3|wildtest|old|1": {
+   "n": 150,
+   "match": 142,
+   "match_v6": 142,
+   "faithful": 148,
+   "digits_left": 1,
+   "values": 149,
+   "unconverted": 1,
+   "copy": 147,
+   "verifier_flag": 2
+  },
+  "v3|wild3|old|1": {
+   "n": 189,
+   "match": 150,
+   "match_v6": 150,
+   "faithful": 161,
+   "digits_left": 3,
+   "values": 170,
+   "unconverted": 3,
+   "copy": 184,
+   "verifier_flag": 17
+  },
+  "v3|wild|new|1": {
+   "n": 255,
+   "match": 240,
+   "match_v6": 240,
+   "faithful": 249,
+   "digits_left": 1,
+   "values": 249,
+   "unconverted": 1,
+   "copy": 250,
+   "verifier_flag": 4
+  },
+  "v3|wildtest|new|1": {
+   "n": 150,
+   "match": 145,
+   "match_v6": 145,
+   "faithful": 147,
+   "digits_left": 1,
+   "values": 148,
+   "unconverted": 1,
+   "copy": 149,
+   "verifier_flag": 2
+  },
+  "v3|wild3|new|1": {
+   "n": 189,
+   "match": 153,
+   "match_v6": 153,
+   "faithful": 163,
+   "digits_left": 3,
+   "values": 171,
+   "unconverted": 3,
+   "copy": 185,
+   "verifier_flag": 17
+  },
+  "v3|wild|old|2": {
+   "n": 255,
+   "match": 239,
+   "match_v6": 239,
+   "faithful": 249,
+   "digits_left": 1,
+   "values": 250,
+   "unconverted": 1,
+   "copy": 248,
+   "verifier_flag": 3
+  },
+  "v3|wildtest|old|2": {
+   "n": 150,
+   "match": 142,
+   "match_v6": 142,
+   "faithful": 148,
+   "digits_left": 1,
+   "values": 149,
+   "unconverted": 1,
+   "copy": 147,
+   "verifier_flag": 2
+  },
+  "v3|wild3|old|2": {
+   "n": 189,
+   "match": 150,
+   "match_v6": 150,
+   "faithful": 161,
+   "digits_left": 3,
+   "values": 170,
+   "unconverted": 3,
+   "copy": 184,
+   "verifier_flag": 17
+  },
+  "v3|wild|new|2": {
+   "n": 255,
+   "match": 241,
+   "match_v6": 241,
+   "faithful": 250,
+   "digits_left": 1,
+   "values": 250,
+   "unconverted": 1,
+   "copy": 250,
+   "verifier_flag": 3
+  },
+  "v3|wildtest|new|2": {
+   "n": 150,
+   "match": 145,
+   "match_v6": 145,
+   "faithful": 147,
+   "digits_left": 1,
+   "values": 148,
+   "unconverted": 1,
+   "copy": 149,
+   "verifier_flag": 2
+  },
+  "v3|wild3|new|2": {
+   "n": 189,
+   "match": 153,
+   "match_v6": 153,
+   "faithful": 163,
+   "digits_left": 3,
+   "values": 171,
+   "unconverted": 3,
+   "copy": 185,
+   "verifier_flag": 17
+  },
+  "v3|wild|old|3": {
+   "n": 255,
+   "match": 239,
+   "match_v6": 239,
+   "faithful": 249,
+   "digits_left": 1,
+   "values": 250,
+   "unconverted": 1,
+   "copy": 248,
+   "verifier_flag": 3
+  },
+  "v3|wildtest|old|3": {
+   "n": 150,
+   "match": 142,
+   "match_v6": 142,
+   "faithful": 148,
+   "digits_left": 1,
+   "values": 149,
+   "unconverted": 1,
+   "copy": 147,
+   "verifier_flag": 2
+  },
+  "v3|wild3|old|3": {
+   "n": 189,
+   "match": 150,
+   "match_v6": 150,
+   "faithful": 161,
+   "digits_left": 3,
+   "values": 170,
+   "unconverted": 3,
+   "copy": 184,
+   "verifier_flag": 17
+  },
+  "v3|wild|new|3": {
+   "n": 255,
+   "match": 241,
+   "match_v6": 241,
+   "faithful": 250,
+   "digits_left": 1,
+   "values": 250,
+   "unconverted": 1,
+   "copy": 250,
+   "verifier_flag": 3
+  },
+  "v3|wildtest|new|3": {
+   "n": 150,
+   "match": 145,
+   "match_v6": 145,
+   "faithful": 147,
+   "digits_left": 1,
+   "values": 148,
+   "unconverted": 1,
+   "copy": 149,
+   "verifier_flag": 2
+  },
+  "v3|wild3|new|3": {
+   "n": 189,
+   "match": 153,
+   "match_v6": 153,
+   "faithful": 163,
+   "digits_left": 3,
+   "values": 171,
+   "unconverted": 3,
+   "copy": 185,
+   "verifier_flag": 17
+  },
+  "v5|wild|old|1": {
+   "n": 255,
+   "match": 240,
+   "match_v6": 240,
+   "faithful": 248,
+   "digits_left": 0,
+   "values": 251,
+   "unconverted": 0,
+   "copy": 247,
+   "verifier_flag": 4
+  },
+  "v5|wildtest|old|1": {
+   "n": 150,
+   "match": 143,
+   "match_v6": 143,
+   "faithful": 149,
+   "digits_left": 1,
+   "values": 150,
+   "unconverted": 1,
+   "copy": 148,
+   "verifier_flag": 1
+  },
+  "v5|wild3|old|1": {
+   "n": 189,
+   "match": 169,
+   "match_v6": 169,
+   "faithful": 176,
+   "digits_left": 1,
+   "values": 181,
+   "unconverted": 1,
+   "copy": 183,
+   "verifier_flag": 7
+  },
+  "v5|wild4|old|1": {
+   "n": 189,
+   "match": 156,
+   "match_v6": 156,
+   "faithful": 176,
+   "digits_left": 1,
+   "values": 184,
+   "unconverted": 2,
+   "copy": 179,
+   "verifier_flag": 5
+  },
+  "v5|wild|new|1": {
+   "n": 255,
+   "match": 241,
+   "match_v6": 241,
+   "faithful": 249,
+   "digits_left": 0,
+   "values": 251,
+   "unconverted": 0,
+   "copy": 249,
+   "verifier_flag": 4
+  },
+  "v5|wildtest|new|1": {
+   "n": 150,
+   "match": 144,
+   "match_v6": 144,
+   "faithful": 148,
+   "digits_left": 1,
+   "values": 149,
+   "unconverted": 1,
+   "copy": 149,
+   "verifier_flag": 1
+  },
+  "v5|wild3|new|1": {
+   "n": 189,
+   "match": 171,
+   "match_v6": 171,
+   "faithful": 179,
+   "digits_left": 1,
+   "values": 182,
+   "unconverted": 1,
+   "copy": 184,
+   "verifier_flag": 7
+  },
+  "v5|wild4|new|1": {
+   "n": 189,
+   "match": 158,
+   "match_v6": 158,
+   "faithful": 179,
+   "digits_left": 1,
+   "values": 184,
+   "unconverted": 2,
+   "copy": 180,
+   "verifier_flag": 5
+  },
+  "v5|wild|old|2": {
+   "n": 255,
+   "match": 240,
+   "match_v6": 240,
+   "faithful": 248,
+   "digits_left": 0,
+   "values": 251,
+   "unconverted": 0,
+   "copy": 247,
+   "verifier_flag": 4
+  },
+  "v5|wildtest|old|2": {
+   "n": 150,
+   "match": 143,
+   "match_v6": 143,
+   "faithful": 149,
+   "digits_left": 1,
+   "values": 150,
+   "unconverted": 1,
+   "copy": 148,
+   "verifier_flag": 1
+  },
+  "v5|wild3|old|2": {
+   "n": 189,
+   "match": 169,
+   "match_v6": 169,
+   "faithful": 176,
+   "digits_left": 1,
+   "values": 181,
+   "unconverted": 1,
+   "copy": 183,
+   "verifier_flag": 7
+  },
+  "v5|wild4|old|2": {
+   "n": 189,
+   "match": 156,
+   "match_v6": 156,
+   "faithful": 176,
+   "digits_left": 0,
+   "values": 184,
+   "unconverted": 1,
+   "copy": 179,
+   "verifier_flag": 4
+  },
+  "v5|wild|new|2": {
+   "n": 255,
+   "match": 241,
+   "match_v6": 241,
+   "faithful": 249,
+   "digits_left": 0,
+   "values": 251,
+   "unconverted": 0,
+   "copy": 249,
+   "verifier_flag": 4
+  },
+  "v5|wildtest|new|2": {
+   "n": 150,
+   "match": 144,
+   "match_v6": 144,
+   "faithful": 148,
+   "digits_left": 1,
+   "values": 149,
+   "unconverted": 1,
+   "copy": 149,
+   "verifier_flag": 1
+  },
+  "v5|wild3|new|2": {
+   "n": 189,
+   "match": 171,
+   "match_v6": 171,
+   "faithful": 179,
+   "digits_left": 1,
+   "values": 182,
+   "unconverted": 1,
+   "copy": 184,
+   "verifier_flag": 7
+  },
+  "v5|wild4|new|2": {
+   "n": 189,
+   "match": 158,
+   "match_v6": 158,
+   "faithful": 179,
+   "digits_left": 0,
+   "values": 184,
+   "unconverted": 1,
+   "copy": 180,
+   "verifier_flag": 4
+  },
+  "v5|wild|old|3": {
+   "n": 255,
+   "match": 240,
+   "match_v6": 240,
+   "faithful": 248,
+   "digits_left": 0,
+   "values": 251,
+   "unconverted": 0,
+   "copy": 247,
+   "verifier_flag": 4
+  },
+  "v5|wildtest|old|3": {
+   "n": 150,
+   "match": 143,
+   "match_v6": 143,
+   "faithful": 149,
+   "digits_left": 1,
+   "values": 150,
+   "unconverted": 1,
+   "copy": 148,
+   "verifier_flag": 1
+  },
+  "v5|wild3|old|3": {
+   "n": 189,
+   "match": 169,
+   "match_v6": 169,
+   "faithful": 176,
+   "digits_left": 1,
+   "values": 181,
+   "unconverted": 1,
+   "copy": 183,
+   "verifier_flag": 7
+  },
+  "v5|wild4|old|3": {
+   "n": 189,
+   "match": 156,
+   "match_v6": 156,
+   "faithful": 176,
+   "digits_left": 0,
+   "values": 184,
+   "unconverted": 1,
+   "copy": 179,
+   "verifier_flag": 4
+  },
+  "v5|wild|new|3": {
+   "n": 255,
+   "match": 241,
+   "match_v6": 241,
+   "faithful": 249,
+   "digits_left": 0,
+   "values": 251,
+   "unconverted": 0,
+   "copy": 249,
+   "verifier_flag": 4
+  },
+  "v5|wildtest|new|3": {
+   "n": 150,
+   "match": 144,
+   "match_v6": 144,
+   "faithful": 148,
+   "digits_left": 1,
+   "values": 149,
+   "unconverted": 1,
+   "copy": 149,
+   "verifier_flag": 1
+  },
+  "v5|wild3|new|3": {
+   "n": 189,
+   "match": 171,
+   "match_v6": 171,
+   "faithful": 179,
+   "digits_left": 1,
+   "values": 182,
+   "unconverted": 1,
+   "copy": 184,
+   "verifier_flag": 7
+  },
+  "v5|wild4|new|3": {
+   "n": 189,
+   "match": 158,
+   "match_v6": 158,
+   "faithful": 179,
+   "digits_left": 0,
+   "values": 184,
+   "unconverted": 1,
+   "copy": 180,
+   "verifier_flag": 4
+  }
+ },
+ "synthetic": {
+  "base": {
+   "synthetic": {
+    "n": 3900,
+    "match": 236,
+    "match_v6": 236,
+    "faithful": 674,
+    "digits_left": 334,
+    "values": 768,
+    "unconverted": 334,
+    "copy": 3275,
+    "verifier_flag": 3035
+   },
+   "split:infamily": {
+    "n": 1800,
+    "match": 115,
+    "match_v6": 115,
+    "faithful": 338,
+    "digits_left": 133,
+    "values": 417,
+    "unconverted": 133,
+    "copy": 1502,
+    "verifier_flag": 1343
+   },
+   "split:domain": {
+    "n": 900,
+    "match": 59,
+    "match_v6": 59,
+    "faithful": 166,
+    "digits_left": 80,
+    "values": 171,
+    "unconverted": 80,
+    "copy": 751,
+    "verifier_flag": 700
+   },
+   "split:class": {
+    "n": 300,
+    "match": 0,
+    "match_v6": 0,
+    "faithful": 8,
+    "digits_left": 14,
+    "values": 12,
+    "unconverted": 14,
+    "copy": 292,
+    "verifier_flag": 280
+   },
+   "split:hand": {
+    "n": 600,
+    "match": 59,
+    "match_v6": 59,
+    "faithful": 156,
+    "digits_left": 55,
+    "values": 159,
+    "unconverted": 55,
+    "copy": 540,
+    "verifier_flag": 424
+   },
+   "split:paragraph": {
+    "n": 300,
+    "match": 3,
+    "match_v6": 3,
+    "faithful": 6,
+    "digits_left": 52,
+    "values": 9,
+    "unconverted": 52,
+    "copy": 190,
+    "verifier_flag": 288
+   }
+  },
+  "v2": {
+   "synthetic": {
+    "n": 3900,
+    "match": 2910,
+    "match_v6": 2910,
+    "faithful": 3208,
+    "digits_left": 9,
+    "values": 3402,
+    "unconverted": 9,
+    "copy": 3886,
+    "verifier_flag": 123
+   },
+   "split:infamily": {
+    "n": 1800,
+    "match": 1493,
+    "match_v6": 1493,
+    "faithful": 1519,
+    "digits_left": 2,
+    "values": 1614,
+    "unconverted": 2,
+    "copy": 1794,
+    "verifier_flag": 26
+   },
+   "split:domain": {
+    "n": 900,
+    "match": 747,
+    "match_v6": 747,
+    "faithful": 758,
+    "digits_left": 3,
+    "values": 793,
+    "unconverted": 3,
+    "copy": 897,
+    "verifier_flag": 18
+   },
+   "split:class": {
+    "n": 300,
+    "match": 0,
+    "match_v6": 0,
+    "faithful": 238,
+    "digits_left": 0,
+    "values": 238,
+    "unconverted": 0,
+    "copy": 300,
+    "verifier_flag": 51
+   },
+   "split:hand": {
+    "n": 600,
+    "match": 498,
+    "match_v6": 498,
+    "faithful": 514,
+    "digits_left": 1,
+    "values": 545,
+    "unconverted": 1,
+    "copy": 599,
+    "verifier_flag": 8
+   },
+   "split:paragraph": {
+    "n": 300,
+    "match": 172,
+    "match_v6": 172,
+    "faithful": 179,
+    "digits_left": 3,
+    "values": 212,
+    "unconverted": 3,
+    "copy": 296,
+    "verifier_flag": 20
+   }
+  },
+  "v3": {
+   "synthetic": {
+    "n": 3900,
+    "match": 3542,
+    "match_v6": 3542,
+    "faithful": 3744,
+    "digits_left": 0,
+    "values": 3782,
+    "unconverted": 0,
+    "copy": 3873,
+    "verifier_flag": 57
+   },
+   "split:infamily": {
+    "n": 1800,
+    "match": 1782,
+    "match_v6": 1782,
+    "faithful": 1788,
+    "digits_left": 0,
+    "values": 1789,
+    "unconverted": 0,
+    "copy": 1798,
+    "verifier_flag": 10
+   },
+   "split:domain": {
+    "n": 900,
+    "match": 894,
+    "match_v6": 894,
+    "faithful": 896,
+    "digits_left": 0,
+    "values": 899,
+    "unconverted": 0,
+    "copy": 897,
+    "verifier_flag": 5
+   },
+   "split:class": {
+    "n": 300,
+    "match": 0,
+    "match_v6": 0,
+    "faithful": 178,
+    "digits_left": 0,
+    "values": 200,
+    "unconverted": 0,
+    "copy": 300,
+    "verifier_flag": 26
+   },
+   "split:hand": {
+    "n": 600,
+    "match": 576,
+    "match_v6": 576,
+    "faithful": 590,
+    "digits_left": 0,
+    "values": 599,
+    "unconverted": 0,
+    "copy": 583,
+    "verifier_flag": 11
+   },
+   "split:paragraph": {
+    "n": 300,
+    "match": 290,
+    "match_v6": 290,
+    "faithful": 292,
+    "digits_left": 0,
+    "values": 295,
+    "unconverted": 0,
+    "copy": 295,
+    "verifier_flag": 5
+   }
+  },
+  "v5": {
+   "synthetic": {
+    "n": 3900,
+    "match": 3544,
+    "match_v6": 3544,
+    "faithful": 3621,
+    "digits_left": 0,
+    "values": 3817,
+    "unconverted": 0,
+    "copy": 3878,
+    "verifier_flag": 70
+   },
+   "split:infamily": {
+    "n": 1800,
+    "match": 1783,
+    "match_v6": 1783,
+    "faithful": 1793,
+    "digits_left": 0,
+    "values": 1793,
+    "unconverted": 0,
+    "copy": 1799,
+    "verifier_flag": 7
+   },
+   "split:domain": {
+    "n": 900,
+    "match": 896,
+    "match_v6": 896,
+    "faithful": 897,
+    "digits_left": 0,
+    "values": 898,
+    "unconverted": 0,
+    "copy": 899,
+    "verifier_flag": 2
+   },
+   "split:class": {
+    "n": 300,
+    "match": 0,
+    "match_v6": 0,
+    "faithful": 55,
+    "digits_left": 0,
+    "values": 237,
+    "unconverted": 0,
+    "copy": 300,
+    "verifier_flag": 52
+   },
+   "split:hand": {
+    "n": 600,
+    "match": 575,
+    "match_v6": 575,
+    "faithful": 584,
+    "digits_left": 0,
+    "values": 596,
+    "unconverted": 0,
+    "copy": 581,
+    "verifier_flag": 3
+   },
+   "split:paragraph": {
+    "n": 300,
+    "match": 290,
+    "match_v6": 290,
+    "faithful": 292,
+    "digits_left": 0,
+    "values": 293,
+    "unconverted": 0,
+    "copy": 299,
+    "verifier_flag": 6
+   }
+  },
+  "kimi": {}
+ },
+ "misses": {
+  "v5|wildtest": [
+   {
+    "id": "wildtest-0013",
+    "class": "money",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "பல தனியார் நிறுவனங்களுக்கு பொதுத்துறை வங்கிகள் வழங்கிய ஆயிரக்கணக்கான கோடி இந்திய உரூபாய்  கடன் தொகை வசூலிக்க இயலாத காரணத்தால் டிசம்பர் 2016-வரை வங்கிகளின் மொத்த வராக் கடன், 6 லட்சத்து 7 ஆயிரம் கோடி ரூபாயாக உள்ளது.",
+    "gold": "பல தனியார் நிறுவனங்களுக்கு பொதுத்துறை வங்கிகள் வழங்கிய ஆயிரக்கணக்கான கோடி இந்திய உரூபாய் கடன் தொகை வசூலிக்க இயலாத காரணத்தால் டிசம்பர் இரண்டாயிரத்து பதினாறு வரை வங்கிகளின் மொத்த வராக் கடன், ஆறு லட்சத்து ஏழாயிரம் கோடி ரூபாயாக உள்ளது.",
+    "pred": "பல தனியார் நிறுவனங்களுக்கு பொதுத்துறை வங்கிகள் வழங்கிய ஆயிரக்கணக்கான கோடி இந்திய உரூபாய்  கடன் தொகை வசூலிக்க இயலாத காரணத்தால் டிசம்பர் இரண்டாயிரத்து பதினாறு-வரை வங்கிகளின் மொத்த வராக் கடன், ஆறு லட்சத்து ஏழாயிரம் கோடி ரூபாயாக உள்ளது.",
+    "diff": [
+     [
+      "இரண்டாயிரத்து பதினாறு வரை வங்கிகளின்",
+      "இரண்டாயிரத்து பதினாறு-வரை வங்கிகளின்"
+     ]
+    ]
+   },
+   {
+    "id": "wildtest-0022",
+    "class": "money",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "தங்கள் ஆளும் பகுதியை இந்தியாவுடன் இணைத்தமைக்காக  565 சுதேச மன்னர்களுக்கு மானியத்தொகையாக இந்திய அரசு ஆண்டுதோறும் ரூபாய் 5000 முதல் இரண்டு இலட்சம் வரை வழங்கப்பட்டது.",
+    "gold": "தங்கள் ஆளும் பகுதியை இந்தியாவுடன் இணைத்தமைக்காக ஐநூற்றறுபத்தைந்து சுதேச மன்னர்களுக்கு மானியத்தொகையாக இந்திய அரசு ஆண்டுதோறும் ரூபாய் ஐந்தாயிரம் முதல் இரண்டு இலட்சம் வரை வழங்கப்பட்டது.",
+    "pred": "தங்கள் ஆளும் பகுதியை இந்தியாவுடன் இணைத்தமைக்காக ஐநூற்றறுபத்தைந்து சுதேச மன்னர்களுக்கு மானியத்தொகையாக இந்திய அரசு ஆண்டுதோறும் ஐந்தாயிரம் ரூபாய் முதல் இரண்டு இலட்சம் ரூபாய் வரை வழங்கப்பட்டது.",
+    "diff": [
+     [
+      "ஆண்டுதோறும் ரூபாய்",
+      "ஆண்டுதோறும் ஐந்தாயிரம் ரூபாய்"
+     ],
+     [
+      "ரூபாய் ஐந்தாயிரம் முதல்",
+      "ரூபாய் முதல்"
+     ],
+     [
+      "இலட்சம் வரை",
+      "இலட்சம் ரூபாய் வரை"
+     ]
+    ]
+   },
+   {
+    "id": "wildtest-0037",
+    "class": "percent",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "போடி மெட்டு மக்களின் சராசரி கல்வியறிவு 71% ஆகும்,  இதில் ஆண்களின் கல்வியறிவு 40%,  பெண்களின் கல்வியறிவு 30% ஆகும்.",
+    "gold": "போடி மெட்டு மக்களின் சராசரி கல்வியறிவு எழுபத்தொரு சதவீதமாகும், இதில் ஆண்களின் கல்வியறிவு நாற்பது சதவீதம், பெண்களின் கல்வியறிவு முப்பது சதவீதமாகும்.",
+    "pred": "போடி மெட்டு மக்களின் சராசரி கல்வியறிவு எழுபத்தொரு சதவீதமாகும்,  இதில் ஆண்களின் கல்வியறிவு நாற்பது சதவீதம்,  பெண்களின் கல்வியறிவு முப்பது சதவீதமாகும்.",
+    "diff": []
+   },
+   {
+    "id": "wildtest-0113",
+    "class": "unit",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "உயரமான சில பகுதிகளில் இது 95 °C அல்லது 203 °F ஆக இருக்கக்கூடும்.",
+    "gold": "உயரமான சில பகுதிகளில் இது தொண்ணூற்றைந்து டிகிரி செல்சியஸ் அல்லது இருநூற்று மூன்று டிகிரி பாரன்ஹீட் ஆக இருக்கக்கூடும்.",
+    "pred": "உயரமான சில பகுதிகளில் இது தொண்ணூற்றைந்து டிகிரி செல்சியஸ் அல்லது இருநூற்று மூன்று டிகிரி பைரன்சாயஸ் ஆக இருக்கக்கூடும்.",
+    "diff": [
+     [
+      "டிகிரி பாரன்ஹீட் ஆக",
+      "டிகிரி பைரன்சாயஸ் ஆக"
+     ]
+    ]
+   },
+   {
+    "id": "wildtest-0139",
+    "class": "cardinal",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": false,
+    "verifier_flag": false,
+    "input": "பகுதி 7  உலக மதங்கrள், மத ஒப்புமை, ஸ்ரீராமகிருஷ்ணர்  எழுந்திரு!",
+    "gold": "பகுதி ஏழு  உலக மதங்கrள், மத ஒப்புமை, ஸ்ரீராமகிருஷ்ணர்  எழுந்திரு!",
+    "pred": "பகுதி ஏழு  உலக மதங்கரள், மத ஒப்புமை, ஸ்ரீராமகிருஷ்ணர்  எழுந்திரு!",
+    "diff": [
+     [
+      "உலக மதங்கrள், மத",
+      "உலக மதங்கரள், மத"
+     ]
+    ]
+   },
+   {
+    "id": "wildtest-0143",
+    "class": "cardinal",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": false,
+    "unconverted": true,
+    "copy": true,
+    "verifier_flag": true,
+    "input": "கார்போனிக் காடியைப் பற்றிய ஆய்வின் போது வுரூபிளேவ்ஸ்கி CO2 ஐதரேட்டைக் கண்டறிந்தார்.",
+    "gold": "கார்போனிக் காடியைப் பற்றிய ஆய்வின் போது வுரூபிளேவ்ஸ்கி CO இரண்டு ஐதரேட்டைக் கண்டறிந்தார்.",
+    "pred": "கார்போனிக் காடியைப் பற்றிய ஆய்வின் போது வுரூபிளேவ்ஸ்கி CO2 ஐதரேட்டைக் கண்டறிந்தார்.",
+    "diff": [
+     [
+      "வுரூபிளேவ்ஸ்கி CO இரண்டு ஐதரேட்டைக்",
+      "வுரூபிளேவ்ஸ்கி CO2 ஐதரேட்டைக்"
+     ]
+    ]
+   },
+   {
+    "id": "wildtest-0145",
+    "class": "cardinal",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "போக்குவரத்து கிழக்கே சிக்கந்தர்சாவடியில் மதுரை-பாலமேடு ஆரச்சாலையுடனும்; தெற்கில் விளாங்குடியிலும், மேற்கில் பரவையிலும் தேசிய நெடுஞ்சாலை -7 உடனும் இவ்வூரை இணைக்கும் தார்ச்சாலைகள் உள்ளன.",
+    "gold": "போக்குவரத்து கிழக்கே சிக்கந்தர்சாவடியில் மதுரை-பாலமேடு ஆரச்சாலையுடனும்; தெற்கில் விளாங்குடியிலும், மேற்கில் பரவையிலும் தேசிய நெடுஞ்சாலை ஏழு உடனும் இவ்வூரை இணைக்கும் தார்ச்சாலைகள் உள்ளன.",
+    "pred": "போக்குவரத்து கிழக்கே சிக்கந்தர்சாவடியில் மதுரை-பாலமேடு ஆரச்சாலையுடனும்; தெற்கில் விளாங்குடியிலும், மேற்கில் பரவையிலும் தேசிய நெடுஞ்சாலை மைனஸ் ஏழு உடனும் இவ்வூரை இணைக்கும் தார்ச்சாலைகள் உள்ளன.",
+    "diff": [
+     [
+      "நெடுஞ்சாலை ஏழு",
+      "நெடுஞ்சாலை மைனஸ் ஏழு"
+     ]
+    ]
+   }
+  ],
+  "v5|wild4": [
+   {
+    "id": "wild4-0000",
+    "class": "fraction",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "விருதின் தோற்றம் இந்த விருது 1-3/8 அங்குல வட்டவடிவ வெள்ளிப் பதக்கமாகும்.",
+    "gold": "விருதின் தோற்றம் இந்த விருது ஒன்று மற்றும் எட்டில் மூன்று அங்குல வட்டவடிவ வெள்ளிப் பதக்கமாகும்.",
+    "pred": "விருதின் தோற்றம் இந்த விருது ஒன்று எட்டில் மூன்று அங்குல வட்டவடிவ வெள்ளிப் பதக்கமாகும்.",
+    "diff": [
+     [
+      "ஒன்று மற்றும் எட்டில்",
+      "ஒன்று எட்டில்"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0004",
+    "class": "fraction",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": false,
+    "verifier_flag": false,
+    "input": "NME  எழுத்தாளர் லூயிஸ் பாட்டிசன் ரீலேப்ஸ் இசைத்தொகுப்பிற்கு 5/10 தரமதிப்பீட்டை அளித்தார்.",
+    "gold": "NME எழுத்தாளர் லூயிஸ் பாட்டிசன் ரீலேப்ஸ் இசைத்தொகுப்பிற்கு பத்தில் ஐந்து தரமதிப்பீட்டை அளித்தார்.",
+    "pred": "என்எம்இ  எழுத்தாளர் லூயிஸ் பாட்டிசன் ரீலேப்ஸ் இசைத்தொகுப்பிற்கு பத்தில் ஐந்து தரமதிப்பீட்டை அளித்தார்.",
+    "diff": [
+     [
+      "NME எழுத்தாளர்",
+      "என்எம்இ எழுத்தாளர்"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0006",
+    "class": "fraction",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "வாழ்க்கைக் குறிப்பு  49/1, வோர்ட் பிளேஸ், கொழும்பு 07  இல் வசிக்கும்  இவர்   பௌத்தமதத்தைச் சேர்ந்தவர், வணிகம்.",
+    "gold": "வாழ்க்கைக் குறிப்பு நாற்பத்தொன்பது ஒன்று, வோர்ட் பிளேஸ், கொழும்பு ஏழில் வசிக்கும் இவர் பௌத்தமதத்தைச் சேர்ந்தவர், வணிகம்.",
+    "pred": "வாழ்க்கைக் குறிப்பு  நாற்பத்தொன்பதில் ஒன்று, வோர்ட் பிளேஸ், கொழும்பு ஏழில் வசிக்கும்  இவர்   பௌத்தமதத்தைச் சேர்ந்தவர், வணிகம்.",
+    "diff": [
+     [
+      "குறிப்பு நாற்பத்தொன்பது ஒன்று,",
+      "குறிப்பு நாற்பத்தொன்பதில் ஒன்று,"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0009",
+    "class": "fraction",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "இதனால், மேற்கு நாடுகளில் வாழும் சீக்கியர்களுக்கு எதிராக தவறான கருத்துக்களும் நடவடிக்கைகளும் தோன்றின, குறிப்பாக 9/11 தீவிரவாத தாக்குதல் மற்றும் சமீபத்திய ஈராக் போர் பிரச்சனைக்கு பின்னர் இது அதிகரித்துள்ளது.",
+    "gold": "இதனால், மேற்கு நாடுகளில் வாழும் சீக்கியர்களுக்கு எதிராக தவறான கருத்துக்களும் நடவடிக்கைகளும் தோன்றின, குறிப்பாக செப்டம்பர் பதினொன்று தீவிரவாத தாக்குதல் மற்றும் சமீபத்திய ஈராக் போர் பிரச்சனைக்கு பின்னர் இது அதிகரித்துள்ளது.",
+    "pred": "இதனால், மேற்கு நாடுகளில் வாழும் சீக்கியர்களுக்கு எதிராக தவறான கருத்துக்களும் நடவடிக்கைகளும் தோன்றின, குறிப்பாக ஒன்பதுக்கு பதினொன்று தீவிரவாத தாக்குதல் மற்றும் சமீபத்திய ஈராக் போர் பிரச்சனைக்கு பின்னர் இது அதிகரித்துள்ளது.",
+    "diff": [
+     [
+      "குறிப்பாக செப்டம்பர் பதினொன்று",
+      "குறிப்பாக ஒன்பதுக்கு பதினொன்று"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0011",
+    "class": "fraction",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "உலகெங்கும் உள்ள மற்ற ஊடகங்களும் இந்த ஊகங்களை குறிப்பாக 9/11 பயங்கரவாத தாக்குதலுக்குப் பின் பலமுறை வெளியிட்டன.",
+    "gold": "உலகெங்கும் உள்ள மற்ற ஊடகங்களும் இந்த ஊகங்களை குறிப்பாக செப்டம்பர் பதினொன்று பயங்கரவாத தாக்குதலுக்குப் பின் பலமுறை வெளியிட்டன.",
+    "pred": "உலகெங்கும் உள்ள மற்ற ஊடகங்களும் இந்த ஊகங்களை குறிப்பாக ஒன்பதுக்கு பதினொன்று பயங்கரவாத தாக்குதலுக்குப் பின் பலமுறை வெளியிட்டன.",
+    "diff": [
+     [
+      "குறிப்பாக செப்டம்பர் பதினொன்று",
+      "குறிப்பாக ஒன்பதுக்கு பதினொன்று"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0012",
+    "class": "score",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "பொதுவாகப் பயன்படுத்தப்படும் இரண்டு டி.என்.ஏசைம்கள் E6 மற்றும் 8-17 என்று அழைக்கப்படுகின்றன.",
+    "gold": "பொதுவாகப் பயன்படுத்தப்படும் இரண்டு டி.என்.ஏசைம்கள் E ஆறு மற்றும் எட்டு பதினேழு என்று அழைக்கப்படுகின்றன.",
+    "pred": "பொதுவாகப் பயன்படுத்தப்படும் இரண்டு டி.என்.ஏசைம்கள் ஈ ஆறு மற்றும் எட்டு முதல் பதினேழு என்று அழைக்கப்படுகின்றன.",
+    "diff": [
+     [
+      "டி.என்.ஏசைம்கள் E ஆறு",
+      "டி.என்.ஏசைம்கள் ஈ ஆறு"
+     ],
+     [
+      "எட்டு பதினேழு",
+      "எட்டு முதல் பதினேழு"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0016",
+    "class": "score",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": false,
+    "verifier_flag": false,
+    "input": "ஏப்பிரலில்  பௌஸ்ச்ச் & லோம்ப் சாம்பியன்ஷிப் இல் விளையாடிய ஷரபோவா மூன்றாவது சுற்றில் அனபெல் மேதினா கர்ரிஜீஸ் யை எதிர் கொண்டு 7-6, 5-7, 7-6 என்ற செட் அடிப்படையில் வெற்றி கெண்டார்.",
+    "gold": "ஏப்பிரலில்  பௌஸ்ச்ச் & லோம்ப் சாம்பியன்ஷிப் இல் விளையாடிய ஷரபோவா மூன்றாவது சுற்றில் அனபெல் மேதினா கர்ரிஜீஸ் யை எதிர் கொண்டு ஏழுக்கு ஆறு, ஐந்துக்கு ஏழு, ஏழுக்கு ஆறு என்ற செட் அடிப்படையில் வெற்றி கெண்டார்.",
+    "pred": "ஏப்பிரலில்  பௌஸ்ச் & லோம்ப் சாம்பியன்ஷிபில் விளையாடிய ஷரபோவா மூன்றாவது சுற்றில் அனபெல் மேதினா கர்ரிஜீஸ் யை எதிர் கொண்டு ஏழுக்கு ஆறு, ஐந்துக்கு ஏழு, ஏழுக்கு ஆறு என்ற செட் அடிப்படையில் வெற்றி கெண்டார்.",
+    "diff": [
+     [
+      "ஏப்பிரலில் பௌஸ்ச்ச் &",
+      "ஏப்பிரலில் பௌஸ்ச் &"
+     ],
+     [
+      "லோம்ப் சாம்பியன்ஷிப் இல் விளையாடிய",
+      "லோம்ப் சாம்பியன்ஷிபில் விளையாடிய"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0019",
+    "class": "score",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "13-21, 13-21 என்ற கணக்கில் தோற்கடிக்கப்பட்டார்.",
+    "gold": "பதின்மூன்று-இருபத்தொன்று, பதின்மூன்றுக்கு இருபத்தொன்று என்ற கணக்கில் தோற்கடிக்கப்பட்டார்.",
+    "pred": "பதின்மூன்று முதல் இருபத்தொன்று, பதின்மூன்று முதல் இருபத்தொன்று என்ற கணக்கில் தோற்கடிக்கப்பட்டார்.",
+    "diff": [
+     [
+      "பதின்மூன்று-இருபத்தொன்று, பதின்மூன்றுக்கு இருபத்தொன்று",
+      "பதின்மூன்று முதல் இருபத்தொன்று, பதின்மூன்று முதல் இருபத்தொன்று"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0027",
+    "class": "alnum",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": false,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": true,
+    "input": "2004வது வருடம் செப்டம்பர் மாதம், எக்ஸ்11ஆர்6.8 வெளிவந்தது.",
+    "gold": "இரண்டாயிரத்து நான்காவது வருடம் செப்டம்பர் மாதம், எக்ஸ் பதினொன்று ஆர் ஆறு புள்ளி எட்டு வெளிவந்தது.",
+    "pred": "இரண்டாயிரத்து நான்காவது வருடம் செப்டம்பர் மாதம், எக்ஸ் பதினொன்றார் ஆறு புள்ளி எட்டு வெளிவந்தது.",
+    "diff": [
+     [
+      "எக்ஸ் பதினொன்று ஆர் ஆறு",
+      "எக்ஸ் பதினொன்றார் ஆறு"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0033",
+    "class": "alnum",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "1998 இல் டிவிபி-டி அறிமுகம் தொடங்கியது என்பதுடன், 2009லிருந்து டிவிபி-டி2 சேர்க்கப்பெற்றது.",
+    "gold": "ஆயிரத்து தொள்ளாயிரத்து தொண்ணூற்றெட்டில் டிவிபி-டி அறிமுகம் தொடங்கியது என்பதுடன், இரண்டாயிரத்து ஒன்பதிலிருந்து டிவிபி-டி இரண்டு சேர்க்கப்பெற்றது.",
+    "pred": "ஆயிரத்து தொள்ளாயிரத்து தொண்ணூற்றெட்டில் டிவிபி-டி அறிமுகம் தொடங்கியது என்பதுடன், இரண்டாயிரத்து ஒன்பதலிருந்து டிவிபி-டி இரண்டு சேர்க்கப்பெற்றது.",
+    "diff": [
+     [
+      "இரண்டாயிரத்து ஒன்பதிலிருந்து டிவிபி-டி",
+      "இரண்டாயிரத்து ஒன்பதலிருந்து டிவிபி-டி"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0035",
+    "class": "alnum",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "அவர்கள் மிகவும் புதிய 2008 ஆம் ஆண்டு ஹெச்2 க்களைப் பெற்று அதன் உட்புறங்களை மறு வடிவமைத்திருந்தனர்.",
+    "gold": "அவர்கள் மிகவும் புதிய இரண்டாயிரத்து எட்டாம் ஆண்டு ஹெச் இரண்டு க்களைப் பெற்று அதன் உட்புறங்களை மறு வடிவமைத்திருந்தனர்.",
+    "pred": "அவர்கள் மிகவும் புதிய இரண்டாயிரத்து எட்டாம் ஆண்டு ஹெச் இரண்டு களைப் பெற்று அதன் உட்புறங்களை மறு வடிவமைத்திருந்தனர்.",
+    "diff": [
+     [
+      "இரண்டு க்களைப் பெற்று",
+      "இரண்டு களைப் பெற்று"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0041",
+    "class": "time24",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": false,
+    "unconverted": true,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "ஒருங்கிணைந்த அனைத்துலக நேரம்  மேற்கு ஐரோப்பிய நேரம்  சீர் நேரமாக பயன்படுத்தும் நாடுகள் பின்வரும் நாடுகள் ஒ.ச.நே ± 00:00 ஐ தங்களுடைய சீர்நேரமாக பயன்படுத்துகின்றன.",
+    "gold": "ஒருங்கிணைந்த அனைத்துலக நேரம்  மேற்கு ஐரோப்பிய நேரம்  சீர் நேரமாக பயன்படுத்தும் நாடுகள் பின்வரும் நாடுகள் ஒ.ச.நே பிளஸ் மைனஸ் பூஜ்ஜியம் பூஜ்ஜியம் ஐ தங்களுடைய சீர்நேரமாக பயன்படுத்துகின்றன.",
+    "pred": "ஒருங்கிணைந்த அனைத்துலக நேரம்  மேற்கு ஐரோப்பிய நேரம்  சீர் நேரமாக பயன்படுத்தும் நாடுகள் பின்வரும் நாடுகள் ஒ.ச.நே ± பூஜ்ஜியம் பூஜ்ஜியம்:பூஜ்ஜியம் ஐ தங்களுடைய சீர்நேரமாக பயன்படுத்துகின்றன.",
+    "diff": [
+     [
+      "ஒ.ச.நே பிளஸ் மைனஸ் பூஜ்ஜியம்",
+      "ஒ.ச.நே ± பூஜ்ஜியம்"
+     ],
+     [
+      "பூஜ்ஜியம் பூஜ்ஜியம் ஐ",
+      "பூஜ்ஜியம் பூஜ்ஜியம்:பூஜ்ஜியம் ஐ"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0042",
+    "class": "time24",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "இந்த தொலைக்காட்சி தொடர் 1995 லிருந்து 1998 வரை சன் தொலைக்காட்சியில் இரவு 08:30 ஒளிப்பரப்பானது.",
+    "gold": "இந்த தொலைக்காட்சி தொடர் ஆயிரத்து தொள்ளாயிரத்து தொண்ணூற்றைந்து லிருந்து ஆயிரத்து தொள்ளாயிரத்து தொண்ணூற்றெட்டு வரை சன் தொலைக்காட்சியில் இரவு எட்டு முப்பது ஒளிப்பரப்பானது.",
+    "pred": "இந்த தொலைக்காட்சி தொடர் ஆயிரத்து தொள்ளாயிரத்து தொண்ணூற்றைந்து லிருந்து ஆயிரத்து தொள்ளாயிரத்து தொண்ணூற்றெட்டு வரை சன் தொலைக்காட்சியில் இரவு எட்டு முப்பது ஒளிப்பரப்பானது.",
+    "diff": []
+   },
+   {
+    "id": "wild4-0044",
+    "class": "time24",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "நீங்கள் இரவு 10:00:00க்கு துணுக்கை திருப்பி அனுப்பினால் எல்லாம் நன்றாகச் செயல்படு்கிறது.",
+    "gold": "நீங்கள் இரவு பத்துக்கு துணுக்கை திருப்பி அனுப்பினால் எல்லாம் நன்றாகச் செயல்படு்கிறது.",
+    "pred": "நீங்கள் இரவு பத்துக்கு துணுக்கை திருப்பி அனுப்பினால் எல்லாம் நன்றாகச் செயல்படு்கிறது.",
+    "diff": []
+   },
+   {
+    "id": "wild4-0053",
+    "class": "negative",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "அதற்குக் காரணம் பாதரசத்தின் உறை வெப்பநிலை -39° சென்டிகிரேட் ஆக இருப்பதுதான்.",
+    "gold": "அதற்குக் காரணம் பாதரசத்தின் உறை வெப்பநிலை மைனஸ் முப்பத்தொன்பது டிகிரி சென்டிகிரேட்டாக இருப்பதுதான்.",
+    "pred": "அதற்குக் காரணம் பாதரசத்தின் உறை வெப்பநிலை மைனஸ் முப்பத்தொன்பது டிகிரி சென்டிகிரேடாக இருப்பதுதான்.",
+    "diff": [
+     [
+      "டிகிரி சென்டிகிரேட்டாக இருப்பதுதான்.",
+      "டிகிரி சென்டிகிரேடாக இருப்பதுதான்."
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0055",
+    "class": "money",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": false,
+    "verifier_flag": false,
+    "input": "வெல்ச் CEO ஆவதற்கு ஒரு ஆண்டிற்கு முன்பு, 1980 இல், GE தோராயமான வருவாயாக $26.8 பில்லியனை பதிவு செய்தது.",
+    "gold": "வெல்ச் CEO ஆவதற்கு ஒரு ஆண்டிற்கு முன்பு, ஆயிரத்து தொள்ளாயிரத்தெண்பதில், GE தோராயமான வருவாயாக இருபத்தாறு புள்ளி எட்டு பில்லியன் டாலரை பதிவு செய்தது.",
+    "pred": "வெல்ச் CEO ஆவதற்கு ஒரு ஆண்டிற்கு முன்பு, ஆயிரத்து தொள்ளாயிரத்தெண்பதில், ஜெனரல் எலக்ட்ரிக் தோராயமான வருவாயாக இருபத்தாறு புள்ளி எட்டு பில்லியன் டாலரை பதிவு செய்தது.",
+    "diff": [
+     [
+      "தொள்ளாயிரத்தெண்பதில், GE தோராயமான",
+      "தொள்ளாயிரத்தெண்பதில், ஜெனரல் எலக்ட்ரிக் தோராயமான"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0056",
+    "class": "money",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": false,
+    "verifier_flag": false,
+    "input": "அங்கு அவரது முதல் ஆண்டிற்குப் பிறகு $1,000 உயர்த்தப்பட்டதை வேண்டாவெறுப்பாக வெல்ச் ஏற்றுக் கொண்டார், அதே போல் GE உள்ளே கடுமையான நிர்வாகக் கட்டுப்பாடுகளும் அவருக்கு வெறுப்பாக இருந்தது.",
+    "gold": "அங்கு அவரது முதல் ஆண்டிற்குப் பிறகு ஆயிரம் டாலர் உயர்த்தப்பட்டதை வேண்டாவெறுப்பாக வெல்ச் ஏற்றுக் கொண்டார், அதே போல் GE உள்ளே கடுமையான நிர்வாகக் கட்டுப்பாடுகளும் அவருக்கு வெறுப்பாக இருந்தது.",
+    "pred": "அங்கு அவரது முதல் ஆண்டிற்குப் பிறகு ஆயிரம் டாலர் உயர்த்தப்பட்டதை வேண்டாவெறுப்பாக வெல்ச் ஏற்றுக் கொண்டார், அதே போல் ஜிஇயில் உள்ளே கடுமையான நிர்வாகக் கட்டுப்பாடுகளும் அவருக்கு வெறுப்பாக இருந்தது.",
+    "diff": [
+     [
+      "போல் GE உள்ளே",
+      "போல் ஜிஇயில் உள்ளே"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0057",
+    "class": "money",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "1999 ஆம் ஆண்டின் மார்ச் மாதத்தில் பிராடா, நியூ யார்க்கை அடிப்படையாகக் கொண்டு இயங்கிக்கொண்டிருந்த ஹெல்முட் லாங்க்கின் நிறுவனத்தில் 51% த்தை யுஎஸ்$40 மில்லியனுக்கு வாங்கியது.",
+    "gold": "ஆயிரத்து தொள்ளாயிரத்து தொண்ணூற்றொன்பதாம் ஆண்டின் மார்ச் மாதத்தில் பிராடா, நியூ யார்க்கை அடிப்படையாகக் கொண்டு இயங்கிக்கொண்டிருந்த ஹெல்முட் லாங்க்கின் நிறுவனத்தில் ஐம்பத்தொரு சதவீதத்தை நாற்பது மில்லியன் அமெரிக்க டாலருக்கு வாங்கியது.",
+    "pred": "ஆயிரத்து தொள்ளாயிரத்து தொண்ணூற்றொன்பதாம் ஆண்டின் மார்ச் மாதத்தில் பிராடா, நியூ யார்க்கை அடிப்படையாகக் கொண்டு இயங்கிக்கொண்டிருந்த ஹெல்முட் லாங்க்கின் நிறுவனத்தில் ஐம்பத்தொரு சதவீதத்தை நாற்பது மில்லியன் யுஎஸ் டாலருக்கு வாங்கியது.",
+    "diff": [
+     [
+      "மில்லியன் அமெரிக்க டாலருக்கு",
+      "மில்லியன் யுஎஸ் டாலருக்கு"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0058",
+    "class": "money",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "ஒட்டுமொத்தத்தையும் கட்டுக்குள் கொண்டுவருவதற்குப் பிராடா யுஎஸ்$105 மில்லியன் கொடுத்தது, ஜெர்மன் ஆதார நிறுவனமான அது ஆண்டு வருமானமாக யுஎஸ்$100 மில்லியனைக் கொண்டிருந்தது.",
+    "gold": "ஒட்டுமொத்தத்தையும் கட்டுக்குள் கொண்டுவருவதற்குப் பிராடா நூற்றைந்து மில்லியன் அமெரிக்க டாலர் கொடுத்தது, ஜெர்மன் ஆதார நிறுவனமான அது ஆண்டு வருமானமாக நூறு மில்லியன் அமெரிக்க டாலரைக் கொண்டிருந்தது.",
+    "pred": "ஒட்டுமொத்தத்தையும் கட்டுக்குள் கொண்டுவருவதற்குப் பிராடா யுஎஸ் நூற்றைந்து மில்லியன் டாலர் கொடுத்தது, ஜெர்மன் ஆதார நிறுவனமான அது ஆண்டு வருமானமாக யுஎஸ் நூறு மில்லியன் டாலரைக் கொண்டிருந்தது.",
+    "diff": [
+     [
+      "பிராடா நூற்றைந்து",
+      "பிராடா யுஎஸ் நூற்றைந்து"
+     ],
+     [
+      "மில்லியன் அமெரிக்க டாலர்",
+      "மில்லியன் டாலர்"
+     ],
+     [
+      "வருமானமாக நூறு",
+      "வருமானமாக யுஎஸ் நூறு"
+     ],
+     [
+      "மில்லியன் அமெரிக்க டாலரைக்",
+      "மில்லியன் டாலரைக்"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0059",
+    "class": "money",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": false,
+    "verifier_flag": false,
+    "input": "26 பில்லியன் டாலர் அளவுக்கான பங்கு மற்றும் ரொக்கத்தின் துணையோடு, BNSF ரயில்வேயில் தான் இதுவரை வாங்காமல் எஞ்சியிருக்கும் பங்குகளையும் வாங்கவிருப்பதாக 2009 ஆம் ஆண்டு நவம்பர் 3 அன்று பெர்க்சயர் ஹாதவே அறிவித்தது.",
+    "gold": "இருபத்தாறு பில்லியன் டாலர் அளவுக்கான பங்கு மற்றும் ரொக்கத்தின் துணையோடு, BNSF ரயில்வேயில் தான் இதுவரை வாங்காமல் எஞ்சியிருக்கும் பங்குகளையும் வாங்கவிருப்பதாக இரண்டாயிரத்து ஒன்பதாம் ஆண்டு நவம்பர் மூன்று அன்று பெர்க்சயர் ஹாதவே அறிவித்தது.",
+    "pred": "இருபத்தாறு பில்லியன் டாலர் அளவுக்கான பங்கு மற்றும் ரொக்கத்தின் துணையோடு, பிஎன்எஸ்எப் ரயில்வேயில் தான் இதுவரை வாங்காமல் எஞ்சியிருக்கும் பங்குகளையும் வாங்கவிருப்பதாக இரண்டாயிரத்து ஒன்பதாம் ஆண்டு நவம்பர் மூன்று அன்று பெர்க்சயர் ஹாதவே அறிவித்தது.",
+    "diff": [
+     [
+      "துணையோடு, BNSF ரயில்வேயில்",
+      "துணையோடு, பிஎன்எஸ்எப் ரயில்வேயில்"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0064",
+    "class": "money",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": true,
+    "copy": true,
+    "verifier_flag": true,
+    "input": "யுஎஸ்$850 மில்லியனுக்கும் மேலான கடன்களை அடைப்பதற்காக, நிறுவனத்தின் 30% த்தை மிலன் பங்குச் சந்தையில் பட்டியலிட நிறுவனம் 2001 ஆம் ஆண்டு ஜூன் மாதத்தில் திட்டமிட்டது.",
+    "gold": "எண்ணூற்றைம்பது மில்லியன் அமெரிக்க டாலருக்கும் மேலான கடன்களை அடைப்பதற்காக, நிறுவனத்தின் முப்பது சதவீதத்தை மிலன் பங்குச் சந்தையில் பட்டியலிட நிறுவனம் இரண்டாயிரத்து ஒன்றாம் ஆண்டு ஜூன் மாதத்தில் திட்டமிட்டது.",
+    "pred": "யுஎஸ்$எண்ணூற்றைம்பது மில்லியனுக்கும் மேலான கடன்களை அடைப்பதற்காக, நிறுவனத்தின் முப்பது சதவீதத்தை மிலன் பங்குச் சந்தையில் பட்டியலிட நிறுவனம் இரண்டாயிரத்து ஒன்றாம் ஆண்டு ஜூன் மாதத்தில் திட்டமிட்டது.",
+    "diff": [
+     [
+      "எண்ணூற்றைம்பது மில்லியன் அமெரிக்க டாலருக்கும் மேலான",
+      "யுஎஸ்$எண்ணூற்றைம்பது மில்லியனுக்கும் மேலான"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0068",
+    "class": "money",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "நேஷனல் வெல்வெட் பாக்ஸ் ஆபிஸில் யுஎஸ் $4 மில்லியனைத் தாண்டியது மற்றும் டெய்லர் ஒரு புதிய நீண்ட கால ஒப்பந்தத்திற்குக் கையொப்பமிடப்பட்டார்.",
+    "gold": "நேஷனல் வெல்வெட் பாக்ஸ் ஆபிஸில் நான்கு மில்லியன் அமெரிக்க டாலரைத் தாண்டியது மற்றும் டெய்லர் ஒரு புதிய நீண்ட கால ஒப்பந்தத்திற்குக் கையொப்பமிடப்பட்டார்.",
+    "pred": "நேஷனல் வெல்வெட் பாக்ஸ் ஆபிஸில் யுஎஸ் நான்கு மில்லியன் டாலரைத் தாண்டியது மற்றும் டெய்லர் ஒரு புதிய நீண்ட கால ஒப்பந்தத்திற்குக் கையொப்பமிடப்பட்டார்.",
+    "diff": [
+     [
+      "ஆபிஸில் நான்கு",
+      "ஆபிஸில் யுஎஸ் நான்கு"
+     ],
+     [
+      "மில்லியன் அமெரிக்க டாலரைத்",
+      "மில்லியன் டாலரைத்"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0072",
+    "class": "money",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": false,
+    "verifier_flag": false,
+    "input": "அமெரிக்கன் ஹிஸ்டரி X சிறந்த வெற்றியைப் பெற்றதுடன், உலகளவில் பாக்ஸ் ஆபிஸில் $23 மில்லியனுக்கும் அதிகமாக வசூல் செய்தது.",
+    "gold": "அமெரிக்கன் ஹிஸ்டரி X சிறந்த வெற்றியைப் பெற்றதுடன், உலகளவில் பாக்ஸ் ஆபிஸில் இருபத்து மூன்று மில்லியன் டாலருக்கும் அதிகமாக வசூல் செய்தது.",
+    "pred": "அமெரிக்கன் ஹிஸ்டரி எஸ் சிறந்த வெற்றியைப் பெற்றதுடன், உலகளவில் பாக்ஸ் ஆபிஸில் இருபத்து மூன்று மில்லியன் டாலருக்கும் அதிகமாக வசூல் செய்தது.",
+    "diff": [
+     [
+      "ஹிஸ்டரி X சிறந்த",
+      "ஹிஸ்டரி எஸ் சிறந்த"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0073",
+    "class": "money",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": false,
+    "verifier_flag": false,
+    "input": "1984 ஆம் ஆண்டில் HP லேசர்ஜெட் $3500 விலைக்கு விற்கப்பட்டது.",
+    "gold": "ஆயிரத்து தொள்ளாயிரத்தெண்பத்து நான்காம் ஆண்டில் HP லேசர்ஜெட் மூன்றாயிரத்து ஐநூறு டாலர் விலைக்கு விற்கப்பட்டது.",
+    "pred": "ஆயிரத்து தொள்ளாயிரத்தெண்பத்து நான்காம் ஆண்டில் எச் பி லேசர்ஜெட் மூன்றாயிரத்து ஐநூறு டாலர் விலைக்கு விற்கப்பட்டது.",
+    "diff": [
+     [
+      "ஆண்டில் HP லேசர்ஜெட்",
+      "ஆண்டில் எச் பி லேசர்ஜெட்"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0077",
+    "class": "percent",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": false,
+    "verifier_flag": false,
+    "input": "குழந்தைகளில் ஏற்படும் தசைக்களைப்பு அறிகுறிகளில் மூன்று வகைகளை வேறுபடுத்திக் காட்டலாம்:  பிறந்த குழந்தையில்: MG உடைய தாய்மார்களில் 12% பேர் தங்கள் நஞ்சுக்கொடி மூலம் குழந்தைகளுக்கு எதிர்பொருட்களை அளிக்கின்றனர்.",
+    "gold": "குழந்தைகளில் ஏற்படும் தசைக்களைப்பு அறிகுறிகளில் மூன்று வகைகளை வேறுபடுத்திக் காட்டலாம்:  பிறந்த குழந்தையில்: MG உடைய தாய்மார்களில் பன்னிரண்டு சதவீதம் பேர் தங்கள் நஞ்சுக்கொடி மூலம் குழந்தைகளுக்கு எதிர்பொருட்களை அளிக்கின்றனர்.",
+    "pred": "குழந்தைகளில் ஏற்படும் தசைக்களைப்பு அறிகுறிகளில் மூன்று வகைகளை வேறுபடுத்திக் காட்டலாம்:  பிறந்த குழந்தையில்: மில்லிகிராம் உடைய தாய்மார்களில் பன்னிரண்டு சதவீதம் பேர் தங்கள் நஞ்சுக்கொடி மூலம் குழந்தைகளுக்கு எதிர்பொருட்களை அளிக்கின்றனர்.",
+    "diff": [
+     [
+      "குழந்தையில்: MG உடைய",
+      "குழந்தையில்: மில்லிகிராம் உடைய"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0109",
+    "class": "date",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "ட்ரேபர்:  ஜனாதிபதி ட்வைட் ஐசனாவர்: ஜனவரி 1953-ஜனவரி 1961 கலோனல் ஜேம்ஸ் ஸ்விண்டால்:  ஜனாதிபதி ஜோன் எஃப்.",
+    "gold": "ட்ரேபர்:  ஜனாதிபதி ட்வைட் ஐசனாவர்: ஜனவரி ஆயிரத்து தொள்ளாயிரத்தைம்பத்து மூன்று முதல் ஜனவரி ஆயிரத்து தொள்ளாயிரத்தறுபத்தொன்று கலோனல் ஜேம்ஸ் ஸ்விண்டால்:  ஜனாதிபதி ஜோன் எஃப்.",
+    "pred": "ட்ரேபர்:  ஜனாதிபதி ட்வைட் ஐசனாவர்: ஜனவரி ஆயிரத்து தொள்ளாயிரத்தைம்பத்து மூன்று-ஜனவரி ஆயிரத்து தொள்ளாயிரத்தறுபத்தொன்று கலோனல் ஜேம்ஸ் ஸ்விண்டால்:  ஜனாதிபதி ஜோன் எஃப்.",
+    "diff": [
+     [
+      "தொள்ளாயிரத்தைம்பத்து மூன்று முதல் ஜனவரி ஆயிரத்து",
+      "தொள்ளாயிரத்தைம்பத்து மூன்று-ஜனவரி ஆயிரத்து"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0115",
+    "class": "date",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": false,
+    "verifier_flag": false,
+    "input": "ஜூலை 6, 2009 இல், நியூஜெர்ஸி உச்சநீதி மன்றமும் மிகப்பெரிய தீங்காக வெவாகுவின் மேலான வழக்கை அமர்த்திக் கொண்டது, மேலும் அதன் அட்லாண்டிக் கவுண்டி, N.J., நீதிபதியிடமும் ஒப்படைத்தது.",
+    "gold": "ஜூலை ஆறு, இரண்டாயிரத்து ஒன்பதில், நியூஜெர்ஸி உச்சநீதி மன்றமும் மிகப்பெரிய தீங்காக வெவாகுவின் மேலான வழக்கை அமர்த்திக் கொண்டது, மேலும் அதன் அட்லாண்டிக் கவுண்டி, N.J., நீதிபதியிடமும் ஒப்படைத்தது.",
+    "pred": "ஜூலை ஆறு, இரண்டாயிரத்து ஒன்பதில், நியூஜெர்ஸி உச்சநீதி மன்றமும் மிகப்பெரிய தீங்காக வெவாகுவின் மேலான வழக்கை அமர்த்திக் கொண்டது, மேலும் அதன் அட்லாண்டிக் கவுண்டி, என்.ஜி., நீதிபதியிடமும் ஒப்படைத்தது.",
+    "diff": [
+     [
+      "கவுண்டி, N.J., நீதிபதியிடமும்",
+      "கவுண்டி, என்.ஜி., நீதிபதியிடமும்"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0127",
+    "class": "range",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": false,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": true,
+    "input": "இது 920, 1612,மற்றும் 1821-1823 ஆண்டுகளில் வெடித்துள்ளது.",
+    "gold": "இது தொள்ளாயிரத்திருபது, ஆயிரத்து அறுநூற்று பன்னிரண்டு,மற்றும் ஆயிரத்து எண்ணூற்றிருபத்தொன்று முதல் ஆயிரத்து எண்ணூற்றிருபத்து மூன்று ஆண்டுகளில் வெடித்துள்ளது.",
+    "pred": "இது ஒன்பதாயிரத்து இருநூறு, ஆயிரத்து அறுநூற்று பன்னிரண்டு,மற்றும் ஆயிரத்து எண்ணூற்றிருபத்தொன்று முதல் ஆயிரத்து எண்ணூற்றிருபத்து மூன்று ஆண்டுகளில் வெடித்துள்ளது.",
+    "diff": [
+     [
+      "இது தொள்ளாயிரத்திருபது, ஆயிரத்து",
+      "இது ஒன்பதாயிரத்து இருநூறு, ஆயிரத்து"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0128",
+    "class": "range",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": false,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": true,
+    "input": "காலிங்ஸ், ஸ்டார்மண்ட் ஹவுஸ், 1987,   ஹாரர்ஸ் ப்ளம்'டி: ஏன் இண்டர்நேஷனல் ஸ்டீப்ன கிங் பிப்லோகிராபி அண்ட் கைட் 1960-2000 , மைக்கேல் ஆர்.",
+    "gold": "காலிங்ஸ், ஸ்டார்மண்ட் ஹவுஸ், ஆயிரத்து தொள்ளாயிரத்தெண்பத்தேழு,   ஹாரர்ஸ் ப்ளம்'டி: ஏன் இண்டர்நேஷனல் ஸ்டீப்ன கிங் பிப்லோகிராபி அண்ட் கைட் ஆயிரத்து தொள்ளாயிரத்தறுபது முதல் இரண்டாயிரம் , மைக்கேல் ஆர்.",
+    "pred": "காலிங்ஸ், ஸ்டார்மண்ட் ஹவுஸ், ஆயிரத்து தொள்ளாயிரத்தெண்பத்தேழு,   ஹாரர்ஸ் ப்ளம்'டி: ஏன் இண்டர்நேஷனல் ஸ்டீப்ன கிங் பிப்லோகிராபி அண்ட் கைட் ஆயிரத்து தொள்ளாயிரம் முதல் இரண்டாயிரம் , மைக்கேல் ஆர்.",
+    "diff": [
+     [
+      "ஆயிரத்து தொள்ளாயிரத்தறுபது முதல்",
+      "ஆயிரத்து தொள்ளாயிரம் முதல்"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0170",
+    "class": "year",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": false,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": true,
+    "input": "சுந்தரத்திற்கு சூன் 20,1954 அன்று பிறந்தார்.",
+    "gold": "சுந்தரத்திற்கு சூன் இருபது, ஆயிரத்து தொள்ளாயிரத்தைம்பத்து நான்கு அன்று பிறந்தார்.",
+    "pred": "சுந்தரத்திற்கு சூன் இருபதாயிரத்து நூற்று தொண்ணூற்றைந்து நான்கு அன்று பிறந்தார்.",
+    "diff": [
+     [
+      "சூன் இருபது, ஆயிரத்து தொள்ளாயிரத்தைம்பத்து நான்கு",
+      "சூன் இருபதாயிரத்து நூற்று தொண்ணூற்றைந்து நான்கு"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0178",
+    "class": "cardinal",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "இவை இண்டர்லூகின் 2ற்கான பதிலளிப்பை அடக்கி தாயின் செல்நச்சிய T அணுக்களை அடக்குகின்றன.",
+    "gold": "இவை இண்டர்லூகின் இரண்டுக்கான பதிலளிப்பை அடக்கி தாயின் செல்நச்சிய T அணுக்களை அடக்குகின்றன.",
+    "pred": "இவை இண்டர்லூகின் இரண்டற்கான பதிலளிப்பை அடக்கி தாயின் செல்நச்சிய T அணுக்களை அடக்குகின்றன.",
+    "diff": [
+     [
+      "இண்டர்லூகின் இரண்டுக்கான பதிலளிப்பை",
+      "இண்டர்லூகின் இரண்டற்கான பதிலளிப்பை"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0179",
+    "class": "cardinal",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "கோவிந்த பஜனை - 45 கீர்த்தனைகள் அடங்கியது.",
+    "gold": "கோவிந்த பஜனை நாற்பத்தைந்து கீர்த்தனைகள் அடங்கியது.",
+    "pred": "கோவிந்த பஜனை மைனஸ் நாற்பத்தைந்து கீர்த்தனைகள் அடங்கியது.",
+    "diff": [
+     [
+      "பஜனை நாற்பத்தைந்து",
+      "பஜனை மைனஸ் நாற்பத்தைந்து"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0186",
+    "class": "cardinal",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "உண்மையான பிரிமுக விசையியக்கக் குழாய்கள் 1600 ஆம் ஆண்டுகளின் பிற்பகுதியில் டெனிஸ் பாப்பின் நேரான இறகுகளுடன் கூடிய ஒரு இயந்திரத்தை உருவாக்கும் வரை உருவாக்கப்பட்டிருக்கவில்லை.",
+    "gold": "உண்மையான பிரிமுக விசையியக்கக் குழாய்கள் ஆயிரத்து அறுநூறாம் ஆண்டுகளின் பிற்பகுதியில் டெனிஸ் பாப்பின் நேரான இறகுகளுடன் கூடிய ஒரு இயந்திரத்தை உருவாக்கும் வரை உருவாக்கப்பட்டிருக்கவில்லை.",
+    "pred": "உண்மையான பிரிமுக விசையியக்கக் குழாய்கள் ஆயிரத்து அறுநூற்றாம் ஆண்டுகளின் பிற்பகுதியில் டெனிஸ் பாப்பின் நேரான இறகுகளுடன் கூடிய ஒரு இயந்திரத்தை உருவாக்கும் வரை உருவாக்கப்பட்டிருக்கவில்லை.",
+    "diff": [
+     [
+      "ஆயிரத்து அறுநூறாம் ஆண்டுகளின்",
+      "ஆயிரத்து அறுநூற்றாம் ஆண்டுகளின்"
+     ]
+    ]
+   }
+  ],
+  "kimi|wildtest": [
+   {
+    "id": "wildtest-0006",
+    "class": "money",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "நிதி ஒதுக்கீடு இத்திட்டத்திற்கு தமிழக அரசு 2015-16 இல் ரூ.100 கோடியை ஒதுக்கீடு செய்தது.",
+    "gold": "நிதி ஒதுக்கீடு இத்திட்டத்திற்கு தமிழக அரசு இரண்டாயிரத்து பதினைந்து முதல் இரண்டாயிரத்து பதினாறு இல் நூறு கோடி ரூபாயை ஒதுக்கீடு செய்தது.",
+    "pred": "நிதி ஒதுக்கீடு இத்திட்டத்திற்கு தமிழக அரசு இரண்டாயிரத்து பதினைந்து முதல் இரண்டாயிரத்து பதினாறு இல் நூறு கோடி ரூபாயை ஒதுக்கீடு செய்தது.",
+    "diff": []
+   },
+   {
+    "id": "wildtest-0022",
+    "class": "money",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "தங்கள் ஆளும் பகுதியை இந்தியாவுடன் இணைத்தமைக்காக  565 சுதேச மன்னர்களுக்கு மானியத்தொகையாக இந்திய அரசு ஆண்டுதோறும் ரூபாய் 5000 முதல் இரண்டு இலட்சம் வரை வழங்கப்பட்டது.",
+    "gold": "தங்கள் ஆளும் பகுதியை இந்தியாவுடன் இணைத்தமைக்காக ஐநூற்றறுபத்தைந்து சுதேச மன்னர்களுக்கு மானியத்தொகையாக இந்திய அரசு ஆண்டுதோறும் ரூபாய் ஐந்தாயிரம் முதல் இரண்டு இலட்சம் வரை வழங்கப்பட்டது.",
+    "pred": "தங்கள் ஆளும் பகுதியை இந்தியாவுடன் இணைத்தமைக்காக  ஐநூற்று அறுபத்தைந்து சுதேச மன்னர்களுக்கு மானியத்தொகையாக இந்திய அரசு ஆண்டுதோறும் ஐந்தாயிரம் ரூபாய் முதல் இரண்டு இலட்சம் வரை வழங்கப்பட்டது.",
+    "diff": [
+     [
+      "இணைத்தமைக்காக ஐநூற்றறுபத்தைந்து சுதேச",
+      "இணைத்தமைக்காக ஐநூற்று அறுபத்தைந்து சுதேச"
+     ],
+     [
+      "ஆண்டுதோறும் ரூபாய்",
+      "ஆண்டுதோறும் ஐந்தாயிரம் ரூபாய்"
+     ],
+     [
+      "ரூபாய் ஐந்தாயிரம் முதல்",
+      "ரூபாய் முதல்"
+     ]
+    ]
+   },
+   {
+    "id": "wildtest-0034",
+    "class": "percent",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "85% இற்கும் அதிகமானவர்களின் விடயத்தில் குறிப்பாக புழுக்களின் எண்ணிக்கை சிறியளவில் காணப்படுகின்ற போது இத்தொற்றுக்கான அறிகுறிகள் எதுவும் காணப்படமாட்டாது.",
+    "gold": "எண்பத்தைந்து சதவீதம் இற்கும் அதிகமானவர்களின் விடயத்தில் குறிப்பாக புழுக்களின் எண்ணிக்கை சிறியளவில் காணப்படுகின்ற போது இத்தொற்றுக்கான அறிகுறிகள் எதுவும் காணப்படமாட்டாது.",
+    "pred": "எண்பத்தைந்து சதவீதம் இற்கும் அதிகமானவர்களின் விடயத்தில் குறிப்பாக புழுக்களின் எண்ணிக்கை சிறியளவில் காணப்படுகின்ற போது இத்தொற்றுக்கான அறிகுறிகள் எதுவும் காணப்படமாட்டாது.",
+    "diff": []
+   },
+   {
+    "id": "wildtest-0044",
+    "class": "time",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": false,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "இதேபோல் 12674 என்ற வண்டி எண்ணுடன் செயல்படும் சேரன் எக்ஸ்பிரஸ், கோயம்புத்தூர் சந்திப்பில் இருந்து இரவு 10.40 மணியளவில் புறப்பட்டு, சென்னை சென்ட்ரல் ரயில் நிலையத்தினை அடுத்த நாள் காலை 6.45 மணியளவில் சென்றடைகிறது.",
+    "gold": "இதேபோல் ஒன்று இரண்டு ஆறு ஏழு நான்கு என்ற வண்டி எண்ணுடன் செயல்படும் சேரன் எக்ஸ்பிரஸ், கோயம்புத்தூர் சந்திப்பில் இருந்து இரவு பத்து நாற்பது மணியளவில் புறப்பட்டு, சென்னை சென்ட்ரல் ரயில் நிலையத்தினை அடுத்த நாள் காலை ஆறு நாற்பத்தைந்து மணியளவில் சென்றடைகிறது.",
+    "pred": "இதேபோல் பன்னிரண்டாயிரத்து அறுநூற்றெழுபத்து நான்கு என்ற வண்டி எண்ணுடன் செயல்படும் சேரன் எக்ஸ்பிரஸ், கோயம்புத்தூர் சந்திப்பில் இருந்து இரவு பத்து நாற்பது மணியளவில் புறப்பட்டு, சென்னை சென்ட்ரல் ரயில் நிலையத்தினை அடுத்த நாள் காலை ஆறு நாற்பத்தைந்து மணியளவில் சென்றடைகிறது.",
+    "diff": [
+     [
+      "இதேபோல் ஒன்று இரண்டு ஆறு ஏழு நான்கு",
+      "இதேபோல் பன்னிரண்டாயிரத்து அறுநூற்றெழுபத்து நான்கு"
+     ]
+    ]
+   },
+   {
+    "id": "wildtest-0051",
+    "class": "time",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": false,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "12112 அம்ராவதி விரைவுவண்டி, அமராவதியில் இருந்து 19:05 மணிக்கு கிளம்பி, அடுத்த நாள் காலை 06:25 மணிக்கு மும்பையை வந்தடையும்.",
+    "gold": "ஒன்று இரண்டு ஒன்று ஒன்று இரண்டு அம்ராவதி விரைவுவண்டி, அமராவதியில் இருந்து பத்தொன்பது ஐந்து மணிக்கு கிளம்பி, அடுத்த நாள் காலை ஆறு இருபத்தைந்து மணிக்கு மும்பையை வந்தடையும்.",
+    "pred": "பன்னிரண்டாயிரத்து நூற்று பன்னிரண்டு அம்ராவதி விரைவுவண்டி, அமராவதியில் இருந்து பத்தொன்பது ஐந்து மணிக்கு கிளம்பி, அடுத்த நாள் காலை ஆறு இருபத்தைந்து மணிக்கு மும்பையை வந்தடையும்.",
+    "diff": [
+     [
+      "ஒன்று இரண்டு ஒன்று ஒன்று இரண்டு அம்ராவதி",
+      "பன்னிரண்டாயிரத்து நூற்று பன்னிரண்டு அம்ராவதி"
+     ]
+    ]
+   },
+   {
+    "id": "wildtest-0065",
+    "class": "date",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "இத்தாலியில் டிசம்பர் 19, 1898 இல் தனது 79ஆம் வயதில் காலமானார்.",
+    "gold": "இத்தாலியில் டிசம்பர் பத்தொன்பது, ஆயிரத்து எண்ணூற்று தொண்ணூற்றெட்டு இல் தனது எழுபத்தொன்பதாம் வயதில் காலமானார்.",
+    "pred": "இத்தாலியில் டிசம்பர் பத்தொன்பது, ஆயிரத்து எண்ணூற்று தொண்ணூற்றெட்டு இல் தனது எழுபத்தொன்பதாம் வயதில் காலமானார்.",
+    "diff": []
+   },
+   {
+    "id": "wildtest-0074",
+    "class": "date",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "இத்திட்டம் தமிழக அரசின் அரசாணை எண் 1327 பணியாளர் துறை நாள் 27.11.1978 இல் அறிமுகப்படுத்தப்பட்டது.",
+    "gold": "இத்திட்டம் தமிழக அரசின் அரசாணை எண் ஆயிரத்து முன்னூற்றிருபத்தேழு பணியாளர் துறை நாள் இருபத்தேழாம் தேதி நவம்பர் ஆயிரத்து தொள்ளாயிரத்தெழுபத்தெட்டு இல் அறிமுகப்படுத்தப்பட்டது.",
+    "pred": "இத்திட்டம் தமிழக அரசின் அரசாணை எண் ஆயிரத்து முன்னூற்றிருபத்தேழு பணியாளர் துறை நாள் இருபத்தேழாம் தேதி நவம்பர் ஆயிரத்து தொள்ளாயிரத்தெழுபத்தெட்டு இல் அறிமுகப்படுத்தப்பட்டது.",
+    "diff": []
+   },
+   {
+    "id": "wildtest-0076",
+    "class": "range",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "கி.பி.1342-3 இல், போசாளர்களின் வருங்காலத்தை முடிவுசெய்யும் வகையில் கடுமையான போர் மூன்றாம் வீர வல்லாளனுக்கும் மதுரை சுல்தானகத்தின் சுல்தான் கியாஸ்-உத்-தின் ஆகியோருக்கு இடையில் நடைபெற்றது.",
+    "gold": "கி.பி. ஆயிரத்து முன்னூற்று நாற்பத்திரண்டு முதல் ஆயிரத்து முன்னூற்று நாற்பத்து மூன்று இல், போசாளர்களின் வருங்காலத்தை முடிவுசெய்யும் வகையில் கடுமையான போர் மூன்றாம் வீர வல்லாளனுக்கும் மதுரை சுல்தானகத்தின் சுல்தான் கியாஸ்-உத்-தின் ஆகியோருக்கு இடையில் நடைபெற்றது.",
+    "pred": "கி.பி. ஆயிரத்து முன்னூற்று நாற்பத்திரண்டு முதல் ஆயிரத்து முன்னூற்று நாற்பத்து மூன்று இல், போசாளர்களின் வருங்காலத்தை முடிவுசெய்யும் வகையில் கடுமையான போர் மூன்றாம் வீர வல்லாளனுக்கும் மதுரை சுல்தானகத்தின் சுல்தான் கியாஸ்-உத்-தின் ஆகியோருக்கு இடையில் நடைபெற்றது.",
+    "diff": []
+   },
+   {
+    "id": "wildtest-0077",
+    "class": "range",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "பல்கலைக்கழக நல்கைக்குழு தமிழண்ணல் அவர்களை 1981-82 ஆம் கல்வியாண்டில் தேசியப் பேராசிரியராகத் தேர்வு செய்து சிறப்புச்செய்தது.",
+    "gold": "பல்கலைக்கழக நல்கைக்குழு தமிழண்ணல் அவர்களை ஆயிரத்து தொள்ளாயிரத்தெண்பத்தொன்று முதல் ஆயிரத்து தொள்ளாயிரத்தெண்பத்திரண்டு ஆம் கல்வியாண்டில் தேசியப் பேராசிரியராகத் தேர்வு செய்து சிறப்புச்செய்தது.",
+    "pred": "பல்கலைக்கழக நல்கைக்குழு தமிழண்ணல் அவர்களை ஆயிரத்து தொள்ளாயிரத்தெண்பத்தொன்று முதல் ஆயிரத்து தொள்ளாயிரத்தெண்பத்திரண்டு ஆம் கல்வியாண்டில் தேசியப் பேராசிரியராகத் தேர்வு செய்து சிறப்புச்செய்தது.",
+    "diff": []
+   },
+   {
+    "id": "wildtest-0078",
+    "class": "range",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "கடைசியாக 2017 இல் எசுப்பானியா 5–0 ஆக வெற்றி பெற்றது.",
+    "gold": "கடைசியாக இரண்டாயிரத்து பதினேழு இல் எசுப்பானியா ஐந்து பூஜ்ஜியம் ஆக வெற்றி பெற்றது.",
+    "pred": "கடைசியாக இரண்டாயிரத்து பதினேழு இல் எசுப்பானியா ஐந்து பூஜ்ஜியம் ஆக வெற்றி பெற்றது.",
+    "diff": []
+   },
+   {
+    "id": "wildtest-0081",
+    "class": "range",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "குழு ஆ  ஈரானும் வேல்சும் முன்னதாக ஒரு தடவை 1978 நடுப் போட்டியில் விளையாடி, 1–0 ஆக வேல்சி வென்றது.",
+    "gold": "குழு ஆ  ஈரானும் வேல்சும் முன்னதாக ஒரு தடவை ஆயிரத்து தொள்ளாயிரத்தெழுபத்தெட்டு நடுப் போட்டியில் விளையாடி, ஒன்று–பூஜ்ஜியம் ஆக வேல்சி வென்றது.",
+    "pred": "குழு ஆ  ஈரானும் வேல்சும் முன்னதாக ஒரு தடவை ஆயிரத்து தொள்ளாயிரத்தெழுபத்தெட்டு நடுப் போட்டியில் விளையாடி, ஒன்று–பூஜ்ஜியம் ஆக வேல்சி வென்றது.",
+    "diff": []
+   },
+   {
+    "id": "wildtest-0083",
+    "class": "range",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "பின் இரண்டாவது தேர்வுப் போட்டி சமனில் முடிந்தது.இந்தத் தொடரை பாக்கித்தான் அணி 1-0 எனும் கணக்கில் கைப்பற்றியது.",
+    "gold": "பின் இரண்டாவது தேர்வுப் போட்டி சமனில் முடிந்தது.இந்தத் தொடரை பாக்கித்தான் அணி ஒன்று-பூஜ்ஜியம் எனும் கணக்கில் கைப்பற்றியது.",
+    "pred": "பின் இரண்டாவது தேர்வுப் போட்டி சமனில் முடிந்தது.இந்தத் தொடரை பாக்கித்தான் அணி ஒன்று-பூஜ்ஜியம் எனும் கணக்கில் கைப்பற்றியது.",
+    "diff": []
+   },
+   {
+    "id": "wildtest-0084",
+    "class": "range",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": false,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": true,
+    "input": "இதன் இலத்தீன் வடிவம் 1613-14ல் எழுதப்பட்டு 1623ல் பிராங்க்போர்ட்டில் வெளியானது.",
+    "gold": "இதன் இலத்தீன் வடிவம் ஆயிரத்து அறுநூற்று பதின்மூன்று முதல் ஆயிரத்து அறுநூற்று பதினான்கில் எழுதப்பட்டு ஆயிரத்து அறுநூற்றிருபத்து மூன்றில் பிராங்க்போர்ட்டில் வெளியானது.",
+    "pred": "இதன் இலத்தீன் வடிவம் ஆயிரத்து அறுநூற்று பதின்மூன்று முதல் ஆயிரத்து அறுநூற்று பதின்நான்கில் எழுதப்பட்டு ஆயிரத்து அறுநூற்று இருபத்துமூன்றில் பிராங்க்போர்ட்டில் வெளியானது.",
+    "diff": [
+     [
+      "அறுநூற்று பதினான்கில் எழுதப்பட்டு",
+      "அறுநூற்று பதின்நான்கில் எழுதப்பட்டு"
+     ],
+     [
+      "ஆயிரத்து அறுநூற்றிருபத்து மூன்றில் பிராங்க்போர்ட்டில்",
+      "ஆயிரத்து அறுநூற்று இருபத்துமூன்றில் பிராங்க்போர்ட்டில்"
+     ]
+    ]
+   },
+   {
+    "id": "wildtest-0113",
+    "class": "unit",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "உயரமான சில பகுதிகளில் இது 95 °C அல்லது 203 °F ஆக இருக்கக்கூடும்.",
+    "gold": "உயரமான சில பகுதிகளில் இது தொண்ணூற்றைந்து டிகிரி செல்சியஸ் அல்லது இருநூற்று மூன்று டிகிரி பாரன்ஹீட் ஆக இருக்கக்கூடும்.",
+    "pred": "உயரமான சில பகுதிகளில் இது தொண்ணூற்றைந்து டிகிரி செல்சியஸ் அல்லது இருநூற்று மூன்று டிகிரி ஃபாரன்ஹீட் ஆக இருக்கக்கூடும்.",
+    "diff": [
+     [
+      "டிகிரி பாரன்ஹீட் ஆக",
+      "டிகிரி ஃபாரன்ஹீட் ஆக"
+     ]
+    ]
+   },
+   {
+    "id": "wildtest-0120",
+    "class": "year",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "1936 இல் ராமகிருஷ்ண பரமஹம்சரின் நூற்றாண்டு விழாவின் போது அகில இந்திய வானொலியில் தமது குருவைப் பற்றி வங்க மொழியில் சொற்பொழிவாற்றினார்.",
+    "gold": "ஆயிரத்து தொள்ளாயிரத்து முப்பத்தாறு இல் ராமகிருஷ்ண பரமஹம்சரின் நூற்றாண்டு விழாவின் போது அகில இந்திய வானொலியில் தமது குருவைப் பற்றி வங்க மொழியில் சொற்பொழிவாற்றினார்.",
+    "pred": "ஆயிரத்து தொள்ளாயிரத்து முப்பத்தாறு இல் ராமகிருஷ்ண பரமஹம்சரின் நூற்றாண்டு விழாவின் போது அகில இந்திய வானொலியில் தமது குருவைப் பற்றி வங்க மொழியில் சொற்பொழிவாற்றினார்.",
+    "diff": []
+   },
+   {
+    "id": "wildtest-0125",
+    "class": "year",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "1892 இல் அரச உதவி பெறும் பாடசாலையாகப் பதிவு செய்யப்பட்டது.",
+    "gold": "ஆயிரத்து எண்ணூற்று தொண்ணூற்றிரண்டு இல் அரச உதவி பெறும் பாடசாலையாகப் பதிவு செய்யப்பட்டது.",
+    "pred": "ஆயிரத்து எண்ணூற்று தொண்ணூற்றிரண்டு இல் அரச உதவி பெறும் பாடசாலையாகப் பதிவு செய்யப்பட்டது.",
+    "diff": []
+   },
+   {
+    "id": "wildtest-0126",
+    "class": "year",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "இவ்வமைப்பு 2000 ஆம் ஆண்டு அக்டோபரில் தொழிலாளர்களின் ஆதரவாளர் கி கியாங் என்பவரினால் தொடங்கப்பட்டது.",
+    "gold": "இவ்வமைப்பு இரண்டாயிரம் ஆம் ஆண்டு அக்டோபரில் தொழிலாளர்களின் ஆதரவாளர் கி கியாங் என்பவரினால் தொடங்கப்பட்டது.",
+    "pred": "இவ்வமைப்பு இரண்டாயிரம் ஆம் ஆண்டு அக்டோபரில் தொழிலாளர்களின் ஆதரவாளர் கி கியாங் என்பவரினால் தொடங்கப்பட்டது.",
+    "diff": []
+   },
+   {
+    "id": "wildtest-0145",
+    "class": "cardinal",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "போக்குவரத்து கிழக்கே சிக்கந்தர்சாவடியில் மதுரை-பாலமேடு ஆரச்சாலையுடனும்; தெற்கில் விளாங்குடியிலும், மேற்கில் பரவையிலும் தேசிய நெடுஞ்சாலை -7 உடனும் இவ்வூரை இணைக்கும் தார்ச்சாலைகள் உள்ளன.",
+    "gold": "போக்குவரத்து கிழக்கே சிக்கந்தர்சாவடியில் மதுரை-பாலமேடு ஆரச்சாலையுடனும்; தெற்கில் விளாங்குடியிலும், மேற்கில் பரவையிலும் தேசிய நெடுஞ்சாலை -ஏழு உடனும் இவ்வூரை இணைக்கும் தார்ச்சாலைகள் உள்ளன.",
+    "pred": "போக்குவரத்து கிழக்கே சிக்கந்தர்சாவடியில் மதுரை-பாலமேடு ஆரச்சாலையுடனும்; தெற்கில் விளாங்குடியிலும், மேற்கில் பரவையிலும் தேசிய நெடுஞ்சாலை -ஏழு உடனும் இவ்வூரை இணைக்கும் தார்ச்சாலைகள் உள்ளன.",
+    "diff": []
+   }
+  ],
+  "kimi|wild4": [
+   {
+    "id": "wild4-0006",
+    "class": "fraction",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "வாழ்க்கைக் குறிப்பு  49/1, வோர்ட் பிளேஸ், கொழும்பு 07  இல் வசிக்கும்  இவர்   பௌத்தமதத்தைச் சேர்ந்தவர், வணிகம்.",
+    "gold": "வாழ்க்கைக் குறிப்பு நாற்பத்தொன்பது/ஒன்று, வோர்ட் பிளேஸ், கொழும்பு ஏழு இல் வசிக்கும் இவர் பௌத்தமதத்தைச் சேர்ந்தவர், வணிகம்.",
+    "pred": "வாழ்க்கைக் குறிப்பு  நாற்பத்தொன்பது/ஒன்று, வோர்ட் பிளேஸ், கொழும்பு ஏழு  இல் வசிக்கும்  இவர்   பௌத்தமதத்தைச் சேர்ந்தவர், வணிகம்.",
+    "diff": []
+   },
+   {
+    "id": "wild4-0027",
+    "class": "alnum",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": false,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": true,
+    "input": "2004வது வருடம் செப்டம்பர் மாதம், எக்ஸ்11ஆர்6.8 வெளிவந்தது.",
+    "gold": "இரண்டாயிரத்து நான்காவது வருடம் செப்டம்பர் மாதம், எக்ஸ் பதினொன்று ஆர் ஆறு புள்ளி எட்டு வெளிவந்தது.",
+    "pred": "இரண்டாயிரத்து நான்காவது வருடம் செப்டம்பர் மாதம், எக்ஸ்பதினொன்றுஆர்ஆறு புள்ளி எட்டு வெளிவந்தது.",
+    "diff": [
+     [
+      "மாதம், எக்ஸ் பதினொன்று ஆர் ஆறு புள்ளி",
+      "மாதம், எக்ஸ்பதினொன்றுஆர்ஆறு புள்ளி"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0030",
+    "class": "alnum",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": false,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": true,
+    "input": "எக்ஸ்10ஆர்3 பரந்த அளவில் நடைமுறைப்படுத்தப்பட்ட முதல் பதிப்பாக விளங்கலானது.",
+    "gold": "எக்ஸ் பத்து ஆர் மூன்று பரந்த அளவில் நடைமுறைப்படுத்தப்பட்ட முதல் பதிப்பாக விளங்கலானது.",
+    "pred": "எக்ஸ்பத்துஆர்மூன்று பரந்த அளவில் நடைமுறைப்படுத்தப்பட்ட முதல் பதிப்பாக விளங்கலானது.",
+    "diff": [
+     [
+      "எக்ஸ் பத்து ஆர் மூன்று பரந்த",
+      "எக்ஸ்பத்துஆர்மூன்று பரந்த"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0033",
+    "class": "alnum",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "1998 இல் டிவிபி-டி அறிமுகம் தொடங்கியது என்பதுடன், 2009லிருந்து டிவிபி-டி2 சேர்க்கப்பெற்றது.",
+    "gold": "ஆயிரத்து தொள்ளாயிரத்து தொண்ணூற்றெட்டு இல் டிவிபி-டி அறிமுகம் தொடங்கியது என்பதுடன், இரண்டாயிரத்து ஒன்பதிலிருந்து டிவிபி-டி இரண்டு சேர்க்கப்பெற்றது.",
+    "pred": "ஆயிரத்து தொள்ளாயிரத்து தொண்ணூற்றெட்டு இல் டிவிபி-டி அறிமுகம் தொடங்கியது என்பதுடன், இரண்டாயிரத்து ஒன்பதிலிருந்து டிவிபி-டி இரண்டு சேர்க்கப்பெற்றது.",
+    "diff": []
+   },
+   {
+    "id": "wild4-0035",
+    "class": "alnum",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "அவர்கள் மிகவும் புதிய 2008 ஆம் ஆண்டு ஹெச்2 க்களைப் பெற்று அதன் உட்புறங்களை மறு வடிவமைத்திருந்தனர்.",
+    "gold": "அவர்கள் மிகவும் புதிய இரண்டாயிரத்து எட்டாம் ஆண்டு ஹெச் இரண்டு க்களைப் பெற்று அதன் உட்புறங்களை மறு வடிவமைத்திருந்தனர்.",
+    "pred": "அவர்கள் மிகவும் புதிய இரண்டாயிரத்து எட்டாம் ஆண்டு ஹெச் இரண்டு க்களைப் பெற்று அதன் உட்புறங்களை மறு வடிவமைத்திருந்தனர்.",
+    "diff": []
+   },
+   {
+    "id": "wild4-0041",
+    "class": "time24",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "ஒருங்கிணைந்த அனைத்துலக நேரம்  மேற்கு ஐரோப்பிய நேரம்  சீர் நேரமாக பயன்படுத்தும் நாடுகள் பின்வரும் நாடுகள் ஒ.ச.நே ± 00:00 ஐ தங்களுடைய சீர்நேரமாக பயன்படுத்துகின்றன.",
+    "gold": "ஒருங்கிணைந்த அனைத்துலக நேரம்  மேற்கு ஐரோப்பிய நேரம்  சீர் நேரமாக பயன்படுத்தும் நாடுகள் பின்வரும் நாடுகள் ஒ.ச.நே பிளஸ் மைனஸ் பூஜ்ஜியம் பூஜ்ஜியம் ஐ தங்களுடைய சீர்நேரமாக பயன்படுத்துகின்றன.",
+    "pred": "ஒருங்கிணைந்த அனைத்துலக நேரம்  மேற்கு ஐரோப்பிய நேரம்  சீர் நேரமாக பயன்படுத்தும் நாடுகள் பின்வரும் நாடுகள் ஒ.ச.நே பிளஸ் அல்லது மைனஸ் பூஜ்ஜியம் பூஜ்ஜியம் ஐ தங்களுடைய சீர்நேரமாக பயன்படுத்துகின்றன.",
+    "diff": [
+     [
+      "பிளஸ் மைனஸ்",
+      "பிளஸ் அல்லது மைனஸ்"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0042",
+    "class": "time24",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "இந்த தொலைக்காட்சி தொடர் 1995 லிருந்து 1998 வரை சன் தொலைக்காட்சியில் இரவு 08:30 ஒளிப்பரப்பானது.",
+    "gold": "இந்த தொலைக்காட்சி தொடர் ஆயிரத்து தொள்ளாயிரத்து தொண்ணூற்றைந்து லிருந்து ஆயிரத்து தொள்ளாயிரத்து தொண்ணூற்றெட்டு வரை சன் தொலைக்காட்சியில் இரவு எட்டு முப்பது ஒளிப்பரப்பானது.",
+    "pred": "இந்த தொலைக்காட்சி தொடர் ஆயிரத்து தொள்ளாயிரத்து தொண்ணூற்றைந்து லிருந்து ஆயிரத்து தொள்ளாயிரத்து தொண்ணூற்றெட்டு வரை சன் தொலைக்காட்சியில் இரவு எட்டு முப்பது ஒளிப்பரப்பானது.",
+    "diff": []
+   },
+   {
+    "id": "wild4-0044",
+    "class": "time24",
+    "old_match": true,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "நீங்கள் இரவு 10:00:00க்கு துணுக்கை திருப்பி அனுப்பினால் எல்லாம் நன்றாகச் செயல்படு்கிறது.",
+    "gold": "நீங்கள் இரவு பத்துக்கு துணுக்கை திருப்பி அனுப்பினால் எல்லாம் நன்றாகச் செயல்படு்கிறது.",
+    "pred": "நீங்கள் இரவு பத்து மணிக்கு துணுக்கை திருப்பி அனுப்பினால் எல்லாம் நன்றாகச் செயல்படு்கிறது.",
+    "diff": [
+     [
+      "இரவு பத்துக்கு துணுக்கை",
+      "இரவு பத்து மணிக்கு துணுக்கை"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0055",
+    "class": "money",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "வெல்ச் CEO ஆவதற்கு ஒரு ஆண்டிற்கு முன்பு, 1980 இல், GE தோராயமான வருவாயாக $26.8 பில்லியனை பதிவு செய்தது.",
+    "gold": "வெல்ச் CEO ஆவதற்கு ஒரு ஆண்டிற்கு முன்பு, ஆயிரத்து தொள்ளாயிரத்தெண்பது இல், GE தோராயமான வருவாயாக இருபத்தாறு புள்ளி எட்டு பில்லியன் டாலரை பதிவு செய்தது.",
+    "pred": "வெல்ச் CEO ஆவதற்கு ஒரு ஆண்டிற்கு முன்பு, ஆயிரத்து தொள்ளாயிரத்தெண்பது இல், GE தோராயமான வருவாயாக இருபத்தாறு புள்ளி எட்டு பில்லியன் டாலரை பதிவு செய்தது.",
+    "diff": []
+   },
+   {
+    "id": "wild4-0061",
+    "class": "money",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": false,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": true,
+    "input": "வெல்ச்சின் சொத்து மதிப்பு, $720 மில்லியன் இருக்குமென மதிப்பிடப்பட்டுள்ளது.",
+    "gold": "வெல்ச்சின் சொத்து மதிப்பு, எழுநூற்றிருபது மில்லியன் டாலர் இருக்குமென மதிப்பிடப்பட்டுள்ளது.",
+    "pred": "வெல்ச்சின் சொத்து மதிப்பு, ஏழுநூற்றிருபது மில்லியன் டாலர் இருக்குமென மதிப்பிடப்பட்டுள்ளது.",
+    "diff": [
+     [
+      "மதிப்பு, எழுநூற்றிருபது மில்லியன்",
+      "மதிப்பு, ஏழுநூற்றிருபது மில்லியன்"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0079",
+    "class": "percent",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": false,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": true,
+    "input": "2000 ஆம் ஆண்டு முதல், மன்ஹாட்டனில் வாழ்ந்துவரும் ஐந்து வயதுக்குட்பட்ட குழந்தைகளின் எண்ணிக்கை 32% க்கும் அதிகமாக பெருகியிருக்கிறது.",
+    "gold": "இரண்டாயிரமாம் ஆண்டு முதல், மன்ஹாட்டனில் வாழ்ந்துவரும் ஐந்து வயதுக்குட்பட்ட குழந்தைகளின் எண்ணிக்கை முப்பத்திரண்டு சதவீதத்திற்கும் அதிகமாக பெருகியிருக்கிறது.",
+    "pred": "இரண்டாயிராம் ஆண்டு முதல், மன்ஹாட்டனில் வாழ்ந்துவரும் ஐந்து வயதுக்குட்பட்ட குழந்தைகளின் எண்ணிக்கை முப்பத்திரண்டு சதவீதத்துக்கும் அதிகமாக பெருகியிருக்கிறது.",
+    "diff": [
+     [
+      "இரண்டாயிரமாம் ஆண்டு",
+      "இரண்டாயிராம் ஆண்டு"
+     ],
+     [
+      "முப்பத்திரண்டு சதவீதத்திற்கும் அதிகமாக",
+      "முப்பத்திரண்டு சதவீதத்துக்கும் அதிகமாக"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0114",
+    "class": "date",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "லெவொஃப்லோக்சசின் டிசம்பர் 20, 1996 இல் அமெரிக்காவில் எஃப்.டி.ஏ இன் ஒப்புதலைப் பெற்றது.",
+    "gold": "லெவொஃப்லோக்சசின் டிசம்பர் இருபது, ஆயிரத்து தொள்ளாயிரத்து தொண்ணூற்றாறு இல் அமெரிக்காவில் எஃப்.டி.ஏ இன் ஒப்புதலைப் பெற்றது.",
+    "pred": "லெவொஃப்லோக்சசின் டிசம்பர் இருபது, ஆயிரத்து தொள்ளாயிரத்து தொண்ணூற்றாறு இல் அமெரிக்காவில் எஃப்.டி.ஏ இன் ஒப்புதலைப் பெற்றது.",
+    "diff": []
+   },
+   {
+    "id": "wild4-0115",
+    "class": "date",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "ஜூலை 6, 2009 இல், நியூஜெர்ஸி உச்சநீதி மன்றமும் மிகப்பெரிய தீங்காக வெவாகுவின் மேலான வழக்கை அமர்த்திக் கொண்டது, மேலும் அதன் அட்லாண்டிக் கவுண்டி, N.J., நீதிபதியிடமும் ஒப்படைத்தது.",
+    "gold": "ஜூலை ஆறு, இரண்டாயிரத்து ஒன்பது இல், நியூஜெர்ஸி உச்சநீதி மன்றமும் மிகப்பெரிய தீங்காக வெவாகுவின் மேலான வழக்கை அமர்த்திக் கொண்டது, மேலும் அதன் அட்லாண்டிக் கவுண்டி, N.J., நீதிபதியிடமும் ஒப்படைத்தது.",
+    "pred": "ஜூலை ஆறு, இரண்டாயிரத்து ஒன்பது இல், நியூஜெர்ஸி உச்சநீதி மன்றமும் மிகப்பெரிய தீங்காக வெவாகுவின் மேலான வழக்கை அமர்த்திக் கொண்டது, மேலும் அதன் அட்லாண்டிக் கவுண்டி, N.J., நீதிபதியிடமும் ஒப்படைத்தது.",
+    "diff": []
+   },
+   {
+    "id": "wild4-0117",
+    "class": "date",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "ஜூன் 7, 2007 இல், இந்த முறையீட்டை கனடிய பெடரல் முறையீட்டு நீதிமன்றம் நிராகரித்தது.",
+    "gold": "ஜூன் ஏழு, இரண்டாயிரத்து ஏழு இல், இந்த முறையீட்டை கனடிய பெடரல் முறையீட்டு நீதிமன்றம் நிராகரித்தது.",
+    "pred": "ஜூன் ஏழு, இரண்டாயிரத்து ஏழு இல், இந்த முறையீட்டை கனடிய பெடரல் முறையீட்டு நீதிமன்றம் நிராகரித்தது.",
+    "diff": []
+   },
+   {
+    "id": "wild4-0119",
+    "class": "date",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "அதற்கு அவர்கள் ஒப்புக்கொண்டனர், மேலும் மற்றொரு திருத்தங்களுக்குப் பிறகு, ஆகஸ்ட் 2003 இல் எராகனை  நாஃப் வெளியிட்டது.",
+    "gold": "அதற்கு அவர்கள் ஒப்புக்கொண்டனர், மேலும் மற்றொரு திருத்தங்களுக்குப் பிறகு, ஆகஸ்ட் இரண்டாயிரத்து மூன்று இல் எராகனை  நாஃப் வெளியிட்டது.",
+    "pred": "அதற்கு அவர்கள் ஒப்புக்கொண்டனர், மேலும் மற்றொரு திருத்தங்களுக்குப் பிறகு, ஆகஸ்ட் இரண்டாயிரத்து மூன்று இல் எராகனை  நாஃப் வெளியிட்டது.",
+    "diff": []
+   },
+   {
+    "id": "wild4-0125",
+    "class": "range",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "1614-1616 காலப்பகுதியில் இங்கு துறவியர் மடம் ஒன்று உருவாக்கப்பட்டு 1764 இல் இது இல்லாமல் போனது.",
+    "gold": "ஆயிரத்து அறுநூற்று பதினான்கு முதல் ஆயிரத்து அறுநூற்று பதினாறு காலப்பகுதியில் இங்கு துறவியர் மடம் ஒன்று உருவாக்கப்பட்டு ஆயிரத்து எழுநூற்றறுபத்து நான்கு இல் இது இல்லாமல் போனது.",
+    "pred": "ஆயிரத்து அறுநூற்று பதினான்கு முதல் ஆயிரத்து அறுநூற்று பதினாறு காலப்பகுதியில் இங்கு துறவியர் மடம் ஒன்று உருவாக்கப்பட்டு ஆயிரத்து எழுநூற்றறுபத்து நான்கு இல் இது இல்லாமல் போனது.",
+    "diff": []
+   },
+   {
+    "id": "wild4-0134",
+    "class": "range",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": false,
+    "verifier_flag": false,
+    "input": "1960 களின் இசைக்குழுக்களான டென்னி & த ட்ரையம்ஸ், அமெரிக்கன் ஸ்டாண்டர், மற்றும் ஸெப்யிர் ஆகிய இசைக்குழுகளில் உறுப்பினராக போலின் இருந்துள்ளார், 1969-72 வரை மூன்று ஆல்பங்களை வெளியிட்டுள்ளது.",
+    "gold": "ஆயிரத்து தொள்ளாயிரத்தறுபதுகளின் இசைக்குழுக்களான டென்னி & த ட்ரையம்ஸ், அமெரிக்கன் ஸ்டாண்டர், மற்றும் ஸெப்யிர் ஆகிய இசைக்குழுகளில் உறுப்பினராக போலின் இருந்துள்ளார், ஆயிரத்து தொள்ளாயிரத்தறுபத்தொன்பது முதல் ஆயிரத்து தொள்ளாயிரத்தெழுபத்திரண்டு வரை மூன்று ஆல்பங்களை வெளியிட்டுள்ளது.",
+    "pred": "ஆயிரத்து தொள்ளாயிரத்து அறுபதுகளின் இசைக்குழுக்களான டென்னி & த ட்ரையம்ஸ், அமெரிக்கன் ஸ்டாண்டர், மற்றும் ஸெப்யிர் ஆகிய இசைக்குழுக்களில் உறுப்பினராக போலின் இருந்துள்ளார், ஆயிரத்து தொள்ளாயிரத்தறுபத்தொன்பது முதல் ஆயிரத்து தொள்ளாயிரத்தெழுபத்திரண்டு வரை மூன்று ஆல்பங்களை வெளியிட்டுள்ளது.",
+    "diff": [
+     [
+      "ஆயிரத்து தொள்ளாயிரத்தறுபதுகளின் இசைக்குழுக்களான",
+      "ஆயிரத்து தொள்ளாயிரத்து அறுபதுகளின் இசைக்குழுக்களான"
+     ],
+     [
+      "ஆகிய இசைக்குழுகளில் உறுப்பினராக",
+      "ஆகிய இசைக்குழுக்களில் உறுப்பினராக"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0150",
+    "class": "unit",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": false,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "600 Ω-க்கும் 10கிலோ ஓமிற்கும் இடையில் இருப்பது மத்திய மின்மறிப்பு அளவு என்று கருதப்படுகிறது.",
+    "gold": "அறுநூறு ஓமுக்கும் பத்து கிலோ ஓமிற்கும் இடையில் இருப்பது மத்திய மின்மறிப்பு அளவு என்று கருதப்படுகிறது.",
+    "pred": "அறுநூறு ஓமிற்கும் பத்து கிலோ ஓமிற்கும் இடையில் இருப்பது மத்திய மின்மறிப்பு அளவு என்று கருதப்படுகிறது.",
+    "diff": [
+     [
+      "அறுநூறு ஓமுக்கும் பத்து",
+      "அறுநூறு ஓமிற்கும் பத்து"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0163",
+    "class": "year",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "1855 இல் அமெரிக்கா சென்று, பின்னர் 1858 இல் மீண்டும் சென்னை திரும்பினார்.",
+    "gold": "ஆயிரத்து எண்ணூற்றைம்பத்தைந்து இல் அமெரிக்கா சென்று, பின்னர் ஆயிரத்து எண்ணூற்றைம்பத்தெட்டு இல் மீண்டும் சென்னை திரும்பினார்.",
+    "pred": "ஆயிரத்து எண்ணூற்றைம்பத்தைந்து இல் அமெரிக்கா சென்று, பின்னர் ஆயிரத்து எண்ணூற்றைம்பத்தெட்டு இல் மீண்டும் சென்னை திரும்பினார்.",
+    "diff": []
+   },
+   {
+    "id": "wild4-0164",
+    "class": "year",
+    "old_match": false,
+    "new_match": false,
+    "new_match_old_canonical": false,
+    "values": false,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": true,
+    "input": "1899 : சென்னை - விஜயவாடா பயணிகள் சேவை தொடங்கியது.",
+    "gold": "ஆயிரத்து எண்ணூற்று தொண்ணூற்றொன்பது : சென்னை - விஜயவாடா பயணிகள் சேவை தொடங்கியது.",
+    "pred": "ஆயிரத்து எட்டுநூற்று தொண்ணூற்றொன்பது : சென்னை - விஜயவாடா பயணிகள் சேவை தொடங்கியது.",
+    "diff": [
+     [
+      "ஆயிரத்து எண்ணூற்று தொண்ணூற்றொன்பது",
+      "ஆயிரத்து எட்டுநூற்று தொண்ணூற்றொன்பது"
+     ]
+    ]
+   },
+   {
+    "id": "wild4-0173",
+    "class": "year",
+    "old_match": false,
+    "new_match": true,
+    "new_match_old_canonical": true,
+    "values": true,
+    "unconverted": false,
+    "copy": true,
+    "verifier_flag": false,
+    "input": "1942 இல் திருப்பதி திருவேங்கடவன் கீழ்த்திசைக் கல்லூரியில் ஆராய்ச்சியாளராகப் பணியில் சேர்ந்தார்.",
+    "gold": "ஆயிரத்து தொள்ளாயிரத்து நாற்பத்திரண்டு இல் திருப்பதி திருவேங்கடவன் கீழ்த்திசைக் கல்லூரியில் ஆராய்ச்சியாளராகப் பணியில் சேர்ந்தார்.",
+    "pred": "ஆயிரத்து தொள்ளாயிரத்து நாற்பத்திரண்டு இல் திருப்பதி திருவேங்கடவன் கீழ்த்திசைக் கல்லூரியில் ஆராய்ச்சியாளராகப் பணியில் சேர்ந்தார்.",
+    "diff": []
+   }
+  ]
+ },
+ "match_but_flagged": {
+  "base": {
+   "n": 71,
+   "flagged": []
+  },
+  "v2": {
+   "n": 522,
+   "flagged": []
+  },
+  "v3": {
+   "n": 538,
+   "flagged": []
+  },
+  "v5": {
+   "n": 714,
+   "flagged": []
+  },
+  "kimi": {
+   "n": 572,
+   "flagged": [
+    "wildtest-0144",
+    "wild4-0026"
+   ]
+  }
+ }
+}

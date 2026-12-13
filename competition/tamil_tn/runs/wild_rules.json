@@ -1,0 +1,163 @@
+{
+ "ALL": {
+  "n": 1655,
+  "match": 0.09,
+  "strict": 0.081,
+  "faithful": 0.197,
+  "digits_left": 0.0012
+ },
+ "split:infamily": {
+  "n": 600,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.115,
+  "digits_left": 0.0
+ },
+ "split:domain": {
+  "n": 300,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.1167,
+  "digits_left": 0.0
+ },
+ "split:class": {
+  "n": 200,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.0,
+  "digits_left": 0.0
+ },
+ "split:hand": {
+  "n": 200,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.105,
+  "digits_left": 0.0
+ },
+ "split:paragraph": {
+  "n": 100,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.01,
+  "digits_left": 0.0
+ },
+ "split:wild": {
+  "n": 255,
+  "match": 0.5843,
+  "strict": 0.5255,
+  "faithful": 0.7843,
+  "digits_left": 0.0078
+ },
+ "class:cardinal": {
+  "n": 130,
+  "match": 0.1923,
+  "strict": 0.1923,
+  "faithful": 0.2,
+  "digits_left": 0.0
+ },
+ "class:rupee": {
+  "n": 100,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.0,
+  "digits_left": 0.0
+ },
+ "class:dollar": {
+  "n": 100,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.0,
+  "digits_left": 0.0
+ },
+ "class:percent": {
+  "n": 124,
+  "match": 0.1774,
+  "strict": 0.129,
+  "faithful": 0.2016,
+  "digits_left": 0.0
+ },
+ "class:date": {
+  "n": 134,
+  "match": 0.1567,
+  "strict": 0.1343,
+  "faithful": 0.194,
+  "digits_left": 0.0
+ },
+ "class:phone": {
+  "n": 99,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.0,
+  "digits_left": 0.0
+ },
+ "class:ordinal": {
+  "n": 118,
+  "match": 0.0847,
+  "strict": 0.0847,
+  "faithful": 0.0847,
+  "digits_left": 0.0
+ },
+ "class:year": {
+  "n": 127,
+  "match": 0.1181,
+  "strict": 0.1181,
+  "faithful": 0.1811,
+  "digits_left": 0.0
+ },
+ "class:unit": {
+  "n": 122,
+  "match": 0.1393,
+  "strict": 0.1311,
+  "faithful": 0.2049,
+  "digits_left": 0.0
+ },
+ "class:time": {
+  "n": 123,
+  "match": 0.122,
+  "strict": 0.1057,
+  "faithful": 0.3577,
+  "digits_left": 0.0
+ },
+ "class:nochange": {
+  "n": 97,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 1.0,
+  "digits_left": 0.0
+ },
+ "class:range": {
+  "n": 125,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.12,
+  "digits_left": 0.0
+ },
+ "class:cricket": {
+  "n": 100,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.0,
+  "digits_left": 0.0
+ },
+ "class:multi": {
+  "n": 16,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.0,
+  "digits_left": 0.0
+ },
+ "class:paragraph": {
+  "n": 100,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.01,
+  "digits_left": 0.0
+ },
+ "class:money": {
+  "n": 40,
+  "match": 0.6,
+  "strict": 0.525,
+  "faithful": 0.85,
+  "digits_left": 0.05
+ }
+}

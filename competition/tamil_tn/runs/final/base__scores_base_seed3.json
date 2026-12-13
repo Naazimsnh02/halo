@@ -1,0 +1,177 @@
+{
+ "ALL": {
+  "n": 1705,
+  "match": 0.0792,
+  "strict": 0.0592,
+  "faithful": 0.1871,
+  "digits_left": 0.0909
+ },
+ "split:infamily": {
+  "n": 600,
+  "match": 0.0917,
+  "strict": 0.075,
+  "faithful": 0.2017,
+  "digits_left": 0.0633
+ },
+ "split:domain": {
+  "n": 300,
+  "match": 0.0833,
+  "strict": 0.07,
+  "faithful": 0.18,
+  "digits_left": 0.07
+ },
+ "split:class": {
+  "n": 100,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.04,
+  "digits_left": 0.04
+ },
+ "split:hand": {
+  "n": 200,
+  "match": 0.12,
+  "strict": 0.075,
+  "faithful": 0.255,
+  "digits_left": 0.05
+ },
+ "split:paragraph": {
+  "n": 100,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.04,
+  "digits_left": 0.1
+ },
+ "split:real:wild": {
+  "n": 255,
+  "match": 0.0863,
+  "strict": 0.0549,
+  "faithful": 0.1804,
+  "digits_left": 0.2157
+ },
+ "split:real:wildtest": {
+  "n": 150,
+  "match": 0.06,
+  "strict": 0.04,
+  "faithful": 0.26,
+  "digits_left": 0.1133
+ },
+ "class:cardinal": {
+  "n": 136,
+  "match": 0.1544,
+  "strict": 0.1176,
+  "faithful": 0.2721,
+  "digits_left": 0.1029
+ },
+ "class:rupee": {
+  "n": 91,
+  "match": 0.0549,
+  "strict": 0.033,
+  "faithful": 0.1758,
+  "digits_left": 0.011
+ },
+ "class:dollar": {
+  "n": 91,
+  "match": 0.033,
+  "strict": 0.011,
+  "faithful": 0.1319,
+  "digits_left": 0.0549
+ },
+ "class:percent": {
+  "n": 131,
+  "match": 0.1374,
+  "strict": 0.0992,
+  "faithful": 0.2519,
+  "digits_left": 0.0611
+ },
+ "class:date": {
+  "n": 146,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.0959,
+  "digits_left": 0.0753
+ },
+ "class:phone": {
+  "n": 90,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.0,
+  "digits_left": 0.0333
+ },
+ "class:ordinal": {
+  "n": 122,
+  "match": 0.1967,
+  "strict": 0.1721,
+  "faithful": 0.3197,
+  "digits_left": 0.1393
+ },
+ "class:year": {
+  "n": 138,
+  "match": 0.0072,
+  "strict": 0.0,
+  "faithful": 0.1087,
+  "digits_left": 0.3261
+ },
+ "class:unit": {
+  "n": 130,
+  "match": 0.1462,
+  "strict": 0.1077,
+  "faithful": 0.3769,
+  "digits_left": 0.0462
+ },
+ "class:time": {
+  "n": 130,
+  "match": 0.2385,
+  "strict": 0.1923,
+  "faithful": 0.4308,
+  "digits_left": 0.0154
+ },
+ "class:range": {
+  "n": 130,
+  "match": 0.0692,
+  "strict": 0.0385,
+  "faithful": 0.1154,
+  "digits_left": 0.1077
+ },
+ "class:nochange": {
+  "n": 90,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.1778,
+  "digits_left": 0.0222
+ },
+ "class:cricket": {
+  "n": 100,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.04,
+  "digits_left": 0.04
+ },
+ "class:multi": {
+  "n": 15,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.0667,
+  "digits_left": 0.0
+ },
+ "class:paragraph": {
+  "n": 100,
+  "match": 0.0,
+  "strict": 0.0,
+  "faithful": 0.04,
+  "digits_left": 0.1
+ },
+ "class:money": {
+  "n": 65,
+  "match": 0.0615,
+  "strict": 0.0462,
+  "faithful": 0.1231,
+  "digits_left": 0.2
+ },
+ "synthetic": {
+  "n": 1300,
+  "match": 0.08,
+  "strict": 0.0623,
+  "faithful": 0.18,
+  "digits_left": 0.0638
+ }
+}
