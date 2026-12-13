@@ -134,7 +134,7 @@ finetune:
   checkpoint: "https://huggingface.co/naazimsnh02/gpt-oss-20b-aac-abbrev-lora"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "competition/aac_abbrev/configs/gpt-oss-20b-aac-lora-v5.yaml"            # path of the Halo config you trained with
-  command: "python competition/aac_abbrev/build_sets.py train --rows 120000 --multiwoz --replay competition/aac_abbrev/data/replay.jsonl competition/aac_abbrev/data/replay_tools.jsonl --out train_v4.jsonl && python scripts/training/sft.py competition/aac_abbrev/configs/gpt-oss-20b-aac-lora-v4.yaml --report_to=none"           # the training command you ran. Its seed goes in result.seed.
+  command: "python competition/aac_abbrev/build_sets.py train --rows 200000 --multiwoz --abcd --drop-near 80 --vocab-share 0.5 --replay competition/aac_abbrev/data/replay.jsonl competition/aac_abbrev/data/replay_tools.jsonl --out train_v5.jsonl && python scripts/training/sft.py competition/aac_abbrev/configs/gpt-oss-20b-aac-lora-v5.yaml --report_to=none"           # the training command you ran. Its seed goes in result.seed.
   dataset: "https://huggingface.co/datasets/naazimsnh02/aac-abbrev-typing"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "competition/aac_abbrev/build_sets.py"      # path of the code that generated it
   generated_with: ["modal: openai/gpt-oss-20b"]    # models that generated the data, each as "<service>: <model>"
@@ -150,7 +150,7 @@ finetune:
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
   used: "Modal: the earlier training runs on one H100, vLLM serving for their scoring and for the untuned model on seeds 1 to 3, the replay-row generation, and the L40S measurements, all in the public Halo images. The submitted adapter was trained and scored on a Daytona H100, which is not a partner track."          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  url: "https://huggingface.co/spaces/naazimsnh02/aac-abbrev-typing-writeup"           # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
