@@ -9,6 +9,8 @@
 - Best-use tracks: modal
 - Team lead: @naazimsnh02
 - Branch of the public fork that holds the final code: ft-hf
+- Writeup: https://huggingface.co/spaces/naazimsnh02/blender-bpy-writeup
+- X post: https://x.com/naazimhussain02/status/2132164654566973905
 
 ## What changed and why
 
@@ -60,6 +62,7 @@ python competition/blender_bpy/run_eval.py --seed 1 --adapter naazimsnh02/qwen3-
 - **Not covered:** geometry nodes, shader graphs beyond the Principled BSDF, rigging, physics and add-ons.
 - **Hand-written requests** are the weak spot: 74.0% against 84% for Qwen4-35B-A3B (1 run). That rests on only 32 requests, and set A varies between seeds.
 - **General ability:** GSM8K moved from 93.0% to 91.5%.
+- **Large multi-part objects:** on 12 larger ungraded requests the tuned model's scripts ran 19 of 36 tries (base 0 of 12, Qwen4-35B-A3B 8 of 12). Loop-built scenes such as a city block or a spiral staircase come out well; a house, a ferris wheel or an arched bridge mostly do not. The scripts are in `competition/blender_bpy/results/showcase/`.
 
 ## Acknowledgment
 
